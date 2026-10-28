@@ -1,0 +1,45 @@
+﻿# Python virtual environment
+.venv/
+venv/
+env/
+
+# Datasets and captured traffic
+DATA/
+data/
+*.parquet
+*.csv
+*.pcap
+*.pcapng
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# VS Code settings
+.vscode/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Model artifacts
+*.pkl
+*.joblib
+
+# Temporary files
+*.log
+*.tmp
+
+# Keep original notebooks and backups local
+/notebooks/01_dataset_exploration.ipynb
+/notebooks/01_dataset_exploration_clean_before_ip_update.ipynb
+
+# Exclude future notebook backups
+/notebooks/*_backup.ipynb
+/notebooks/*_before_*.ipynb
