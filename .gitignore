@@ -43,3 +43,12 @@ __pycache__/
 # Exclude future notebook backups
 /notebooks/*_backup.ipynb
 /notebooks/*_before_*.ipynb
+
+# Generated detection results
+outputs/
+
+# Allow the trained intrusion detection model
+!models/intrusion_detection_hgb.joblib
+
+# Source code backups
+*.bak
