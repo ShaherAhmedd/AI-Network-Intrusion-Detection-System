@@ -52,3 +52,37 @@ outputs/
 
 # Source code backups
 *.bak
+
+# Large NumPy arrays generated during experiments
+*.npy
+
+# Historical source-code backups
+src/*backup*.py
+src/*step*_backup*.py
+README_backup_*.md
+
+# Keep evaluation CSV files under results/
+!/results/CICIoT2023/**/*.csv
+!/results/integration/*.csv
+
+# Local project inventory
+results/project_asset_inventory.csv
+
+# Local PCAP capture directory
+captures/
+
+# Historical experiment backups
+experiments/deep_learning/backups/
+experiments/deep_learning/*backup*.py
+experiments/deep_learning/*before*.py
+
+# Generated diagnostic output
+experiments/deep_learning/split_audit_output.txt
+
+experiments/deep_learning/step65_source_review.txt
+
+data_metadata/
+
+experiments/deep_learning/step72_lock_source_review.txt
+
+experiments/deep_learning/unseen_training_configuration_audit.txt

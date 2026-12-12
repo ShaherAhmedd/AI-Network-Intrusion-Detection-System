@@ -1,0 +1,25 @@
+{
+  "experiment": "behavioral_alert_jsonl_persistence",
+  "tcp_packets": 2001,
+  "persisted_events": 1,
+  "behavioral_events": 1,
+  "alert": {
+    "timestamp": "2026-11-17T21:52:08.581118+00:00",
+    "event_type": "BEHAVIORAL",
+    "attack_type": "PORT_SCAN",
+    "source_ip": "192.168.100.20",
+    "destination_ip": "192.168.100.10",
+    "unique_ports": 50,
+    "time_window": 5.0,
+    "classification": "ATTACK",
+    "detection_method": "BEHAVIORAL"
+  },
+  "checks": {
+    "one_behavioral_alert": true,
+    "correct_source": true,
+    "correct_destination": true,
+    "correct_attack_type": true,
+    "correct_unique_ports": true
+  },
+  "production_modified": false
+}

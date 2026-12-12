@@ -1,0 +1,26 @@
+{
+  "step": 178,
+  "status": "PASS",
+  "flow_count": 20,
+  "result_count": 20,
+  "claim_count": 20,
+  "slow_renewal_count": 18,
+  "packet_count": 40,
+  "checks": {
+    "all_20_flows_completed": true,
+    "exactly_one_result_per_flow": true,
+    "exactly_one_claim_per_flow": true,
+    "slow_flow_not_reclaimed": true,
+    "slow_flow_renewed_multiple_times": true,
+    "slow_result_owned_by_original_worker": true,
+    "no_unnecessary_retries": true,
+    "all_leases_cleared": true,
+    "no_stale_result_overwrite": true,
+    "all_40_packets_preserved": true,
+    "results_are_valid_json": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step178_lease_renewal.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

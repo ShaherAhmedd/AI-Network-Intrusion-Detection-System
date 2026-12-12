@@ -1,0 +1,9 @@
+{
+  "ingestion_completed_during_disk_write": true,
+  "ingestion_latency_ms": 10.419,
+  "events_arriving_during_flush_preserved": true,
+  "failed_write_queue_restored": true,
+  "concurrent_flushes_serialized": true,
+  "model_modified": false,
+  "backup": "D:\\AI INTRUSION SYSTEM\\src\\live_detection_step74_backup_20261117_232712_126845.py"
+}

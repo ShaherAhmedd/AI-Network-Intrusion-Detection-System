@@ -1,0 +1,82 @@
+{
+  "production_modified": false,
+  "grace_seconds": 0.1,
+  "scenarios": {
+    "graceful_close": {
+      "baseline": {
+        "packets_processed": 9,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00013317
+      },
+      "candidate": {
+        "packets_processed": 9,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00013317
+      },
+      "completion_reason": "BOTH_FIN_GRACE",
+      "omitted_packets": 0,
+      "estimated_completion_advance_seconds": 4.91,
+      "prediction_unchanged": true,
+      "probability_unchanged": true
+    },
+    "half_close_with_data": {
+      "baseline": {
+        "packets_processed": 9,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00014665
+      },
+      "candidate": {
+        "packets_processed": 9,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00014665
+      },
+      "completion_reason": "BOTH_FIN_GRACE",
+      "omitted_packets": 0,
+      "estimated_completion_advance_seconds": 4.91,
+      "prediction_unchanged": true,
+      "probability_unchanged": true
+    },
+    "reset_close": {
+      "baseline": {
+        "packets_processed": 5,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00144401
+      },
+      "candidate": {
+        "packets_processed": 5,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00144401
+      },
+      "completion_reason": "RST",
+      "omitted_packets": 0,
+      "estimated_completion_advance_seconds": 5.0,
+      "prediction_unchanged": true,
+      "probability_unchanged": true
+    },
+    "single_fin_only": {
+      "baseline": {
+        "packets_processed": 6,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00166999
+      },
+      "candidate": {
+        "packets_processed": 6,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00166999
+      },
+      "completion_reason": "INACTIVITY_TIMEOUT",
+      "omitted_packets": 0,
+      "estimated_completion_advance_seconds": 0.0,
+      "prediction_unchanged": true,
+      "probability_unchanged": true
+    }
+  }
+}

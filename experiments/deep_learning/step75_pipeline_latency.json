@@ -1,0 +1,35 @@
+{
+  "benchmark_type": "offline_synthetic_full_pipeline",
+  "live_capture_included": false,
+  "inactivity_wait_included": false,
+  "model_warmup_excluded": true,
+  "runs": 30,
+  "packets_per_flow": 20,
+  "packet_ingestion": {
+    "mean_ms": 0.7761,
+    "median_ms": 0.7409,
+    "p95_ms": 0.9907,
+    "max_ms": 1.1318
+  },
+  "flow_expiration_feature_extraction_and_inference": {
+    "mean_ms": 6.7036,
+    "median_ms": 6.1649,
+    "p95_ms": 8.8458,
+    "max_ms": 14.2417
+  },
+  "jsonl_persistence": {
+    "mean_ms": 0.6089,
+    "median_ms": 0.557,
+    "p95_ms": 0.7317,
+    "max_ms": 1.6145
+  },
+  "total_pipeline": {
+    "mean_ms": 8.0886,
+    "median_ms": 7.6264,
+    "p95_ms": 10.5798,
+    "max_ms": 15.4468
+  },
+  "classifications": {
+    "BENIGN": 30
+  }
+}

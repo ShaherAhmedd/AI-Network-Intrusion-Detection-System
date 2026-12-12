@@ -1,0 +1,21 @@
+{
+  "step": 109,
+  "total_events": 49,
+  "attack_predictions": 1,
+  "attack_details": [
+    {
+      "timestamp": "2026-11-17T22:01:50.867197+00:00",
+      "protocol": "TCP",
+      "source_port": 443,
+      "destination_port": 50356,
+      "classification": "ATTACK",
+      "prediction": 1,
+      "attack_probability": 0.650022,
+      "packets_processed": 1113,
+      "model": "HistGradientBoostingClassifier",
+      "expiration_reason": "INACTIVITY_TIMEOUT"
+    }
+  ],
+  "addresses_redacted": true,
+  "production_modified": false
+}

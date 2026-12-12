@@ -1,0 +1,27 @@
+{
+  "step": 103,
+  "passed": 2,
+  "total": 2,
+  "results": [
+    {
+      "mode": "baseline",
+      "passed": true,
+      "packet_count": 2005,
+      "behavioral_portscan_events": 1,
+      "elapsed_seconds": 0.4043,
+      "termination_aware": false,
+      "network_capture_started": false
+    },
+    {
+      "mode": "optimized",
+      "passed": true,
+      "packet_count": 2005,
+      "behavioral_portscan_events": 1,
+      "elapsed_seconds": 0.3389,
+      "termination_aware": true,
+      "network_capture_started": false
+    }
+  ],
+  "production_modified": false,
+  "network_capture_started": false
+}

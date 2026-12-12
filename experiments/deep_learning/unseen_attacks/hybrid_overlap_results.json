@@ -1,0 +1,158 @@
+[
+  {
+    "experiment": "unseen_bot",
+    "supervised_model": "HGB",
+    "baseline": {
+      "tp": 0,
+      "fp": 83,
+      "fn": 1437,
+      "tn": 174518,
+      "recall": 0.0,
+      "fpr": 0.00047536955687539016,
+      "precision": 0.0,
+      "f1": 0.0
+    },
+    "hybrid": {
+      "tp": 44,
+      "fp": 10508,
+      "fn": 1393,
+      "tn": 164093,
+      "recall": 0.030619345859429367,
+      "fpr": 0.060182931369236144,
+      "precision": 0.004169825625473844,
+      "f1": 0.007340061723246309
+    },
+    "additional_attacks_detected": 44,
+    "additional_false_alarms": 10425
+  },
+  {
+    "experiment": "unseen_bot",
+    "supervised_model": "MLP",
+    "baseline": {
+      "tp": 0,
+      "fp": 172,
+      "fn": 1437,
+      "tn": 174429,
+      "recall": 0.0,
+      "fpr": 0.0009851031781032181,
+      "precision": 0.0,
+      "f1": 0.0
+    },
+    "hybrid": {
+      "tp": 44,
+      "fp": 10582,
+      "fn": 1393,
+      "tn": 164019,
+      "recall": 0.030619345859429367,
+      "fpr": 0.06060675482958288,
+      "precision": 0.004140786749482402,
+      "f1": 0.007295034402719058
+    },
+    "additional_attacks_detected": 44,
+    "additional_false_alarms": 10410
+  },
+  {
+    "experiment": "unseen_bot",
+    "supervised_model": "CNN",
+    "baseline": {
+      "tp": 0,
+      "fp": 727,
+      "fn": 1437,
+      "tn": 173874,
+      "recall": 0.0,
+      "fpr": 0.004163779130703719,
+      "precision": 0.0,
+      "f1": 0.0
+    },
+    "hybrid": {
+      "tp": 44,
+      "fp": 11138,
+      "fn": 1393,
+      "tn": 163463,
+      "recall": 0.030619345859429367,
+      "fpr": 0.06379115812624211,
+      "precision": 0.003934895367554999,
+      "f1": 0.006973611221174419
+    },
+    "additional_attacks_detected": 44,
+    "additional_false_alarms": 10411
+  },
+  {
+    "experiment": "unseen_portscan",
+    "supervised_model": "HGB",
+    "baseline": {
+      "tp": 295,
+      "fp": 678,
+      "fn": 1661,
+      "tn": 116888,
+      "recall": 0.15081799591002046,
+      "fpr": 0.005766973444703401,
+      "precision": 0.30318602261048305,
+      "f1": 0.20143393649709798
+    },
+    "hybrid": {
+      "tp": 502,
+      "fp": 6478,
+      "fn": 1454,
+      "tn": 111088,
+      "recall": 0.25664621676891614,
+      "fpr": 0.055100964564585,
+      "precision": 0.07191977077363897,
+      "f1": 0.11235452103849597
+    },
+    "additional_attacks_detected": 207,
+    "additional_false_alarms": 5800
+  },
+  {
+    "experiment": "unseen_portscan",
+    "supervised_model": "MLP",
+    "baseline": {
+      "tp": 141,
+      "fp": 143,
+      "fn": 1815,
+      "tn": 117423,
+      "recall": 0.07208588957055215,
+      "fpr": 0.0012163380569212188,
+      "precision": 0.4964788732394366,
+      "f1": 0.12589285714285714
+    },
+    "hybrid": {
+      "tp": 389,
+      "fp": 5952,
+      "fn": 1567,
+      "tn": 111614,
+      "recall": 0.19887525562372188,
+      "fpr": 0.05062688192164401,
+      "precision": 0.06134679072701467,
+      "f1": 0.09376883210799083
+    },
+    "additional_attacks_detected": 248,
+    "additional_false_alarms": 5809
+  },
+  {
+    "experiment": "unseen_portscan",
+    "supervised_model": "CNN",
+    "baseline": {
+      "tp": 389,
+      "fp": 419,
+      "fn": 1567,
+      "tn": 117147,
+      "recall": 0.19887525562372188,
+      "fpr": 0.00356395556538455,
+      "precision": 0.4814356435643564,
+      "f1": 0.28147612156295226
+    },
+    "hybrid": {
+      "tp": 422,
+      "fp": 6223,
+      "fn": 1534,
+      "tn": 111343,
+      "recall": 0.21574642126789367,
+      "fpr": 0.05293197012741779,
+      "precision": 0.06350639578630549,
+      "f1": 0.09812812463667016
+    },
+    "additional_attacks_detected": 33,
+    "additional_false_alarms": 5804
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "samples_verified": 500,
+  "predictions_identical": true,
+  "probabilities_identical_within_tolerance": true,
+  "before": {
+    "mean_ms": 6.87992,
+    "median_ms": 6.7061,
+    "p95_ms": 8.6046
+  },
+  "after": {
+    "mean_ms": 4.258866,
+    "median_ms": 4.109500000000001,
+    "p95_ms": 5.8396
+  },
+  "speedup": 1.6154347190073601,
+  "backup": "D:\\AI INTRUSION SYSTEM\\src\\inference_step69_backup.py"
+}

@@ -1,0 +1,72 @@
+{
+  "step": 181,
+  "status": "PASS",
+  "max_attempts": 3,
+  "lease_seconds": 3.0,
+  "completed_count": 19,
+  "dead_letter_count": 1,
+  "result_count": 19,
+  "packet_count": 40,
+  "transient_flow_history": [
+    [
+      0,
+      1,
+      "transient-crash-1",
+      "expired"
+    ],
+    [
+      0,
+      2,
+      "transient-crash-2",
+      "expired"
+    ],
+    [
+      0,
+      3,
+      "recovery-worker",
+      "completed"
+    ]
+  ],
+  "permanent_flow_history": [
+    [
+      1,
+      1,
+      "permanent-crash-1",
+      "expired"
+    ],
+    [
+      1,
+      2,
+      "permanent-crash-2",
+      "expired"
+    ],
+    [
+      1,
+      3,
+      "permanent-crash-3",
+      "dead_letter"
+    ]
+  ],
+  "checks": {
+    "all_20_flows_present": true,
+    "transient_flow_recovered_on_third_attempt": true,
+    "permanent_flow_dead_lettered_after_three_crashes": true,
+    "transient_flow_history_correct": true,
+    "permanent_flow_history_correct": true,
+    "other_flows_completed_once": true,
+    "nineteen_durable_results": true,
+    "exactly_one_dead_letter": true,
+    "dead_letter_reason_recorded": true,
+    "no_result_for_dead_letter": true,
+    "all_leases_cleared": true,
+    "no_pending_or_processing_flows": true,
+    "terminal_states_unchanged_after_restart": true,
+    "all_results_valid_json": true,
+    "all_40_packets_preserved": true,
+    "stale_result_not_saved": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step181_lease_retry_integration.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

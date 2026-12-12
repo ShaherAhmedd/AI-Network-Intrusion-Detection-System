@@ -1,0 +1,20 @@
+{
+  "step": 164,
+  "status": "PASS",
+  "input_packets": 5,
+  "inference_failure_detected": true,
+  "pending_after_failure": 3,
+  "pending_after_retry": 0,
+  "inference_calls": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "successful_flow_results": 3,
+  "quarantined_packets": 2,
+  "quarantine_processed_by_worker": false,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

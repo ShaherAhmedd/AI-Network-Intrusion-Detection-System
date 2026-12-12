@@ -1,0 +1,65 @@
+{
+  "window_seconds": 60,
+  "grouping": "capture + source_ip + fixed_time_window",
+  "label_definition": "1 if any attack flow exists in window",
+  "features": [
+    "flow_count",
+    "unique_destination_ips",
+    "unique_destination_ports",
+    "total_fwd_packets",
+    "total_bwd_packets",
+    "total_fwd_bytes",
+    "total_bwd_bytes",
+    "mean_flow_duration",
+    "tcp_flow_ratio",
+    "syn_flow_ratio",
+    "rst_flow_ratio",
+    "flows_per_second"
+  ],
+  "total_windows": 195285,
+  "benign_windows": 194279,
+  "attack_windows": 1006,
+  "captures": [
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "count": 5900,
+      "sum": 22
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "count": 12041,
+      "sum": 27
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "count": 17372,
+      "sum": 648
+    },
+    {
+      "capture": "Monday-WorkingHours.pcap_ISCX",
+      "count": 45661,
+      "sum": 0
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "count": 20595,
+      "sum": 28
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "count": 16195,
+      "sum": 68
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "count": 38222,
+      "sum": 127
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "count": 39299,
+      "sum": 86
+    }
+  ],
+  "status": "experimental_dataset_not_yet_validated"
+}

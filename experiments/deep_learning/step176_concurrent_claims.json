@@ -1,0 +1,94 @@
+{
+  "step": 176,
+  "status": "PASS",
+  "worker_reports": [
+    {
+      "worker_id": 0,
+      "claimed": [
+        3,
+        7,
+        9,
+        12,
+        15,
+        17
+      ],
+      "completed": [
+        3,
+        7,
+        9,
+        12,
+        15,
+        17
+      ]
+    },
+    {
+      "worker_id": 1,
+      "claimed": [
+        2,
+        6,
+        10,
+        14,
+        16,
+        18
+      ],
+      "completed": [
+        2,
+        6,
+        10,
+        14,
+        16,
+        18
+      ]
+    },
+    {
+      "worker_id": 2,
+      "claimed": [
+        0,
+        4
+      ],
+      "completed": [
+        0,
+        4
+      ]
+    },
+    {
+      "worker_id": 3,
+      "claimed": [
+        1,
+        5,
+        8,
+        11,
+        13,
+        19
+      ],
+      "completed": [
+        1,
+        5,
+        8,
+        11,
+        13,
+        19
+      ]
+    }
+  ],
+  "worker_errors": [],
+  "flow_count": 20,
+  "claim_count": 20,
+  "result_count": 20,
+  "packet_count": 40,
+  "checks": {
+    "four_workers_finished": true,
+    "all_flows_present": true,
+    "all_flows_completed": true,
+    "each_flow_claimed_once": true,
+    "each_flow_inferred_once": true,
+    "each_flow_attempted_once": true,
+    "exactly_one_result_per_flow": true,
+    "result_worker_matches_claim": true,
+    "results_valid_json": true,
+    "all_packets_preserved": true
+  },
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

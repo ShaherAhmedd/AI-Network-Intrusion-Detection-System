@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.9327474749769936,
+  "precision": 0.004194470924690181,
+  "recall": 0.030619345859429367,
+  "f1": 0.007378217489729186,
+  "false_positive_rate": 0.059827836037594284,
+  "roc_auc": 0.6036622730365047,
+  "average_precision": 0.010972905117611335,
+  "true_negatives": 164155,
+  "false_positives": 10446,
+  "false_negatives": 1393,
+  "true_positives": 44,
+  "experiment": "unseen_bot",
+  "model": "IsolationForest",
+  "threshold": 0.45211492278956117,
+  "training_samples": 200000,
+  "training_seconds": 1.1916538999939803,
+  "validation_f1": 0.684990128283683,
+  "test_records": 176038
+}

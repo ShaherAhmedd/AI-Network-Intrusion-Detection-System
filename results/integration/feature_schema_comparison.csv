@@ -1,0 +1,103 @@
+Feature,Source,Also_In_Other
+ACK Flag Count,Original,False
+Active Max,Original,False
+Active Mean,Original,False
+Active Min,Original,False
+Active Std,Original,False
+Avg Packet Size,Original,False
+Bwd Header Length,Original,False
+Bwd IAT Max,Original,False
+Bwd IAT Mean,Original,False
+Bwd IAT Min,Original,False
+Bwd IAT Std,Original,False
+Bwd IAT Total,Original,False
+Bwd Packet Length Max,Original,False
+Bwd Packet Length Mean,Original,False
+Bwd Packet Length Min,Original,False
+Bwd Packet Length Std,Original,False
+Bwd Packets Length Total,Original,False
+Bwd Packets/s,Original,False
+Down/Up Ratio,Original,False
+ECE Flag Count,Original,False
+FIN Flag Count,Original,False
+Flow Bytes/s,Original,False
+Flow Duration,Original,False
+Flow IAT Max,Original,False
+Flow IAT Mean,Original,False
+Flow IAT Min,Original,False
+Flow IAT Std,Original,False
+Flow Packets/s,Original,False
+Fwd Act Data Packets,Original,False
+Fwd Header Length,Original,False
+Fwd IAT Max,Original,False
+Fwd IAT Mean,Original,False
+Fwd IAT Min,Original,False
+Fwd IAT Std,Original,False
+Fwd IAT Total,Original,False
+Fwd PSH Flags,Original,False
+Fwd Packet Length Max,Original,False
+Fwd Packet Length Mean,Original,False
+Fwd Packet Length Min,Original,False
+Fwd Packet Length Std,Original,False
+Fwd Packets Length Total,Original,False
+Fwd Packets/s,Original,False
+Fwd Seg Size Min,Original,False
+Fwd URG Flags,Original,False
+Idle Max,Original,False
+Idle Mean,Original,False
+Idle Min,Original,False
+Idle Std,Original,False
+Init Bwd Win Bytes,Original,False
+Init Fwd Win Bytes,Original,False
+PSH Flag Count,Original,False
+Packet Length Max,Original,False
+Packet Length Mean,Original,False
+Packet Length Min,Original,False
+Packet Length Std,Original,False
+Packet Length Variance,Original,False
+Protocol,Original,False
+RST Flag Count,Original,False
+Subflow Bwd Bytes,Original,False
+Subflow Fwd Bytes,Original,False
+Total Backward Packets,Original,False
+Total Fwd Packets,Original,False
+URG Flag Count,Original,False
+Header_Length,CICIoT2023,False
+Protocol Type,CICIoT2023,False
+Time_To_Live,CICIoT2023,False
+Rate,CICIoT2023,False
+fin_flag_number,CICIoT2023,False
+syn_flag_number,CICIoT2023,False
+rst_flag_number,CICIoT2023,False
+psh_flag_number,CICIoT2023,False
+ack_flag_number,CICIoT2023,False
+ece_flag_number,CICIoT2023,False
+cwr_flag_number,CICIoT2023,False
+ack_count,CICIoT2023,False
+syn_count,CICIoT2023,False
+fin_count,CICIoT2023,False
+rst_count,CICIoT2023,False
+HTTP,CICIoT2023,False
+HTTPS,CICIoT2023,False
+DNS,CICIoT2023,False
+Telnet,CICIoT2023,False
+SMTP,CICIoT2023,False
+SSH,CICIoT2023,False
+IRC,CICIoT2023,False
+TCP,CICIoT2023,False
+UDP,CICIoT2023,False
+DHCP,CICIoT2023,False
+ARP,CICIoT2023,False
+ICMP,CICIoT2023,False
+IGMP,CICIoT2023,False
+IPv,CICIoT2023,False
+LLC,CICIoT2023,False
+Tot sum,CICIoT2023,False
+Min,CICIoT2023,False
+Max,CICIoT2023,False
+AVG,CICIoT2023,False
+Std,CICIoT2023,False
+Tot size,CICIoT2023,False
+IAT,CICIoT2023,False
+Number,CICIoT2023,False
+Variance,CICIoT2023,False

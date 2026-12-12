@@ -1,0 +1,76 @@
+{
+  "step": 125,
+  "elapsed_seconds": 20.007265199994436,
+  "statistics": {
+    "tcp_packets": 1110,
+    "unchanged": 1013,
+    "corrected": 97,
+    "six_byte_padding_fixed": 97,
+    "oversized_original": 180,
+    "oversized_corrected": 180
+  },
+  "examples": [
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    },
+    {
+      "original": 6,
+      "corrected": 0,
+      "declared": 0,
+      "padding_layer": true
+    }
+  ],
+  "production_modified": false,
+  "network_settings_modified": false
+}

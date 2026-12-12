@@ -1,0 +1,85 @@
+{
+  "step": 99,
+  "production_modified": false,
+  "files": [
+    {
+      "file": "src\\run_detection.py",
+      "imports": [
+        "argparse",
+        "datetime",
+        "live_detection",
+        "pathlib",
+        "scapy.all",
+        "sys"
+      ],
+      "path_operations": [
+        "Path(__file__).resolve()",
+        "Path(__file__)"
+      ],
+      "cli_arguments": [
+        "parser.add_argument(\n        \"--interface\",\n        required=True,\n        help=\"Npcap network interface name\"\n    )",
+        "parser.add_argument(\n        \"--timeout\",\n        type=float,\n        default=5.0,\n        help=\"Flow inactivity timeout in seconds\"\n    )"
+      ],
+      "external_calls": [
+        "sniff(\n            iface=args.interface,\n            prn=handle_packet,\n            store=False\n        )"
+      ],
+      "uses___file__": true,
+      "uses_relative_paths": false
+    },
+    {
+      "file": "src\\remote_live_capture.py",
+      "imports": [
+        "datetime",
+        "live_detection",
+        "pathlib",
+        "scapy.all",
+        "struct",
+        "subprocess",
+        "threading"
+      ],
+      "path_operations": [
+        "Path(__file__).resolve()",
+        "Path(__file__)"
+      ],
+      "cli_arguments": [],
+      "external_calls": [
+        "subprocess.Popen(\n        ssh_command,\n        stdout=subprocess.PIPE,\n    )",
+        "start_remote_capture()",
+        "stream_packets(process)"
+      ],
+      "uses___file__": true,
+      "uses_relative_paths": false
+    },
+    {
+      "file": "src\\controlled_live_capture.py",
+      "imports": [
+        "argparse",
+        "ast",
+        "os",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile"
+      ],
+      "path_operations": [
+        "original.read_text(\n        encoding=\"utf-8-sig\"\n    )",
+        "Path(__file__).resolve()",
+        "temp_script.write_text(\n            patched,\n            encoding=\"utf-8\"\n        )",
+        "Path(temp_dir)",
+        "Path(__file__)"
+      ],
+      "cli_arguments": [
+        "parser.add_argument(\n        \"--source\",\n        choices=[\"local\", \"remote\"],\n        required=True\n    )",
+        "parser.add_argument(\n        \"--mode\",\n        choices=[\"baseline\", \"optimized\"],\n        default=\"baseline\"\n    )",
+        "parser.add_argument(\n        \"--interface\",\n        help=\"Local Npcap interface name\"\n    )",
+        "parser.add_argument(\n        \"--timeout\",\n        type=float,\n        default=5.0\n    )",
+        "parser.add_argument(\n        \"--dry-run\",\n        action=\"store_true\",\n        help=\"Validate configuration without capturing\"\n    )"
+      ],
+      "external_calls": [
+        "subprocess.run(\n            command,\n            cwd=str(ROOT),\n            env=environment,\n            check=True\n        )"
+      ],
+      "uses___file__": true,
+      "uses_relative_paths": false
+    }
+  ]
+}

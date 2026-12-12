@@ -1,0 +1,729 @@
+{
+  "step": 117,
+  "matched_record_index": 2,
+  "matching_records": 1,
+  "attack_probability": 0.650021637787422,
+  "feature_count": 63,
+  "features_compared": 63,
+  "outside_training_p01_p99": 13,
+  "outlier_features": [
+    {
+      "feature": "Avg Packet Size",
+      "live_value": 1699.1328545780968,
+      "training_median": 84.75,
+      "training_p01": 0.0,
+      "training_p99": 1500.5162243652494,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Bwd Header Length",
+      "live_value": 9840.0,
+      "training_median": 40.0,
+      "training_p01": 0.0,
+      "training_p99": 1812.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Act Data Packets",
+      "live_value": 671.0,
+      "training_median": 1.0,
+      "training_p01": 0.0,
+      "training_p99": 33.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Header Length",
+      "live_value": 13420.0,
+      "training_median": 64.0,
+      "training_p01": 20.0,
+      "training_p99": 1512.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "live_value": 30072.0,
+      "training_median": 42.0,
+      "training_p01": 0.0,
+      "training_p99": 4380.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "live_value": 2819.6214605067066,
+      "training_median": 38.0,
+      "training_p01": 0.0,
+      "training_p99": 1375.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "live_value": 2552.7324718433056,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1489.250996093784,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packets Length Total",
+      "live_value": 1891966.0,
+      "training_median": 70.0,
+      "training_p01": 0.0,
+      "training_p99": 11607.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Packet Length Max",
+      "live_value": 30072.0,
+      "training_median": 111.0,
+      "training_p01": 0.0,
+      "training_p99": 10135.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Packet Length Mean",
+      "live_value": 1700.659478885894,
+      "training_median": 66.4000015258789,
+      "training_p01": 0.0,
+      "training_p99": 1378.6666259765625,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "live_value": 1891966.0,
+      "training_median": 70.0,
+      "training_p01": 0.0,
+      "training_p99": 11607.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Total Backward Packets",
+      "live_value": 442.0,
+      "training_median": 2.0,
+      "training_p01": 0.0,
+      "training_p99": 69.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "live_value": 671.0,
+      "training_median": 2.0,
+      "training_p01": 1.0,
+      "training_p99": 56.0,
+      "status": "ABOVE_P99"
+    }
+  ],
+  "key_features": {
+    "Flow Duration": {
+      "feature": "Flow Duration",
+      "live_value": 11607975.959777832,
+      "training_median": 61259.0,
+      "training_p01": 4.0,
+      "training_p99": 118056269.38,
+      "status": "WITHIN_P01_P99"
+    },
+    "Total Fwd Packets": {
+      "feature": "Total Fwd Packets",
+      "live_value": 671.0,
+      "training_median": 2.0,
+      "training_p01": 1.0,
+      "training_p99": 56.0,
+      "status": "ABOVE_P99"
+    },
+    "Total Backward Packets": {
+      "feature": "Total Backward Packets",
+      "live_value": 442.0,
+      "training_median": 2.0,
+      "training_p01": 0.0,
+      "training_p99": 69.0,
+      "status": "ABOVE_P99"
+    },
+    "Flow Bytes/s": {
+      "feature": "Flow Bytes/s",
+      "live_value": 163063.2253683809,
+      "training_median": 3694.422501,
+      "training_p01": 0.0,
+      "training_p99": 5333333.333,
+      "status": "WITHIN_P01_P99"
+    },
+    "Flow Packets/s": {
+      "feature": "Flow Packets/s",
+      "live_value": 95.88234881400479,
+      "training_median": 64.57653934,
+      "training_p01": 0.06053134761,
+      "training_p99": 666666.6667,
+      "status": "WITHIN_P01_P99"
+    },
+    "Avg Packet Size": {
+      "feature": "Avg Packet Size",
+      "live_value": 1699.1328545780968,
+      "training_median": 84.75,
+      "training_p01": 0.0,
+      "training_p99": 1500.5162243652494,
+      "status": "ABOVE_P99"
+    },
+    "ACK Flag Count": {
+      "feature": "ACK Flag Count",
+      "live_value": 1.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    },
+    "FIN Flag Count": {
+      "feature": "FIN Flag Count",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    },
+    "RST Flag Count": {
+      "feature": "RST Flag Count",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 0.0,
+      "status": "WITHIN_P01_P99"
+    },
+    "Active Mean": {
+      "feature": "Active Mean",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 2900161.9200000167,
+      "status": "WITHIN_P01_P99"
+    },
+    "Idle Mean": {
+      "feature": "Idle Mean",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 99300000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    "Init Fwd Win Bytes": {
+      "feature": "Init Fwd Win Bytes",
+      "live_value": 920.0,
+      "training_median": 229.0,
+      "training_p01": -1.0,
+      "training_p99": 65535.0,
+      "status": "WITHIN_P01_P99"
+    },
+    "Init Bwd Win Bytes": {
+      "feature": "Init Bwd Win Bytes",
+      "live_value": 2047.0,
+      "training_median": -1.0,
+      "training_p01": -1.0,
+      "training_p99": 63222.10000000009,
+      "status": "WITHIN_P01_P99"
+    }
+  },
+  "all_comparisons": [
+    {
+      "feature": "ACK Flag Count",
+      "live_value": 1.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Max",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 4549336.64000001,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Mean",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 2900161.9200000167,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Min",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 2095438.3100000618,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Std",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1348188.7937500018,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Avg Packet Size",
+      "live_value": 1699.1328545780968,
+      "training_median": 84.75,
+      "training_p01": 0.0,
+      "training_p99": 1500.5162243652494,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Bwd Header Length",
+      "live_value": 9840.0,
+      "training_median": 40.0,
+      "training_p01": 0.0,
+      "training_p99": 1812.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Bwd IAT Max",
+      "live_value": 1692547.082901001,
+      "training_median": 4.0,
+      "training_p01": 0.0,
+      "training_p99": 96000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "live_value": 26321.82093164007,
+      "training_median": 4.0,
+      "training_p01": 0.0,
+      "training_p99": 59000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Min",
+      "live_value": 7.152557373046875,
+      "training_median": 3.0,
+      "training_p01": 0.0,
+      "training_p99": 59000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Std",
+      "live_value": 92055.31916252403,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 34600000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Total",
+      "live_value": 11607923.030853271,
+      "training_median": 4.0,
+      "training_p01": 0.0,
+      "training_p99": 118000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "live_value": 868.0,
+      "training_median": 104.0,
+      "training_p01": 0.0,
+      "training_p99": 10135.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "live_value": 1.9638009049773755,
+      "training_median": 97.0,
+      "training_p01": 0.0,
+      "training_p99": 2900.25,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "live_value": 0.0,
+      "training_median": 6.0,
+      "training_p01": 0.0,
+      "training_p99": 261.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "live_value": 41.23981900452489,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 4413.2021484375,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packets Length Total",
+      "live_value": 868.0,
+      "training_median": 173.0,
+      "training_p01": 0.0,
+      "training_p99": 89415.62000000058,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "live_value": 38.077267004303785,
+      "training_median": 18.836471557617188,
+      "training_p01": 0.0,
+      "training_p99": 50000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Down/Up Ratio",
+      "live_value": 0.6587183308494784,
+      "training_median": 1.0,
+      "training_p01": 0.0,
+      "training_p99": 5.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "ECE Flag Count",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 0.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "FIN Flag Count",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "live_value": 163063.2253683809,
+      "training_median": 3694.422501,
+      "training_p01": 0.0,
+      "training_p99": 5333333.333,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow Duration",
+      "live_value": 11607975.959777832,
+      "training_median": 61259.0,
+      "training_p01": 4.0,
+      "training_p99": 118056269.38,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Max",
+      "live_value": 1602320.909500122,
+      "training_median": 50854.0,
+      "training_p01": 3.0,
+      "training_p99": 99400000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "live_value": 10438.827301958481,
+      "training_median": 24307.83203125,
+      "training_p01": 3.0,
+      "training_p99": 22200000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Min",
+      "live_value": 0.0,
+      "training_median": 4.0,
+      "training_p01": 0.0,
+      "training_p99": 436044.3300000096,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Std",
+      "live_value": 56995.43122804468,
+      "training_median": 14818.8759765625,
+      "training_p01": 0.0,
+      "training_p99": 36800000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow Packets/s",
+      "live_value": 95.88234881400479,
+      "training_median": 64.57653934,
+      "training_p01": 0.06053134761,
+      "training_p99": 666666.6667,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Act Data Packets",
+      "live_value": 671.0,
+      "training_median": 1.0,
+      "training_p01": 0.0,
+      "training_p99": 33.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Header Length",
+      "live_value": 13420.0,
+      "training_median": 64.0,
+      "training_p01": 20.0,
+      "training_p99": 1512.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd IAT Max",
+      "live_value": 1602320.909500122,
+      "training_median": 111.0,
+      "training_p01": 0.0,
+      "training_p99": 99500000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "live_value": 17325.255052367254,
+      "training_median": 96.5,
+      "training_p01": 0.0,
+      "training_p99": 64000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "live_value": 0.0,
+      "training_median": 3.0,
+      "training_p01": 0.0,
+      "training_p99": 64000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "live_value": 73012.87643276271,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 42700000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "live_value": 11607920.88508606,
+      "training_median": 119.0,
+      "training_p01": 0.0,
+      "training_p99": 118000000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd PSH Flags",
+      "live_value": 1.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "live_value": 30072.0,
+      "training_median": 42.0,
+      "training_p01": 0.0,
+      "training_p99": 4380.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "live_value": 2819.6214605067066,
+      "training_median": 38.0,
+      "training_p01": 0.0,
+      "training_p99": 1375.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "live_value": 6.0,
+      "training_median": 6.0,
+      "training_p01": 0.0,
+      "training_p99": 81.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "live_value": 2552.7324718433056,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1489.250996093784,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packets Length Total",
+      "live_value": 1891966.0,
+      "training_median": 70.0,
+      "training_p01": 0.0,
+      "training_p99": 11607.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "live_value": 57.805081809700994,
+      "training_median": 32.50103759765625,
+      "training_p01": 0.03121355902403593,
+      "training_p99": 600000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "live_value": 20.0,
+      "training_median": 20.0,
+      "training_p01": 20.0,
+      "training_p99": 40.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd URG Flags",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 0.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Max",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 99400000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Mean",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 99300000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Min",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 99300000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Std",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 38100000.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Init Bwd Win Bytes",
+      "live_value": 2047.0,
+      "training_median": -1.0,
+      "training_p01": -1.0,
+      "training_p99": 63222.10000000009,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Init Fwd Win Bytes",
+      "live_value": 920.0,
+      "training_median": 229.0,
+      "training_p01": -1.0,
+      "training_p99": 65535.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "PSH Flag Count",
+      "live_value": 1.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Packet Length Max",
+      "live_value": 30072.0,
+      "training_median": 111.0,
+      "training_p01": 0.0,
+      "training_p99": 10135.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Packet Length Mean",
+      "live_value": 1700.659478885894,
+      "training_median": 66.4000015258789,
+      "training_p01": 0.0,
+      "training_p99": 1378.6666259765625,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Packet Length Min",
+      "live_value": 0.0,
+      "training_median": 6.0,
+      "training_p01": 0.0,
+      "training_p99": 77.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Packet Length Std",
+      "live_value": 2414.5501922047715,
+      "training_median": 35.05424499511719,
+      "training_p01": 0.0,
+      "training_p99": 3113.95263671875,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Packet Length Variance",
+      "live_value": 5830052.630676099,
+      "training_median": 1228.800048828125,
+      "training_p01": 0.0,
+      "training_p99": 9696701.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Protocol",
+      "live_value": 6.0,
+      "training_median": 6.0,
+      "training_p01": 6.0,
+      "training_p99": 17.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "RST Flag Count",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 0.0,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "live_value": 868.0,
+      "training_median": 173.0,
+      "training_p01": 0.0,
+      "training_p99": 89415.62000000058,
+      "status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "live_value": 1891966.0,
+      "training_median": 70.0,
+      "training_p01": 0.0,
+      "training_p99": 11607.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Total Backward Packets",
+      "live_value": 442.0,
+      "training_median": 2.0,
+      "training_p01": 0.0,
+      "training_p99": 69.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "live_value": 671.0,
+      "training_median": 2.0,
+      "training_p01": 1.0,
+      "training_p99": 56.0,
+      "status": "ABOVE_P99"
+    },
+    {
+      "feature": "URG Flag Count",
+      "live_value": 0.0,
+      "training_median": 0.0,
+      "training_p01": 0.0,
+      "training_p99": 1.0,
+      "status": "WITHIN_P01_P99"
+    }
+  ],
+  "production_modified": false,
+  "diagnostic_log_modified": false
+}

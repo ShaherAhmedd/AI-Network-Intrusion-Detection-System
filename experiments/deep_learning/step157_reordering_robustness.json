@@ -1,0 +1,170 @@
+{
+  "step": 157,
+  "status": "PASS",
+  "capture": "captures\\ids_lab_capture.pcap",
+  "scenarios": [
+    {
+      "scenario": "normal_syn_then_response",
+      "input_packets": 2,
+      "legacy": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 2,
+        "reasons": {},
+        "flow_sizes": [
+          2
+        ]
+      },
+      "lifecycle_v2": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 2,
+        "reasons": {},
+        "flow_sizes": [
+          2
+        ]
+      },
+      "difference": 0
+    },
+    {
+      "scenario": "identical_syn_retransmission",
+      "input_packets": 3,
+      "legacy": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 3,
+        "reasons": {},
+        "flow_sizes": [
+          3
+        ]
+      },
+      "lifecycle_v2": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 3,
+        "reasons": {},
+        "flow_sizes": [
+          3
+        ]
+      },
+      "difference": 0
+    },
+    {
+      "scenario": "response_before_initial_syn",
+      "input_packets": 2,
+      "legacy": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 2,
+        "reasons": {},
+        "flow_sizes": [
+          2
+        ]
+      },
+      "lifecycle_v2": {
+        "active_flows": 1,
+        "detached_flows": 1,
+        "total_flows": 2,
+        "preserved_packets": 2,
+        "reasons": {
+          "INITIAL_SYN_AFTER_MIDSTREAM": 1
+        },
+        "flow_sizes": [
+          1,
+          1
+        ]
+      },
+      "difference": 1
+    },
+    {
+      "scenario": "late_original_syn_after_new_sequence",
+      "input_packets": 4,
+      "legacy": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 4,
+        "reasons": {},
+        "flow_sizes": [
+          4
+        ]
+      },
+      "lifecycle_v2": {
+        "active_flows": 1,
+        "detached_flows": 2,
+        "total_flows": 3,
+        "preserved_packets": 4,
+        "reasons": {
+          "NEW_TCP_SYN_SEQUENCE": 2
+        },
+        "flow_sizes": [
+          2,
+          1,
+          1
+        ]
+      },
+      "difference": 2
+    },
+    {
+      "scenario": "out_of_order_packet_timestamps",
+      "input_packets": 3,
+      "legacy": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 3,
+        "reasons": {},
+        "flow_sizes": [
+          3
+        ]
+      },
+      "lifecycle_v2": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 3,
+        "reasons": {},
+        "flow_sizes": [
+          3
+        ]
+      },
+      "difference": 0
+    },
+    {
+      "scenario": "new_syn_sequence_same_endpoints",
+      "input_packets": 4,
+      "legacy": {
+        "active_flows": 1,
+        "detached_flows": 0,
+        "total_flows": 1,
+        "preserved_packets": 4,
+        "reasons": {},
+        "flow_sizes": [
+          4
+        ]
+      },
+      "lifecycle_v2": {
+        "active_flows": 1,
+        "detached_flows": 1,
+        "total_flows": 2,
+        "preserved_packets": 4,
+        "reasons": {
+          "NEW_TCP_SYN_SEQUENCE": 1
+        },
+        "flow_sizes": [
+          2,
+          2
+        ]
+      },
+      "difference": 1
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

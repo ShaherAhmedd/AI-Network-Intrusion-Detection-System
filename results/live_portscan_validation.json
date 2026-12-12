@@ -1,0 +1,31 @@
+{
+  "test_name": "Live Behavioral PortScan Detection",
+  "test_status": "PASS",
+  "test_date": "2026-12-12",
+  "environment": {
+    "source": "Ubuntu Target",
+    "source_ip": "192.168.56.101",
+    "destination": "Windows Host",
+    "destination_ip": "192.168.56.1",
+    "network": "VirtualBox Host-Only"
+  },
+  "results": {
+    "total_logged_events": 66,
+    "ml_flows": 65,
+    "ml_benign": 65,
+    "ml_attacks": 0,
+    "behavioral_alerts": 1,
+    "confirmed_attack": {
+      "timestamp": "2026-12-12T11:13:13.912019+00:00",
+      "event_type": "BEHAVIORAL",
+      "attack_type": "PORT_SCAN",
+      "source_ip": "192.168.56.101",
+      "destination_ip": "192.168.56.1",
+      "unique_ports": 50,
+      "time_window": 5.0,
+      "classification": "ATTACK",
+      "detection_method": "BEHAVIORAL"
+    }
+  },
+  "original_log": "D:\\AI INTRUSION SYSTEM\\outputs\\detection_20261212_130919_020882.json"
+}

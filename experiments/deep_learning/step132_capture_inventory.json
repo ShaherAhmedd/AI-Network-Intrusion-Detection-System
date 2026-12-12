@@ -1,0 +1,38 @@
+{
+  "step": 132,
+  "captures": [
+    {
+      "path": "captures\\ids_lab_capture.pcap",
+      "size_mb": 0.008
+    },
+    {
+      "path": "captures\\portscan_attack.pcap",
+      "size_mb": 0.14
+    }
+  ],
+  "recent_reports": [
+    "step131_model_sensitivity.json",
+    "step130_aggregation_feature_sensitivity.json",
+    "step129_end_to_end_validation.json",
+    "step128_feature_regression.json",
+    "step125_payload_correction_validation.json",
+    "step124_trailing_bytes_audit.json",
+    "step123_length_mismatch_diagnostic.json",
+    "step122_capture_layer_audit.json",
+    "step121_rsc_experiment.json",
+    "step119_live_payload_audit.json",
+    "step121_rsc_disabled.json",
+    "step121_rsc_enabled.json",
+    "step120_segment_pattern.json",
+    "step117_https_alert_feature_diagnostic.json",
+    "step116_production_feature_equivalence.json",
+    "step115_production_extraction_path.json",
+    "step114_pcap_feature_comparison.json",
+    "step113_training_feature_distributions.json",
+    "step112_feature_calculation_audit.json",
+    "step111_feature_compatibility_audit.json"
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,9 @@
+{
+    "model": "1D-CNN",
+    "checkpoint_epoch": 12,
+    "selection_metric": "validation_f1",
+    "selected_threshold": 0.5001667737960815,
+    "validation_f1": 0.94549971453701,
+    "validation_ap": 0.9902831281875488,
+    "validation_roc_auc": 0.9774511864965056
+}

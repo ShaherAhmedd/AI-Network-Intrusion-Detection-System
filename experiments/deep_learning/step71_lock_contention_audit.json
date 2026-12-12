@@ -1,0 +1,7 @@
+{
+  "ingestion_completed_while_inference_blocked": false,
+  "ingestion_latency_ms": 214.362,
+  "inference_delay_test_ms": 200,
+  "lock_contention_observed": true,
+  "production_source_modified": false
+}

@@ -1,0 +1,158 @@
+{
+    "dataset": {
+        "name": "CICIoT2023",
+        "evaluation_subset": true,
+        "total_samples": 1979166,
+        "number_of_features": 39,
+        "number_of_files": 8,
+        "task": "Binary Network Intrusion Detection",
+        "labels": {
+            "0": "Benign",
+            "1": "Attack"
+        },
+        "training_samples": 1384303,
+        "validation_samples": 298164,
+        "test_samples": 296699
+    },
+    "data_quality": {
+        "missing_cells": 112,
+        "infinite_cells": 67,
+        "total_invalid_cells": 179,
+        "duplicate_hash_rows": 420450,
+        "duplicate_percentage": 21.24,
+        "cross_file_hash_groups": 45792,
+        "multiclass_conflict_hash_groups": 36171,
+        "binary_conflict_hash_groups": 358,
+        "binary_conflict_rows": 3066
+    },
+    "preprocessing": {
+        "invalid_values": "Infinity converted to NaN; missing values imputed using training means",
+        "scaling": "Train-only StandardScaler",
+        "split_strategy": "Feature-hash group-aware split",
+        "split_ratio": "70/15/15"
+    },
+    "training": {
+        "framework": "PyTorch",
+        "device": "CPU",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "batch_size": 2048,
+        "maximum_epochs": 15,
+        "early_stopping_patience": 3,
+        "checkpoint_metric": "Validation Average Precision",
+        "threshold_selection_metric": "Validation F1"
+    },
+    "models": {
+        "MLP": {
+            "architecture": "39-128-64-1",
+            "parameters": 13825,
+            "best_epoch": 14
+        },
+        "1D-CNN": {
+            "parameters": 8641,
+            "best_epoch": 12,
+            "description": "Two Conv1D layers applied to 39 tabular traffic features"
+        }
+    },
+    "selected_thresholds": {
+        "MLP": {
+            "model": "MLP",
+            "checkpoint_epoch": 14,
+            "selection_metric": "validation_f1",
+            "selected_threshold": 0.4549960792064667,
+            "validation_f1": 0.9634747715248949,
+            "validation_ap": 0.9942969377462508,
+            "validation_roc_auc": 0.9866146603071081
+        },
+        "1D-CNN": {
+            "model": "1D-CNN",
+            "checkpoint_epoch": 12,
+            "selection_metric": "validation_f1",
+            "selected_threshold": 0.5001667737960815,
+            "validation_f1": 0.94549971453701,
+            "validation_ap": 0.9902831281875488,
+            "validation_roc_auc": 0.9774511864965056
+        }
+    },
+    "final_test_metrics": [
+        {
+            "Model": "MLP",
+            "Threshold": 0.4549960792064667,
+            "Accuracy": 0.9526051655044336,
+            "Precision": 0.9863964287981044,
+            "Recall": 0.9419655935268152,
+            "F1": 0.9636691521079744,
+            "Average_Precision": 0.9943522948012672,
+            "ROC_AUC": 0.9868471999567304,
+            "TP": 186496,
+            "TN": 96141,
+            "FP": 2572,
+            "FN": 11490
+        },
+        {
+            "Model": "1D-CNN",
+            "Threshold": 0.5001667737960815,
+            "Accuracy": 0.9288369694538908,
+            "Precision": 0.9709002034057144,
+            "Recall": 0.9209590577111512,
+            "F1": 0.9452704594233102,
+            "Average_Precision": 0.9902405704378756,
+            "ROC_AUC": 0.9774876039616684,
+            "TP": 182337,
+            "TN": 93248,
+            "FP": 5465,
+            "FN": 15649
+        }
+    ],
+    "class_specific_test_metrics": [
+        {
+            "Class": "Benign",
+            "Samples": 98713,
+            "MLP_Rate_%": 2.6055332124441564,
+            "CNN_Rate_%": 5.536251557545612,
+            "MLP_Errors": 2572,
+            "CNN_Errors": 5465
+        },
+        {
+            "Class": "DDoS",
+            "Samples": 79826,
+            "MLP_Rate_%": 100.0,
+            "CNN_Rate_%": 100.0,
+            "MLP_Errors": 0,
+            "CNN_Errors": 0
+        },
+        {
+            "Class": "DoS",
+            "Samples": 78675,
+            "MLP_Rate_%": 100.0,
+            "CNN_Rate_%": 100.0,
+            "MLP_Errors": 0,
+            "CNN_Errors": 0
+        },
+        {
+            "Class": "PortScan",
+            "Samples": 12371,
+            "MLP_Rate_%": 48.8238622585078,
+            "CNN_Rate_%": 52.25123272168782,
+            "MLP_Errors": 6331,
+            "CNN_Errors": 5907
+        },
+        {
+            "Class": "DNS_Spoofing",
+            "Samples": 27114,
+            "MLP_Rate_%": 80.9729291141108,
+            "CNN_Rate_%": 64.07022202552187,
+            "MLP_Errors": 5159,
+            "CNN_Errors": 9742
+        }
+    ],
+    "selected_primary_model": "MLP",
+    "limitations": [
+        "Subset of CICIoT2023 rather than the full dataset.",
+        "Feature-hash grouping does not establish independent-capture generalization.",
+        "Some feature vectors are associated with conflicting binary labels.",
+        "PortScan and DNS Spoofing have only one source file each.",
+        "1D-CNN operates on tabular features, not genuine temporal sequences.",
+        "No external network dataset was used for independent evaluation."
+    ]
+}

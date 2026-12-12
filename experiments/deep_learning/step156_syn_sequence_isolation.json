@@ -1,0 +1,52 @@
+{
+  "step": 156,
+  "status": "COMPLETE",
+  "capture_duration": 0.12775015830993652,
+  "replay_offset": 0.13775015830993653,
+  "initial_syn_packets": 20,
+  "results": [
+    {
+      "scenario": "unchanged_replay_without_inactivity",
+      "input_packets": 80,
+      "legacy": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "preserved_packets": 80,
+        "reasons": {}
+      },
+      "lifecycle_v2": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "preserved_packets": 80,
+        "reasons": {}
+      },
+      "difference": 0
+    },
+    {
+      "scenario": "new_sequences_without_inactivity",
+      "input_packets": 80,
+      "legacy": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "preserved_packets": 80,
+        "reasons": {}
+      },
+      "lifecycle_v2": {
+        "active_flows": 20,
+        "detached_flows": 20,
+        "total_flows": 40,
+        "preserved_packets": 80,
+        "reasons": {
+          "NEW_TCP_SYN_SEQUENCE": 20
+        }
+      },
+      "difference": 20
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

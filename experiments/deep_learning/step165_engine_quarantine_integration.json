@@ -1,0 +1,49 @@
+{
+  "step": 165,
+  "status": "PASS",
+  "before_recovery": {
+    "received": 7,
+    "active": 1,
+    "detached": 2,
+    "pending_inference": 0,
+    "quarantine": 2,
+    "rejected": 2,
+    "audit_sink": 0,
+    "total_accounted": 7
+  },
+  "after_sink_failure": {
+    "received": 7,
+    "active": 1,
+    "detached": 2,
+    "pending_inference": 0,
+    "quarantine": 2,
+    "rejected": 2,
+    "audit_sink": 0,
+    "total_accounted": 7
+  },
+  "after_audit_recovery": {
+    "received": 7,
+    "active": 1,
+    "detached": 2,
+    "pending_inference": 0,
+    "quarantine": 0,
+    "rejected": 0,
+    "audit_sink": 4,
+    "total_accounted": 7
+  },
+  "inference_failure_detected": true,
+  "pending_after_failure": 3,
+  "inference_calls": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "completed_flow_results": 3,
+  "completed_flow_packets": 3,
+  "audit_records": 4,
+  "final_accounted_packets": 7,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,86 @@
+{
+  "experiment": "real_hgb_background_worker_jsonl",
+  "check_interval_seconds": 0.1,
+  "inactivity_timeout_seconds": 5.0,
+  "fin_grace_seconds": 0.1,
+  "live_capture_included": false,
+  "production_capture_configuration_modified": false,
+  "runs": [
+    {
+      "mode": "baseline",
+      "repetition": 1,
+      "latency_ms": 6059.959,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "classification": "BENIGN",
+      "attack_probability": 0.002667,
+      "persisted_events": 1
+    },
+    {
+      "mode": "baseline",
+      "repetition": 2,
+      "latency_ms": 5097.989,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "classification": "BENIGN",
+      "attack_probability": 0.002667,
+      "persisted_events": 1
+    },
+    {
+      "mode": "baseline",
+      "repetition": 3,
+      "latency_ms": 5099.051,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "classification": "BENIGN",
+      "attack_probability": 0.002667,
+      "persisted_events": 1
+    },
+    {
+      "mode": "termination_aware",
+      "repetition": 1,
+      "latency_ms": 177.675,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "classification": "BENIGN",
+      "attack_probability": 0.002667,
+      "persisted_events": 1
+    },
+    {
+      "mode": "termination_aware",
+      "repetition": 2,
+      "latency_ms": 197.449,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "classification": "BENIGN",
+      "attack_probability": 0.002667,
+      "persisted_events": 1
+    },
+    {
+      "mode": "termination_aware",
+      "repetition": 3,
+      "latency_ms": 176.68,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "classification": "BENIGN",
+      "attack_probability": 0.002667,
+      "persisted_events": 1
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "mean_ms": 5419.0,
+      "median_ms": 5099.051,
+      "min_ms": 5097.989,
+      "max_ms": 6059.959
+    },
+    "termination_aware": {
+      "mean_ms": 183.935,
+      "median_ms": 177.675,
+      "min_ms": 176.68,
+      "max_ms": 197.449
+    },
+    "mean_latency_reduction_ms": 5235.065,
+    "mean_speedup": 29.461
+  }
+}

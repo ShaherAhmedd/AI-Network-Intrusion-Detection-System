@@ -1,0 +1,81 @@
+{
+  "step": 133,
+  "reports": {
+    "step113_training_feature_distributions.json": {
+      "exists": true,
+      "top_level_keys": [
+        "step",
+        "sample_rows",
+        "feature_count",
+        "distributions",
+        "production_modified"
+      ]
+    },
+    "step114_pcap_feature_comparison.json": {
+      "exists": true,
+      "top_level_keys": [
+        "step",
+        "pcap_flows",
+        "extracted_flows",
+        "failed_flows",
+        "comparisons",
+        "production_modified"
+      ]
+    },
+    "step117_https_alert_feature_diagnostic.json": {
+      "exists": true,
+      "top_level_keys": [
+        "step",
+        "matched_record_index",
+        "matching_records",
+        "attack_probability",
+        "feature_count",
+        "features_compared",
+        "outside_training_p01_p99",
+        "outlier_features",
+        "key_features",
+        "all_comparisons",
+        "production_modified",
+        "diagnostic_log_modified"
+      ]
+    }
+  },
+  "captures": {
+    "ids_lab_capture.pcap": {
+      "packet_counts": {
+        "total": 88,
+        "ipv4": 80,
+        "other_ip": 40,
+        "non_ip": 8,
+        "tcp": 40
+      },
+      "unique_directional_flow_keys": 40,
+      "tcp_payload_max": 0,
+      "tcp_payload_mean": 0.0,
+      "tcp_flags": {
+        "S": 20,
+        "RA": 20
+      }
+    },
+    "portscan_attack.pcap": {
+      "packet_counts": {
+        "total": 2005,
+        "non_ip": 4,
+        "ipv4": 2001,
+        "tcp": 2001
+      },
+      "unique_directional_flow_keys": 2000,
+      "tcp_payload_max": 0,
+      "tcp_payload_mean": 0.0,
+      "tcp_flags": {
+        "S": 1000,
+        "SA": 1,
+        "RA": 999,
+        "R": 1
+      }
+    }
+  },
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

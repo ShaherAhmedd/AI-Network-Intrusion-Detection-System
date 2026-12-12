@@ -1,0 +1,9 @@
+{
+    "model": "MLP",
+    "checkpoint_epoch": 14,
+    "selection_metric": "validation_f1",
+    "selected_threshold": 0.4549960792064667,
+    "validation_f1": 0.9634747715248949,
+    "validation_ap": 0.9942969377462508,
+    "validation_roc_auc": 0.9866146603071081
+}

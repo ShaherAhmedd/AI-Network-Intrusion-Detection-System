@@ -1,0 +1,154 @@
+{
+  "step": 95,
+  "passed": 6,
+  "total": 6,
+  "scenarios": [
+    {
+      "scenario": "Final ACK within 100ms grace",
+      "passed": true,
+      "checks": {
+        "expected_packet_groups": true,
+        "expected_expiration_reasons": true,
+        "all_packets_preserved": true,
+        "no_active_flows": true,
+        "no_pending_ready_flows": true
+      },
+      "expected_packet_groups": [
+        6
+      ],
+      "actual_packet_groups": [
+        6
+      ],
+      "expected_reasons": [
+        "TCP_BOTH_FIN_GRACE"
+      ],
+      "actual_reasons": [
+        "TCP_BOTH_FIN_GRACE"
+      ]
+    },
+    {
+      "scenario": "Late ACK after grace",
+      "passed": true,
+      "checks": {
+        "expected_packet_groups": true,
+        "expected_expiration_reasons": true,
+        "all_packets_preserved": true,
+        "no_active_flows": true,
+        "no_pending_ready_flows": true
+      },
+      "expected_packet_groups": [
+        5,
+        1
+      ],
+      "actual_packet_groups": [
+        5,
+        1
+      ],
+      "expected_reasons": [
+        "TCP_BOTH_FIN_GRACE",
+        "INACTIVITY_TIMEOUT"
+      ],
+      "actual_reasons": [
+        "TCP_BOTH_FIN_GRACE",
+        "INACTIVITY_TIMEOUT"
+      ]
+    },
+    {
+      "scenario": "FIN retransmission inside grace",
+      "passed": true,
+      "checks": {
+        "expected_packet_groups": true,
+        "expected_expiration_reasons": true,
+        "all_packets_preserved": true,
+        "no_active_flows": true,
+        "no_pending_ready_flows": true
+      },
+      "expected_packet_groups": [
+        7
+      ],
+      "actual_packet_groups": [
+        7
+      ],
+      "expected_reasons": [
+        "TCP_BOTH_FIN_GRACE"
+      ],
+      "actual_reasons": [
+        "TCP_BOTH_FIN_GRACE"
+      ]
+    },
+    {
+      "scenario": "New connection reuses endpoint tuple",
+      "passed": true,
+      "checks": {
+        "expected_packet_groups": true,
+        "expected_expiration_reasons": true,
+        "all_packets_preserved": true,
+        "no_active_flows": true,
+        "no_pending_ready_flows": true
+      },
+      "expected_packet_groups": [
+        6,
+        3
+      ],
+      "actual_packet_groups": [
+        6,
+        3
+      ],
+      "expected_reasons": [
+        "TCP_BOTH_FIN_GRACE",
+        "INACTIVITY_TIMEOUT"
+      ],
+      "actual_reasons": [
+        "TCP_BOTH_FIN_GRACE",
+        "INACTIVITY_TIMEOUT"
+      ]
+    },
+    {
+      "scenario": "RST immediate completion",
+      "passed": true,
+      "checks": {
+        "expected_packet_groups": true,
+        "expected_expiration_reasons": true,
+        "all_packets_preserved": true,
+        "no_active_flows": true,
+        "no_pending_ready_flows": true
+      },
+      "expected_packet_groups": [
+        4
+      ],
+      "actual_packet_groups": [
+        4
+      ],
+      "expected_reasons": [
+        "TCP_RST"
+      ],
+      "actual_reasons": [
+        "TCP_RST"
+      ]
+    },
+    {
+      "scenario": "Single FIN inactivity fallback",
+      "passed": true,
+      "checks": {
+        "expected_packet_groups": true,
+        "expected_expiration_reasons": true,
+        "all_packets_preserved": true,
+        "no_active_flows": true,
+        "no_pending_ready_flows": true
+      },
+      "expected_packet_groups": [
+        4
+      ],
+      "actual_packet_groups": [
+        4
+      ],
+      "expected_reasons": [
+        "INACTIVITY_TIMEOUT"
+      ],
+      "actual_reasons": [
+        "INACTIVITY_TIMEOUT"
+      ]
+    }
+  ],
+  "production_modified": false
+}

@@ -57,9 +57,12 @@ class IntrusionDetectionModel:
         if not np.isfinite(X.to_numpy(dtype=float)).all():
             raise ValueError("Features contain NaN or infinity.")
 
-        prediction = int(self.model.predict(X)[0])
-
         probabilities = self.model.predict_proba(X)[0]
+
+        # Derive classification from the estimator's own class ordering.
+        prediction = int(
+            self.model.classes_[int(np.argmax(probabilities))]
+        )
 
         probability_map = {
             int(label): float(probability)

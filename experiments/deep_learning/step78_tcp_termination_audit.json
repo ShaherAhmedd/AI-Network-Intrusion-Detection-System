@@ -1,0 +1,76 @@
+{
+  "experiment": "synthetic_tcp_termination",
+  "production_source_modified": false,
+  "production_timeout_modified": false,
+  "scenarios": {
+    "graceful_close": {
+      "baseline": {
+        "packets_processed": 9,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00013317,
+        "omitted_packets": 0
+      },
+      "first_fin": {
+        "packets_processed": 6,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00018318,
+        "omitted_packets": 3
+      },
+      "termination": {
+        "packets_processed": 8,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00016365,
+        "omitted_packets": 1
+      }
+    },
+    "reset_close": {
+      "baseline": {
+        "packets_processed": 6,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00032291,
+        "omitted_packets": 0
+      },
+      "first_fin": {
+        "packets_processed": 6,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00032291,
+        "omitted_packets": 0
+      },
+      "termination": {
+        "packets_processed": 6,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00032291,
+        "omitted_packets": 0
+      }
+    },
+    "half_close_with_server_data": {
+      "baseline": {
+        "packets_processed": 9,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00014665,
+        "omitted_packets": 0
+      },
+      "first_fin": {
+        "packets_processed": 5,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00091517,
+        "omitted_packets": 4
+      },
+      "termination": {
+        "packets_processed": 8,
+        "classification": "BENIGN",
+        "prediction": 0,
+        "attack_probability": 0.00023814,
+        "omitted_packets": 1
+      }
+    }
+  }
+}

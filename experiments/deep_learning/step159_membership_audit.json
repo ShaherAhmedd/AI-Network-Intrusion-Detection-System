@@ -1,0 +1,137 @@
+{
+  "step": 159,
+  "status": "COMPLETE",
+  "scenarios": [
+    {
+      "scenario": "late_old_syn_after_new_syn",
+      "input_packets": 4,
+      "detached": [
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "timestamp": 0.0,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            },
+            {
+              "timestamp": 0.1,
+              "seq": 0,
+              "flags": "RA",
+              "src": "192.168.100.10",
+              "dst": "192.168.100.20"
+            }
+          ]
+        }
+      ],
+      "active": [
+        {
+          "packets": [
+            {
+              "timestamp": 0.2,
+              "seq": 1063030316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            },
+            {
+              "timestamp": 0.3,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            }
+          ]
+        }
+      ],
+      "syn_history_entries": 2,
+      "preserved_packets": 4
+    },
+    {
+      "scenario": "inactivity_resets_history",
+      "input_packets": 3,
+      "detached": [
+        {
+          "reason": "INACTIVITY_TIMEOUT_BEFORE_APPEND",
+          "packets": [
+            {
+              "timestamp": 0.0,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            },
+            {
+              "timestamp": 0.1,
+              "seq": 0,
+              "flags": "RA",
+              "src": "192.168.100.10",
+              "dst": "192.168.100.20"
+            }
+          ]
+        }
+      ],
+      "active": [
+        {
+          "packets": [
+            {
+              "timestamp": 10.0,
+              "seq": 1063030316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            }
+          ]
+        }
+      ],
+      "syn_history_entries": 1,
+      "preserved_packets": 3
+    },
+    {
+      "scenario": "repeated_syn_signature",
+      "input_packets": 4,
+      "detached": [],
+      "active": [
+        {
+          "packets": [
+            {
+              "timestamp": 0.0,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            },
+            {
+              "timestamp": 0.1,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            },
+            {
+              "timestamp": 0.2,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            },
+            {
+              "timestamp": 0.3,
+              "seq": 1062930316,
+              "flags": "S",
+              "src": "192.168.100.20",
+              "dst": "192.168.100.10"
+            }
+          ]
+        }
+      ],
+      "syn_history_entries": 1,
+      "preserved_packets": 4
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

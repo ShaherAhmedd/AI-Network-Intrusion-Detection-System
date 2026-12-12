@@ -1,0 +1,46 @@
+{
+  "experiment": "real_pcap_hgb_prediction_equivalence",
+  "captures": [
+    {
+      "flows_compared": 1000,
+      "prediction_mismatches": 0,
+      "probability_mismatches": 0,
+      "packet_count_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "baseline_attack_predictions": 0,
+      "optimized_attack_predictions": 0,
+      "baseline_reasons": {
+        "INACTIVITY_TIMEOUT": 1000
+      },
+      "optimized_reasons": {
+        "TCP_RST": 1000
+      },
+      "mismatch_examples": [],
+      "capture": "portscan_attack.pcap",
+      "inference_elapsed_seconds": 10.265
+    },
+    {
+      "flows_compared": 20,
+      "prediction_mismatches": 0,
+      "probability_mismatches": 0,
+      "packet_count_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "baseline_attack_predictions": 0,
+      "optimized_attack_predictions": 0,
+      "baseline_reasons": {
+        "INACTIVITY_TIMEOUT": 20
+      },
+      "optimized_reasons": {
+        "TCP_RST": 20
+      },
+      "mismatch_examples": [],
+      "capture": "ids_lab_capture.pcap",
+      "inference_elapsed_seconds": 0.157
+    }
+  ],
+  "live_capture_configuration_modified": false,
+  "trained_model_modified": false,
+  "all_predictions_identical": true,
+  "all_probabilities_identical": true,
+  "all_packet_counts_identical": true
+}

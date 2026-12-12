@@ -1,0 +1,16 @@
+{
+  "step": 134,
+  "model_type": "HistGradientBoostingClassifier",
+  "model_classes": [
+    "0",
+    "1"
+  ],
+  "model_feature_count": 63,
+  "https_attack_probability": 0.650021637787422,
+  "recovered_feature_count": 63,
+  "missing_features": [],
+  "complete_feature_vector": true,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

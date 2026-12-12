@@ -1,0 +1,236 @@
+{
+  "step": 160,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "late_old_syn",
+      "input_packets": 4,
+      "active": [
+        [
+          {
+            "time": 0.2,
+            "seq": 1063030316,
+            "flags": "S"
+          }
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.0,
+              "seq": 1062930316,
+              "flags": "S"
+            },
+            {
+              "time": 0.1,
+              "seq": 0,
+              "flags": "RA"
+            }
+          ]
+        }
+      ],
+      "quarantine": [
+        {
+          "time": 0.3,
+          "seq": 1062930316,
+          "reason": "LATE_PREVIOUS_SYN"
+        }
+      ],
+      "history_entries": 2,
+      "accounted_packets": 4
+    },
+    {
+      "scenario": "normal_retransmission",
+      "input_packets": 3,
+      "active": [
+        [
+          {
+            "time": 0.0,
+            "seq": 1062930316,
+            "flags": "S"
+          },
+          {
+            "time": 0.1,
+            "seq": 1062930316,
+            "flags": "S"
+          },
+          {
+            "time": 0.2,
+            "seq": 0,
+            "flags": "RA"
+          }
+        ]
+      ],
+      "detached": [],
+      "quarantine": [],
+      "history_entries": 1,
+      "accounted_packets": 3
+    },
+    {
+      "scenario": "inactivity_reset",
+      "input_packets": 3,
+      "active": [
+        [
+          {
+            "time": 10.0,
+            "seq": 1063030316,
+            "flags": "S"
+          }
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "INACTIVITY_TIMEOUT_BEFORE_APPEND",
+          "packets": [
+            {
+              "time": 0.0,
+              "seq": 1062930316,
+              "flags": "S"
+            },
+            {
+              "time": 0.1,
+              "seq": 0,
+              "flags": "RA"
+            }
+          ]
+        }
+      ],
+      "quarantine": [],
+      "history_entries": 1,
+      "accounted_packets": 3
+    },
+    {
+      "scenario": "bounded_history",
+      "input_packets": 12,
+      "active": [
+        [
+          {
+            "time": 1.1,
+            "seq": 1064030316,
+            "flags": "S"
+          }
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.0,
+              "seq": 1062930316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.1,
+              "seq": 1063030316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.2,
+              "seq": 1063130316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.30000000000000004,
+              "seq": 1063230316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.4,
+              "seq": 1063330316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.5,
+              "seq": 1063430316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.6000000000000001,
+              "seq": 1063530316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.7000000000000001,
+              "seq": 1063630316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.8,
+              "seq": 1063730316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 0.9,
+              "seq": 1063830316,
+              "flags": "S"
+            }
+          ]
+        },
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets": [
+            {
+              "time": 1.0,
+              "seq": 1063930316,
+              "flags": "S"
+            }
+          ]
+        }
+      ],
+      "quarantine": [],
+      "history_entries": 4,
+      "accounted_packets": 12
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

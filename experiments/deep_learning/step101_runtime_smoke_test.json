@@ -1,0 +1,53 @@
+{
+  "step": 101,
+  "passed": 4,
+  "total": 4,
+  "tests": [
+    {
+      "source": "local",
+      "mode": "baseline",
+      "passed": true,
+      "termination_aware": false,
+      "fin_grace": 0.1,
+      "log_path": "D:\\AI INTRUSION SYSTEM\\outputs\\controlled_local_baseline.jsonl",
+      "imports_successful": true,
+      "project_root_correct": true,
+      "network_capture_started": false
+    },
+    {
+      "source": "local",
+      "mode": "optimized",
+      "passed": true,
+      "termination_aware": true,
+      "fin_grace": 0.1,
+      "log_path": "D:\\AI INTRUSION SYSTEM\\outputs\\controlled_local_optimized.jsonl",
+      "imports_successful": true,
+      "project_root_correct": true,
+      "network_capture_started": false
+    },
+    {
+      "source": "remote",
+      "mode": "baseline",
+      "passed": true,
+      "termination_aware": false,
+      "fin_grace": 0.1,
+      "log_path": "D:\\AI INTRUSION SYSTEM\\outputs\\controlled_remote_baseline.jsonl",
+      "imports_successful": true,
+      "project_root_correct": true,
+      "network_capture_started": false
+    },
+    {
+      "source": "remote",
+      "mode": "optimized",
+      "passed": true,
+      "termination_aware": true,
+      "fin_grace": 0.1,
+      "log_path": "D:\\AI INTRUSION SYSTEM\\outputs\\controlled_remote_optimized.jsonl",
+      "imports_successful": true,
+      "project_root_correct": true,
+      "network_capture_started": false
+    }
+  ],
+  "production_modified": false,
+  "network_capture_started": false
+}

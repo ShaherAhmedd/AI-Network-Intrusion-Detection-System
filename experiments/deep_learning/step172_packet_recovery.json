@@ -1,0 +1,18 @@
+{
+  "step": 172,
+  "status": "PASS",
+  "flow_count": 20,
+  "packet_count": 40,
+  "checks": {
+    "flows_persisted": true,
+    "packets_persisted": true,
+    "all_flows_completed": true,
+    "interrupted_flows_retried": true,
+    "other_flows_processed_once": true,
+    "packet_counts_preserved": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step172_packet_recovery.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

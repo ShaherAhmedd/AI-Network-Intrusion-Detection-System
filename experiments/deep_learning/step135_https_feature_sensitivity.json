@@ -1,0 +1,579 @@
+{
+  "step": 135,
+  "analysis_type": "one_feature_at_a_time_median_substitution",
+  "recorded_attack_probability": 0.650021637787422,
+  "reproduced_attack_probability": 0.650021637787422,
+  "features_tested": 63,
+  "results": [
+    {
+      "feature": "Bwd Packet Length Mean",
+      "original_value": 1.9638009049773755,
+      "training_median": 97.0,
+      "modified_attack_probability": 0.0574874922767143,
+      "probability_change": -0.5925341455107076,
+      "absolute_change": 0.5925341455107076,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Init Bwd Win Bytes",
+      "original_value": 2047.0,
+      "training_median": -1.0,
+      "modified_attack_probability": 0.06942568417073468,
+      "probability_change": -0.5805959536166873,
+      "absolute_change": 0.5805959536166873,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Total Backward Packets",
+      "original_value": 442.0,
+      "training_median": 2.0,
+      "modified_attack_probability": 0.10567411218465603,
+      "probability_change": -0.5443475256027659,
+      "absolute_change": 0.5443475256027659,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Init Fwd Win Bytes",
+      "original_value": 920.0,
+      "training_median": 229.0,
+      "modified_attack_probability": 0.17418133074182338,
+      "probability_change": -0.47584030704559854,
+      "absolute_change": 0.47584030704559854,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Header Length",
+      "original_value": 9840.0,
+      "training_median": 40.0,
+      "modified_attack_probability": 0.23269024035711744,
+      "probability_change": -0.4173313974303045,
+      "absolute_change": 0.4173313974303045,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "original_value": 73012.87643276271,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.3476321261043821,
+      "probability_change": -0.30238951168303985,
+      "absolute_change": 0.30238951168303985,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Act Data Packets",
+      "original_value": 671.0,
+      "training_median": 1.0,
+      "modified_attack_probability": 0.3576333143967943,
+      "probability_change": -0.29238832339062765,
+      "absolute_change": 0.29238832339062765,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "original_value": 11607920.88508606,
+      "training_median": 119.0,
+      "modified_attack_probability": 0.423152387274317,
+      "probability_change": -0.22686925051310497,
+      "absolute_change": 0.22686925051310497,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "ACK Flag Count",
+      "original_value": 1.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.8554822761767147,
+      "probability_change": 0.20546063838929274,
+      "absolute_change": 0.20546063838929274,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Max",
+      "original_value": 1602320.909500122,
+      "training_median": 111.0,
+      "modified_attack_probability": 0.8545512672677936,
+      "probability_change": 0.20452962948037168,
+      "absolute_change": 0.20452962948037168,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Total",
+      "original_value": 11607923.030853271,
+      "training_median": 4.0,
+      "modified_attack_probability": 0.4510454553987364,
+      "probability_change": -0.19897618238868553,
+      "absolute_change": 0.19897618238868553,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "PSH Flag Count",
+      "original_value": 1.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.490884042670094,
+      "probability_change": -0.15913759511732795,
+      "absolute_change": 0.15913759511732795,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "original_value": 2819.6214605067066,
+      "training_median": 38.0,
+      "modified_attack_probability": 0.5001149062229805,
+      "probability_change": -0.14990673156444145,
+      "absolute_change": 0.14990673156444145,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Bwd Packets Length Total",
+      "original_value": 868.0,
+      "training_median": 173.0,
+      "modified_attack_probability": 0.7784509098122143,
+      "probability_change": 0.12842927202479237,
+      "absolute_change": 0.12842927202479237,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Avg Packet Size",
+      "original_value": 1699.1328545780968,
+      "training_median": 84.75,
+      "modified_attack_probability": 0.5419455578672628,
+      "probability_change": -0.10807607992015911,
+      "absolute_change": 0.10807607992015911,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packets Length Total",
+      "original_value": 1891966.0,
+      "training_median": 70.0,
+      "modified_attack_probability": 0.5528601389081872,
+      "probability_change": -0.09716149887923475,
+      "absolute_change": 0.09716149887923475,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "original_value": 30072.0,
+      "training_median": 42.0,
+      "modified_attack_probability": 0.5545291373532842,
+      "probability_change": -0.0954925004341377,
+      "absolute_change": 0.0954925004341377,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd Header Length",
+      "original_value": 13420.0,
+      "training_median": 64.0,
+      "modified_attack_probability": 0.5577353208442235,
+      "probability_change": -0.09228631694319844,
+      "absolute_change": 0.09228631694319844,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "original_value": 671.0,
+      "training_median": 2.0,
+      "modified_attack_probability": 0.7168673889621179,
+      "probability_change": 0.06684575117469593,
+      "absolute_change": 0.06684575117469593,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Fwd PSH Flags",
+      "original_value": 1.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.7167840346342619,
+      "probability_change": 0.06676239684683993,
+      "absolute_change": 0.06676239684683993,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Std",
+      "original_value": 92055.31916252403,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.587481348810951,
+      "probability_change": -0.0625402889764709,
+      "absolute_change": 0.0625402889764709,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Packet Length Max",
+      "original_value": 30072.0,
+      "training_median": 111.0,
+      "modified_attack_probability": 0.5901172955739621,
+      "probability_change": -0.05990434221345986,
+      "absolute_change": 0.05990434221345986,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Packet Length Min",
+      "original_value": 0.0,
+      "training_median": 6.0,
+      "modified_attack_probability": 0.7022395543383839,
+      "probability_change": 0.052217916550961974,
+      "absolute_change": 0.052217916550961974,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Max",
+      "original_value": 1602320.909500122,
+      "training_median": 50854.0,
+      "modified_attack_probability": 0.6099699182928315,
+      "probability_change": -0.04005171949459041,
+      "absolute_change": 0.04005171949459041,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "original_value": 17325.255052367254,
+      "training_median": 96.5,
+      "modified_attack_probability": 0.6110486412931271,
+      "probability_change": -0.038972996494294865,
+      "absolute_change": 0.038972996494294865,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "original_value": 0.0,
+      "training_median": 6.0,
+      "modified_attack_probability": 0.6113114247395808,
+      "probability_change": -0.03871021304784117,
+      "absolute_change": 0.03871021304784117,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "original_value": 0.0,
+      "training_median": 3.0,
+      "modified_attack_probability": 0.6880995658795404,
+      "probability_change": 0.03807792809211841,
+      "absolute_change": 0.03807792809211841,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "original_value": 868.0,
+      "training_median": 104.0,
+      "modified_attack_probability": 0.6131493066151221,
+      "probability_change": -0.03687233117229982,
+      "absolute_change": 0.03687233117229982,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "original_value": 2552.7324718433056,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.6744820102017457,
+      "probability_change": 0.02446037241432375,
+      "absolute_change": 0.02446037241432375,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Flow IAT Std",
+      "original_value": 56995.43122804468,
+      "training_median": 14818.8759765625,
+      "modified_attack_probability": 0.6257337707561867,
+      "probability_change": -0.0242878670312352,
+      "absolute_change": 0.0242878670312352,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow Duration",
+      "original_value": 11607975.959777832,
+      "training_median": 61259.0,
+      "modified_attack_probability": 0.6717226886527572,
+      "probability_change": 0.021701050865335247,
+      "absolute_change": 0.021701050865335247,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Min",
+      "original_value": 0.0,
+      "training_median": 4.0,
+      "modified_attack_probability": 0.6589611646952598,
+      "probability_change": 0.008939526907837836,
+      "absolute_change": 0.008939526907837836,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Packet Length Std",
+      "original_value": 2414.5501922047715,
+      "training_median": 35.05424499511719,
+      "modified_attack_probability": 0.6414466295510182,
+      "probability_change": -0.00857500823640378,
+      "absolute_change": 0.00857500823640378,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Max",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Mean",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Min",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Active Std",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Max",
+      "original_value": 1692547.082901001,
+      "training_median": 4.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "original_value": 26321.82093164007,
+      "training_median": 4.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd IAT Min",
+      "original_value": 7.152557373046875,
+      "training_median": 3.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "original_value": 41.23981900452489,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "original_value": 38.077267004303785,
+      "training_median": 18.836471557617188,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Down/Up Ratio",
+      "original_value": 0.6587183308494784,
+      "training_median": 1.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "ECE Flag Count",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "FIN Flag Count",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "original_value": 163063.2253683809,
+      "training_median": 3694.422501,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "original_value": 10438.827301958481,
+      "training_median": 24307.83203125,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Flow Packets/s",
+      "original_value": 95.88234881400479,
+      "training_median": 64.57653934,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "original_value": 6.0,
+      "training_median": 6.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "original_value": 57.805081809700994,
+      "training_median": 32.50103759765625,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd Seg Size Min",
+      "original_value": 20.0,
+      "training_median": 20.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Fwd URG Flags",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Max",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Mean",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Min",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Idle Std",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Packet Length Mean",
+      "original_value": 1700.659478885894,
+      "training_median": 66.4000015258789,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "Packet Length Variance",
+      "original_value": 5830052.630676099,
+      "training_median": 1228.800048828125,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Protocol",
+      "original_value": 6.0,
+      "training_median": 6.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "RST Flag Count",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "original_value": 868.0,
+      "training_median": 173.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "original_value": 1891966.0,
+      "training_median": 70.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "ABOVE_P99"
+    },
+    {
+      "feature": "URG Flag Count",
+      "original_value": 0.0,
+      "training_median": 0.0,
+      "modified_attack_probability": 0.650021637787422,
+      "probability_change": 0.0,
+      "absolute_change": 0.0,
+      "outlier_status": "WITHIN_P01_P99"
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

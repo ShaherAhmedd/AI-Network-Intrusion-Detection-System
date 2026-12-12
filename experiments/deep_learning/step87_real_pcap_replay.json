@@ -1,0 +1,93 @@
+{
+  "experiment": "actual_flow_manager_offline_replay",
+  "production_modified": false,
+  "real_hgb_inference_included": false,
+  "captures": [
+    {
+      "capture": "portscan_attack.pcap",
+      "baseline": {
+        "mode": "baseline",
+        "capture": "portscan_attack.pcap",
+        "packet_counts": {
+          "total_packets": 2005,
+          "non_ipv4_skipped": 4
+        },
+        "accepted_packets": 2001,
+        "completed_flows": 1000,
+        "output_packet_count": 2001,
+        "missing_packet_occurrences": 0,
+        "extra_packet_occurrences": 0,
+        "expiration_reasons": {
+          "INACTIVITY_TIMEOUT": 1000
+        },
+        "fragmented_endpoint_keys": 0,
+        "max_segments_per_endpoint_key": 1
+      },
+      "optimized": {
+        "mode": "optimized",
+        "capture": "portscan_attack.pcap",
+        "packet_counts": {
+          "total_packets": 2005,
+          "non_ipv4_skipped": 4
+        },
+        "accepted_packets": 2001,
+        "completed_flows": 1000,
+        "output_packet_count": 2001,
+        "missing_packet_occurrences": 0,
+        "extra_packet_occurrences": 0,
+        "expiration_reasons": {
+          "TCP_RST": 1000
+        },
+        "fragmented_endpoint_keys": 0,
+        "max_segments_per_endpoint_key": 1
+      },
+      "identical_packet_groups": true,
+      "same_accepted_packet_count": true,
+      "lossless_replay": true
+    },
+    {
+      "capture": "ids_lab_capture.pcap",
+      "baseline": {
+        "mode": "baseline",
+        "capture": "ids_lab_capture.pcap",
+        "packet_counts": {
+          "total_packets": 88,
+          "non_tcp_udp_skipped": 40,
+          "non_ipv4_skipped": 8
+        },
+        "accepted_packets": 40,
+        "completed_flows": 20,
+        "output_packet_count": 40,
+        "missing_packet_occurrences": 0,
+        "extra_packet_occurrences": 0,
+        "expiration_reasons": {
+          "INACTIVITY_TIMEOUT": 20
+        },
+        "fragmented_endpoint_keys": 0,
+        "max_segments_per_endpoint_key": 1
+      },
+      "optimized": {
+        "mode": "optimized",
+        "capture": "ids_lab_capture.pcap",
+        "packet_counts": {
+          "total_packets": 88,
+          "non_tcp_udp_skipped": 40,
+          "non_ipv4_skipped": 8
+        },
+        "accepted_packets": 40,
+        "completed_flows": 20,
+        "output_packet_count": 40,
+        "missing_packet_occurrences": 0,
+        "extra_packet_occurrences": 0,
+        "expiration_reasons": {
+          "TCP_RST": 20
+        },
+        "fragmented_endpoint_keys": 0,
+        "max_segments_per_endpoint_key": 1
+      },
+      "identical_packet_groups": true,
+      "same_accepted_packet_count": true,
+      "lossless_replay": true
+    }
+  ]
+}

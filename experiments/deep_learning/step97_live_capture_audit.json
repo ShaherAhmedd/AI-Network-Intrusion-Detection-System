@@ -1,0 +1,84 @@
+{
+  "step": 97,
+  "production_modified": false,
+  "files": [
+    {
+      "path": "D:\\AI INTRUSION SYSTEM\\src\\run_detection.py",
+      "exists": true,
+      "engine_and_capture_calls": [
+        {
+          "call": "LoggedDetectionEngine",
+          "line": 43,
+          "source": "    engine = LoggedDetectionEngine(\n        log_path=log_path,\n        inactivity_timeout=args.timeout,\n        check_interval=1.0\n    )"
+        },
+        {
+          "call": "start",
+          "line": 67,
+          "source": "    engine.start()"
+        },
+        {
+          "call": "sniff",
+          "line": 70,
+          "source": "        sniff(\n            iface=args.interface,\n            prn=handle_packet,\n            store=False\n        )"
+        },
+        {
+          "call": "stop",
+          "line": 80,
+          "source": "        engine.stop()"
+        }
+      ],
+      "top_level_functions": [
+        "main"
+      ]
+    },
+    {
+      "path": "D:\\AI INTRUSION SYSTEM\\src\\remote_live_capture.py",
+      "exists": true,
+      "engine_and_capture_calls": [
+        {
+          "call": "LoggedDetectionEngine",
+          "line": 128,
+          "source": "    engine = LoggedDetectionEngine(\n        log_path=LOG_PATH,\n        inactivity_timeout=5.0,\n        check_interval=1.0,\n    )"
+        },
+        {
+          "call": "start",
+          "line": 139,
+          "source": "        engine.start()"
+        },
+        {
+          "call": "stop",
+          "line": 184,
+          "source": "        engine.stop()"
+        }
+      ],
+      "top_level_functions": [
+        "start_remote_capture",
+        "read_exact",
+        "stream_packets",
+        "run_live_detection"
+      ]
+    },
+    {
+      "path": "D:\\AI INTRUSION SYSTEM\\src\\live_detection.py",
+      "exists": true,
+      "engine_and_capture_calls": [
+        {
+          "call": "start",
+          "line": 453,
+          "source": "        self.worker.start()"
+        },
+        {
+          "call": "stop",
+          "line": 603,
+          "source": "        super().stop()"
+        }
+      ],
+      "top_level_functions": [
+        "super_add_packet_compat",
+        "detect_network_flow",
+        "analyze_packet_flow",
+        "detection_to_event"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "step": 141,
+  "source": "src\\live_detection.py",
+  "methods": {
+    "NetworkFlowManager": {
+      "get_flow_key": {
+        "start": 186,
+        "end": 203
+      },
+      "add_packet": {
+        "start": 204,
+        "end": 213
+      }
+    },
+    "AutoDetectionFlowManager": {
+      "__init__": {
+        "start": 233,
+        "end": 248
+      },
+      "add_packet": {
+        "start": 249,
+        "end": 300
+      },
+      "expire_flows": {
+        "start": 301,
+        "end": 317
+      },
+      "detach_expired_flows": {
+        "start": 319,
+        "end": 341
+      },
+      "_detach_one": {
+        "start": 343,
+        "end": 349
+      }
+    },
+    "LiveDetectionEngine": {
+      "__init__": {
+        "start": 353,
+        "end": 376
+      },
+      "process_packet": {
+        "start": 377,
+        "end": 395
+      },
+      "check_expired_flows": {
+        "start": 397,
+        "end": 434
+      },
+      "_expiration_loop": {
+        "start": 435,
+        "end": 440
+      },
+      "start": {
+        "start": 441,
+        "end": 453
+      },
+      "stop": {
+        "start": 454,
+        "end": 462
+      }
+    }
+  },
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -4,7 +4,7 @@
 
 An AI-powered Network Intrusion Detection and Prevention System (NIDPS) designed to analyze network traffic, identify potentially malicious activities using machine learning, and provide an interactive monitoring dashboard.
 
-> **Project Status:** Active Development
+> **Project Status:** Working Live Detection Prototype (Dashboard and Prevention Not Yet Verified)
 > **Team Size:** 2 Members
 > **Project Type:** University Research & Implementation Project
 
@@ -142,7 +142,7 @@ BENIGN / ATTACK Prediction
 
 ---
 
-## 🏗️ 5. Planned System Architecture
+## 🏗️ 5. System Architecture (Implemented Detection and Planned Extensions)
 
 ```text
                 NETWORK TRAFFIC
@@ -351,35 +351,73 @@ Both components should agree on the final data schema before integration.
 
 ---
 
-## 📊 11. Current Development Progress
+## 11. Current Development Progress
 
-| Component                           | Status       |
-| ----------------------------------- | ------------ |
-| Dataset acquisition and exploration | Completed    |
-| Initial preprocessing and cleaning  | Completed    |
-| Binary classification experiments   | Completed    |
-| Model comparison                    | Completed    |
-| Initial flow feature extraction     | Experimental |
-| Initial packet capture              | Experimental |
-| Continuous real-time detection      | Pending      |
-| Streamlit dashboard                 | Pending      |
-| Alert and event logging             | Pending      |
-| Prevention simulation               | Pending      |
-| Full system integration             | Pending      |
-| End-to-end evaluation               | Pending      |
+| Component | Status |
+|---|---|
+| CIC-IDS2017 ML experiments | Completed |
+| CICIoT2023 MLP and CNN experiments | Completed |
+| Live packet capture using Scapy/Npcap | Verified |
+| Live flow processing and HGB inference | Verified |
+| Normal HTTP traffic test | Verified |
+| Behavioral PortScan detection | Verified |
+| JSON event logging | Verified |
+| Live PortScan evidence preservation | Completed |
+| CICIoT2023 standalone inference | Verified |
+| CICIoT2023 live packet integration | Not implemented |
+| Dashboard integration | Not verified |
+| Automatic prevention/blocking | Not verified |
+| Broader live attack evaluation | Pending |
+
+### Verified Live Detection Test
+
+On December 12, 2026, the system was tested using
+a controlled VirtualBox Host-Only network.
+
+The live PortScan test produced:
+
+- 354 captured packets.
+- 65 ML-analyzed flows.
+- 65 HGB predictions classified as BENIGN.
+- 1 behavioral PORT_SCAN alert.
+- 50 unique destination ports within a 5-second window.
+- Successfully saved JSON detection evidence.
+
+Evidence: `results/live_portscan_validation.json`
+
+The behavioral alert demonstrates detection of the
+controlled scanning pattern. It does not establish
+general real-world attack detection accuracy.
 
 ---
 
-## 🚧 12. Known Limitations
+## 12. Known Limitations
 
-The project currently has several important limitations:
+1. **Generalization:** Offline evaluation results do not
+   guarantee performance on previously unseen networks.
 
-1. **Dataset generalization:** Performance can vary across different attack categories and previously unseen traffic.
-2. **Feature compatibility:** Features extracted from live packets must be validated against the dataset's original feature-generation methodology.
-3. **Live monitoring:** A continuously operating detection service has not yet been completed.
-4. **Attack classification:** The current primary classification objective is binary detection rather than complete multiclass attack identification.
-5. **Prevention:** Automated network blocking is not implemented; prevention is planned as a controlled educational simulation.
-6. **Reproducibility:** The current repository does not yet include the dataset, trained model artifacts, or a complete application dependency specification.
+2. **Live feature compatibility:** Live-extracted features
+   require continued validation against training features.
+
+3. **Model integration:** The live pipeline currently uses
+   the original HGB model, while CICIoT2023 MLP and CNN
+   experiments remain separate.
+
+4. **PortScan detection:** Behavioral detection was verified
+   in a controlled laboratory scenario, not across a
+   comprehensive range of scanning techniques.
+
+5. **Attack coverage:** Additional attack categories have
+   not been comprehensively validated using live traffic.
+
+6. **Dashboard:** End-to-end dashboard integration has not
+   been verified.
+
+7. **Prevention:** Automatic blocking and prevention
+   responses have not been verified.
+
+8. **Reproducibility:** The setup depends on local datasets,
+   trained artifacts, and the configured VirtualBox network.
 
 ---
 
@@ -432,3 +470,101 @@ Planned improvements include:
 ---
 
 **Developed as a university research and implementation project.**
+
+---
+
+## CICIoT2023 Deep Learning Extension
+
+### Overview
+
+This extension evaluates Deep Learning models using
+a selected subset of CICIoT2023 network traffic.
+
+It remains separate from the original CIC-IDS2017
+live detection pipeline because their feature
+schemas and preprocessing requirements differ.
+
+### Dataset
+
+- Total samples: 1,979,166
+- Features: 39
+- Source files: 8
+- Task: Binary classification (Benign vs Attack)
+
+### Dataset Splitting
+
+| Split | Samples |
+|---|---:|
+| Training | 1,384,303 |
+| Validation | 298,164 |
+| Testing | 296,699 |
+
+Feature-hash group-aware splitting was used to
+prevent matching feature hashes across partitions.
+
+The feature scaler was fitted using training data only.
+
+### Deep Learning Architectures
+
+| Model | Parameters | Best Epoch |
+|---|---:|---:|
+| MLP | 13,825 | 14 |
+| 1D-CNN | 8,641 | 12 |
+
+### Final Test Results
+
+| Metric | MLP | 1D-CNN |
+|---|---:|---:|
+| Accuracy | 95.26% | 92.88% |
+| Precision | 98.64% | 97.09% |
+| Recall | 94.20% | 92.10% |
+| F1-score | 96.37% | 94.53% |
+| Average Precision | 99.44% | 99.02% |
+| ROC-AUC | 98.68% | 97.75% |
+
+### Attack-Specific Detection
+
+| Attack Type | MLP | 1D-CNN |
+|---|---:|---:|
+| DDoS | 100.00% | 100.00% |
+| DoS | 100.00% | 100.00% |
+| PortScan | 48.82% | 52.25% |
+| DNS Spoofing | 80.97% | 64.07% |
+
+### Standalone Inference
+
+Module: `src/ciciot2023_inference.py`
+
+The standalone module loads the trained MLP,
+training-only StandardScaler, and selected threshold.
+
+It requires the exact 39 CICIoT2023 features.
+It does not currently extract features from
+live network packets.
+
+### Experimental Limitations
+
+- This experiment uses only a subset of CICIoT2023.
+- Feature-hash splitting is not capture-independent.
+- Some feature vectors have conflicting labels.
+- PortScan and DNS Spoofing each use one source file.
+- The CNN operates on tabular features, not sequences.
+- External generalization has not been established.
+- Results are not directly comparable with CIC-IDS2017.
+
+### Conclusion
+
+The MLP achieved stronger overall performance than
+the evaluated 1D-CNN architecture.
+
+However, its PortScan detection rate was only 48.82%,
+demonstrating that strong aggregate metrics can
+conceal weaknesses in specific attack categories.
+
+### Experiment Artifacts
+
+- Notebook: `notebooks/CICIoT2023_DeepLearning.ipynb`
+- MLP checkpoint: `results/CICIoT2023/MLP/best_mlp.pt`
+- CNN checkpoint: `results/CICIoT2023/CNN/best_cnn.pt`
+- Test results: `results/CICIoT2023/final_test_comparison.csv`
+- Detailed documentation: `results/CICIoT2023/documentation/`

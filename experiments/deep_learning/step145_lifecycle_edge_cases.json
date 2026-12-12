@@ -1,0 +1,75 @@
+{
+  "step": 145,
+  "scenarios": [
+    {
+      "scenario": "out_of_order_timestamps",
+      "active": [
+        [
+          14.5
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "INACTIVITY_TIMEOUT_BEFORE_APPEND",
+          "timestamps": [
+            10.0,
+            9.0
+          ]
+        }
+      ],
+      "last_seen": [
+        14.5
+      ]
+    },
+    {
+      "scenario": "repeated_identical_syn",
+      "active": [
+        [
+          0.0,
+          0.1,
+          0.2
+        ]
+      ],
+      "detached": [],
+      "last_seen": [
+        0.2
+      ]
+    },
+    {
+      "scenario": "opposite_direction_syn",
+      "active": [
+        [
+          0.1
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "timestamps": [
+            0.0
+          ]
+        }
+      ],
+      "last_seen": [
+        0.1
+      ]
+    },
+    {
+      "scenario": "midstream_then_syn",
+      "active": [
+        [
+          0.0,
+          0.1,
+          0.2
+        ]
+      ],
+      "detached": [],
+      "last_seen": [
+        0.2
+      ]
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

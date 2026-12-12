@@ -1,0 +1,18 @@
+{
+  "benchmark": "automatic_synthetic_packet_to_persisted_event",
+  "live_capture_included": false,
+  "runs": 5,
+  "inactivity_timeout_seconds": 5.0,
+  "expiration_check_interval_seconds": 1.0,
+  "mean_ms": 5472.7,
+  "median_ms": 5060.538,
+  "min_ms": 5039.219,
+  "max_ms": 7151.678,
+  "individual_runs_ms": [
+    7151.678,
+    5039.219,
+    5041.578,
+    5070.486,
+    5060.538
+  ]
+}

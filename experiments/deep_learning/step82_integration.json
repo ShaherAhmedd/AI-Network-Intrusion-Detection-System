@@ -1,0 +1,13 @@
+{
+  "default_mode_unchanged": true,
+  "rst_completion": true,
+  "dual_fin_grace": true,
+  "late_ack_separation": true,
+  "single_fin_fallback": true,
+  "inference_retry": true,
+  "logged_engine_compatible": true,
+  "enabled_by_default": false,
+  "backup": "D:\\AI INTRUSION SYSTEM\\src\\live_detection_step82_backup_20261117_233524_139854.py",
+  "live_capture_configuration_changed": false,
+  "trained_model_changed": false
+}

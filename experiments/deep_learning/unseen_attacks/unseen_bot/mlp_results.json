@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.9908599279700974,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "false_positive_rate": 0.0009851031781032181,
+  "roc_auc": 0.8454310005159512,
+  "average_precision": 0.028711362264565485,
+  "true_negatives": 174429,
+  "false_positives": 172,
+  "false_negatives": 1437,
+  "true_positives": 0,
+  "experiment": "unseen_bot",
+  "model": "MLP",
+  "threshold": 0.8541226983070374,
+  "validation_f1": 0.9868421052631579,
+  "best_epoch": 20,
+  "training_seconds": 399.64307089999784,
+  "test_records": 176038
+}

@@ -1,0 +1,17 @@
+{
+  "normal": {
+    "feature_count": 63,
+    "prediction_called": true,
+    "result_type": "dict"
+  },
+  "padding": {
+    "feature_count": 63,
+    "prediction_called": true,
+    "result_type": "dict"
+  },
+  "oversized": {
+    "feature_count": 63,
+    "prediction_called": true,
+    "result_type": "dict"
+  }
+}

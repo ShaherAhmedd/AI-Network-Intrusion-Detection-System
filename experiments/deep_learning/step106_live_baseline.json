@@ -1,0 +1,29 @@
+{
+  "step": 106,
+  "mode": "baseline",
+  "capture_seconds": 15,
+  "drain_seconds": 7,
+  "elapsed_seconds": 22.0891,
+  "packet_counts": {
+    "total": 1577,
+    "udp": 8,
+    "tcp": 1562,
+    "non_ip": 6,
+    "other_ip": 1
+  },
+  "ingestion_latency_ms": {
+    "median": 0.0318,
+    "p95": 0.068,
+    "max": 2.53
+  },
+  "events_total": 37,
+  "event_types": {
+    "UNKNOWN": 37
+  },
+  "attack_types": {
+    "UNKNOWN": 37
+  },
+  "errors_count": 0,
+  "errors_sample": [],
+  "event_log": "D:\\AI INTRUSION SYSTEM\\outputs\\step106_live_baseline.jsonl"
+}

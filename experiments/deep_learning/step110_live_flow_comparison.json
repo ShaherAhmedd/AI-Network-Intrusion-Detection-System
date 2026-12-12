@@ -1,0 +1,133 @@
+{
+  "step": 110,
+  "total_ml_flows": 49,
+  "benign_flows": 48,
+  "attack_predictions": 1,
+  "benign_packet_stats": {
+    "count": 48,
+    "minimum": 1,
+    "median": 14.5,
+    "maximum": 68
+  },
+  "attack_packet_stats": {
+    "count": 1,
+    "minimum": 1113,
+    "median": 1113,
+    "maximum": 1113
+  },
+  "benign_probability_stats": {
+    "count": 48,
+    "minimum": 2e-06,
+    "median": 0.00014,
+    "maximum": 0.003399
+  },
+  "attack_probability_stats": {
+    "count": 1,
+    "minimum": 0.650022,
+    "median": 0.650022,
+    "maximum": 0.650022
+  },
+  "top_flows": [
+    {
+      "rank": 1,
+      "protocol": "TCP",
+      "source_port": 443,
+      "destination_port": 50356,
+      "packets_processed": 1113,
+      "prediction": 1,
+      "attack_probability": 0.650022,
+      "expiration_reason": "INACTIVITY_TIMEOUT"
+    },
+    {
+      "rank": 2,
+      "protocol": "TCP",
+      "source_port": 56181,
+      "destination_port": 443,
+      "packets_processed": 68,
+      "prediction": 0,
+      "attack_probability": 0.002788,
+      "expiration_reason": "INACTIVITY_TIMEOUT"
+    },
+    {
+      "rank": 3,
+      "protocol": "TCP",
+      "source_port": 56827,
+      "destination_port": 443,
+      "packets_processed": 25,
+      "prediction": 0,
+      "attack_probability": 2e-06,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 4,
+      "protocol": "TCP",
+      "source_port": 56824,
+      "destination_port": 443,
+      "packets_processed": 22,
+      "prediction": 0,
+      "attack_probability": 2e-06,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 5,
+      "protocol": "TCP",
+      "source_port": 56826,
+      "destination_port": 443,
+      "packets_processed": 21,
+      "prediction": 0,
+      "attack_probability": 2e-06,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 6,
+      "protocol": "TCP",
+      "source_port": 56822,
+      "destination_port": 443,
+      "packets_processed": 20,
+      "prediction": 0,
+      "attack_probability": 4e-06,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 7,
+      "protocol": "TCP",
+      "source_port": 56833,
+      "destination_port": 443,
+      "packets_processed": 20,
+      "prediction": 0,
+      "attack_probability": 2e-06,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 8,
+      "protocol": "TCP",
+      "source_port": 56832,
+      "destination_port": 443,
+      "packets_processed": 20,
+      "prediction": 0,
+      "attack_probability": 4e-06,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 9,
+      "protocol": "TCP",
+      "source_port": 56834,
+      "destination_port": 443,
+      "packets_processed": 20,
+      "prediction": 0,
+      "attack_probability": 4.9e-05,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    },
+    {
+      "rank": 10,
+      "protocol": "TCP",
+      "source_port": 56835,
+      "destination_port": 443,
+      "packets_processed": 20,
+      "prediction": 0,
+      "attack_probability": 4.9e-05,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE"
+    }
+  ],
+  "production_modified": false
+}

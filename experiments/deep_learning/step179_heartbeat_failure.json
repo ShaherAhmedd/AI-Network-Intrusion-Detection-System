@@ -1,0 +1,36 @@
+{
+  "step": 179,
+  "status": "PASS",
+  "flow_count": 20,
+  "result_count": 20,
+  "packet_count": 40,
+  "flow_zero_claim_history": [
+    [
+      0,
+      "faulty-worker",
+      1
+    ],
+    [
+      0,
+      "recovery-worker",
+      2
+    ]
+  ],
+  "faulty_worker_renewals": 1,
+  "checks": {
+    "all_20_flows_completed": true,
+    "exactly_one_result_per_flow": true,
+    "failed_heartbeat_stopped_renewal": true,
+    "expired_flow_reclaimed": true,
+    "reclaimed_flow_attempted_twice": true,
+    "recovered_result_has_current_owner": true,
+    "other_flows_claimed_once": true,
+    "all_leases_cleared": true,
+    "all_results_valid_json": true,
+    "all_40_packets_preserved": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step179_heartbeat_failure.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

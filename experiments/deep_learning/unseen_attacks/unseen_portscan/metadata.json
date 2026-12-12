@@ -1,0 +1,27 @@
+{
+  "experiment": "unseen_portscan",
+  "excluded_category": "PortScan",
+  "heldout_capture": "Portscan-Friday-no-metadata.parquet",
+  "features": 63,
+  "splits": {
+    "train": {
+      "total": 1807116,
+      "benign": 1522892,
+      "attacks": 284224
+    },
+    "val": {
+      "total": 318903,
+      "benign": 268746,
+      "attacks": 50157
+    },
+    "test": {
+      "total": 119522,
+      "benign": 117566,
+      "attacks": 1956
+    }
+  },
+  "test_attack_labels": {
+    "PortScan": 1956,
+    "Benign": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "experiment": "unseen_bot",
+  "excluded_category": "Bot",
+  "heldout_capture": "Botnet-Friday-no-metadata.parquet",
+  "features": 63,
+  "splits": {
+    "train": {
+      "total": 1762685,
+      "benign": 1478088,
+      "attacks": 284597
+    },
+    "val": {
+      "total": 311063,
+      "benign": 260840,
+      "attacks": 50223
+    },
+    "test": {
+      "total": 176038,
+      "benign": 174601,
+      "attacks": 1437
+    }
+  },
+  "test_attack_labels": {
+    "Bot": 1437,
+    "Benign": 0
+  }
+}

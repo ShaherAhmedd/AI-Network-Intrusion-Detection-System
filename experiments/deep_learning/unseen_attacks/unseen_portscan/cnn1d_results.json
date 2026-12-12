@@ -1,0 +1,20 @@
+{
+  "accuracy": 0.9833838121852044,
+  "precision": 0.4814356435643564,
+  "recall": 0.19887525562372188,
+  "f1": 0.28147612156295226,
+  "false_positive_rate": 0.00356395556538455,
+  "roc_auc": 0.8242830672808003,
+  "average_precision": 0.2328231920413624,
+  "true_negatives": 117147,
+  "false_positives": 419,
+  "false_negatives": 1567,
+  "true_positives": 389,
+  "experiment": "unseen_portscan",
+  "model": "CNN1D",
+  "threshold": 0.644692063331604,
+  "validation_f1": 0.9769811773168685,
+  "best_epoch": 8,
+  "training_seconds": 889.0308738000167,
+  "test_records": 119522
+}

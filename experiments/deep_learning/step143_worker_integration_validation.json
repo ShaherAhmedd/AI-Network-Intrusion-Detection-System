@@ -1,0 +1,61 @@
+{
+  "step": 143,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "new_connection_reaches_worker",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "results": [
+        {
+          "expiration_reason": "NEW_TCP_SYN_SEQUENCE",
+          "packets_processed": 2
+        }
+      ],
+      "active_flow_count": 1,
+      "remaining_ready_flows": 0,
+      "remaining_pending_flows": 0
+    },
+    {
+      "scenario": "expired_connection_reaches_worker",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "results": [
+        {
+          "expiration_reason": "INACTIVITY_TIMEOUT_BEFORE_APPEND",
+          "packets_processed": 2
+        }
+      ],
+      "active_flow_count": 1,
+      "remaining_ready_flows": 0,
+      "remaining_pending_flows": 0
+    },
+    {
+      "scenario": "reverse_syn_ack_preserves_connection",
+      "inference_calls": [],
+      "results": [],
+      "active_flow_count": 1,
+      "remaining_ready_flows": 0,
+      "remaining_pending_flows": 0
+    },
+    {
+      "scenario": "midstream_capture",
+      "inference_calls": [],
+      "results": [],
+      "active_flow_count": 1,
+      "remaining_ready_flows": 0,
+      "remaining_pending_flows": 0
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

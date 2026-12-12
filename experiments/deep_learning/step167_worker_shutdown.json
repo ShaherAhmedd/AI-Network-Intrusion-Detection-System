@@ -1,0 +1,19 @@
+{
+  "step": 167,
+  "status": "PASS",
+  "received": 40,
+  "inference_attempts": 41,
+  "analyzed": 40,
+  "missing_ids": [],
+  "duplicate_ids": [],
+  "unexpected_ids": [],
+  "timed_out": false,
+  "worker_alive_after_stop": false,
+  "stop_exception": null,
+  "remaining_active_packets": 0,
+  "remaining_detached_packets": 0,
+  "remaining_pending_packets": 0,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

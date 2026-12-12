@@ -1,0 +1,263 @@
+{
+  "step": 112,
+  "source_file": "D:\\AI INTRUSION SYSTEM\\src\\feature_extraction.py",
+  "sections": [
+    {
+      "class": "DirectionalPacketStats",
+      "method": "__init__",
+      "start_line": 18,
+      "end_line": 20,
+      "source": "    def __init__(self):\n        self.forward_lengths = []\n        self.backward_lengths = []"
+    },
+    {
+      "class": "DirectionalPacketStats",
+      "method": "update",
+      "start_line": 22,
+      "end_line": 38,
+      "source": "    def update(self, direction, packet_length):\n\n        packet_length = int(packet_length)\n\n        if packet_length < 0:\n            raise ValueError(\"Packet length cannot be negative.\")\n\n        if direction == \"Forward\":\n            self.forward_lengths.append(packet_length)\n\n        elif direction == \"Backward\":\n            self.backward_lengths.append(packet_length)\n\n        else:\n            raise ValueError(\n                f\"Invalid packet direction: {direction}\"\n            )"
+    },
+    {
+      "class": "DirectionalPacketStats",
+      "method": "calculate_stats",
+      "start_line": 41,
+      "end_line": 62,
+      "source": "    def calculate_stats(lengths):\n\n        if not lengths:\n            return {\n                \"Count\": 0,\n                \"Total\": 0,\n                \"Min\": 0,\n                \"Max\": 0,\n                \"Mean\": 0.0,\n                \"Std\": 0.0\n            }\n\n        values = np.asarray(lengths, dtype=np.float64)\n\n        return {\n            \"Count\": len(values),\n            \"Total\": int(values.sum()),\n            \"Min\": int(values.min()),\n            \"Max\": int(values.max()),\n            \"Mean\": float(values.mean()),\n            \"Std\": float(values.std(ddof=0))\n        }"
+    },
+    {
+      "class": "DirectionalPacketStats",
+      "method": "get_features",
+      "start_line": 64,
+      "end_line": 85,
+      "source": "    def get_features(self):\n\n        fwd = self.calculate_stats(self.forward_lengths)\n        bwd = self.calculate_stats(self.backward_lengths)\n\n        return {\n            \"Total Fwd Packets\": fwd[\"Count\"],\n            \"Total Backward Packets\": bwd[\"Count\"],\n\n            \"Fwd Packets Length Total\": fwd[\"Total\"],\n            \"Bwd Packets Length Total\": bwd[\"Total\"],\n\n            \"Fwd Packet Length Min\": fwd[\"Min\"],\n            \"Fwd Packet Length Max\": fwd[\"Max\"],\n            \"Fwd Packet Length Mean\": fwd[\"Mean\"],\n            \"Fwd Packet Length Std\": fwd[\"Std\"],\n\n            \"Bwd Packet Length Min\": bwd[\"Min\"],\n            \"Bwd Packet Length Max\": bwd[\"Max\"],\n            \"Bwd Packet Length Mean\": bwd[\"Mean\"],\n            \"Bwd Packet Length Std\": bwd[\"Std\"]\n        }"
+    },
+    {
+      "class": "FlowTimingStats",
+      "method": "__init__",
+      "start_line": 99,
+      "end_line": 102,
+      "source": "    def __init__(self):\n        self.flow_timestamps = []\n        self.forward_timestamps = []\n        self.backward_timestamps = []"
+    },
+    {
+      "class": "FlowTimingStats",
+      "method": "update",
+      "start_line": 104,
+      "end_line": 129,
+      "source": "    def update(self, direction, timestamp):\n\n        timestamp = float(timestamp)\n\n        if not np.isfinite(timestamp):\n            raise ValueError(\"Timestamp must be finite.\")\n\n        if (\n            self.flow_timestamps\n            and timestamp < self.flow_timestamps[-1]\n        ):\n            raise ValueError(\n                \"Out-of-order packet timestamp detected.\"\n            )\n\n        if direction not in (\"Forward\", \"Backward\"):\n            raise ValueError(\n                f\"Invalid packet direction: {direction}\"\n            )\n\n        self.flow_timestamps.append(timestamp)\n\n        if direction == \"Forward\":\n            self.forward_timestamps.append(timestamp)\n        else:\n            self.backward_timestamps.append(timestamp)"
+    },
+    {
+      "class": "FlowTimingStats",
+      "method": "calculate_iat_stats",
+      "start_line": 132,
+      "end_line": 156,
+      "source": "    def calculate_iat_stats(timestamps):\n\n        if len(timestamps) < 2:\n            return {\n                \"Total\": 0.0,\n                \"Min\": 0.0,\n                \"Max\": 0.0,\n                \"Mean\": 0.0,\n                \"Std\": 0.0\n            }\n\n        values = np.asarray(\n            timestamps,\n            dtype=np.float64\n        )\n\n        iats = np.diff(values) * 1_000_000\n\n        return {\n            \"Total\": float(iats.sum()),\n            \"Min\": float(iats.min()),\n            \"Max\": float(iats.max()),\n            \"Mean\": float(iats.mean()),\n            \"Std\": float(iats.std(ddof=0))\n        }"
+    },
+    {
+      "class": "FlowTimingStats",
+      "method": "get_features",
+      "start_line": 158,
+      "end_line": 199,
+      "source": "    def get_features(self):\n\n        flow = self.calculate_iat_stats(\n            self.flow_timestamps\n        )\n\n        fwd = self.calculate_iat_stats(\n            self.forward_timestamps\n        )\n\n        bwd = self.calculate_iat_stats(\n            self.backward_timestamps\n        )\n\n        duration = 0.0\n\n        if len(self.flow_timestamps) >= 2:\n            duration = (\n                self.flow_timestamps[-1]\n                - self.flow_timestamps[0]\n            ) * 1_000_000\n\n        return {\n            \"Flow Duration\": duration,\n\n            \"Flow IAT Min\": flow[\"Min\"],\n            \"Flow IAT Max\": flow[\"Max\"],\n            \"Flow IAT Mean\": flow[\"Mean\"],\n            \"Flow IAT Std\": flow[\"Std\"],\n\n            \"Fwd IAT Total\": fwd[\"Total\"],\n            \"Fwd IAT Min\": fwd[\"Min\"],\n            \"Fwd IAT Max\": fwd[\"Max\"],\n            \"Fwd IAT Mean\": fwd[\"Mean\"],\n            \"Fwd IAT Std\": fwd[\"Std\"],\n\n            \"Bwd IAT Total\": bwd[\"Total\"],\n            \"Bwd IAT Min\": bwd[\"Min\"],\n            \"Bwd IAT Max\": bwd[\"Max\"],\n            \"Bwd IAT Mean\": bwd[\"Mean\"],\n            \"Bwd IAT Std\": bwd[\"Std\"]\n        }"
+    },
+    {
+      "class": "ForwardTCPFlagStats",
+      "method": "__init__",
+      "start_line": 210,
+      "end_line": 212,
+      "source": "    def __init__(self):\n        self.forward_psh_seen = False\n        self.forward_urg_seen = False"
+    },
+    {
+      "class": "ForwardTCPFlagStats",
+      "method": "update",
+      "start_line": 214,
+      "end_line": 246,
+      "source": "    def update(self, protocol, direction, tcp_flags=None):\n\n        protocol = int(protocol)\n\n        if direction not in (\"Forward\", \"Backward\"):\n            raise ValueError(\n                \"Direction must be 'Forward' or 'Backward'.\"\n            )\n\n        if protocol != 6 or direction != \"Forward\":\n            return\n\n        if tcp_flags is None:\n            tcp_flags = {}\n\n        if not isinstance(tcp_flags, dict):\n            raise ValueError(\n                \"tcp_flags must be a dictionary.\"\n            )\n\n        for flag in (\"PSH\", \"URG\"):\n            value = tcp_flags.get(flag, False)\n\n            if not isinstance(value, (bool, np.bool_)):\n                raise ValueError(\n                    f\"{flag} must have a Boolean value.\"\n                )\n\n        if tcp_flags.get(\"PSH\", False):\n            self.forward_psh_seen = True\n\n        if tcp_flags.get(\"URG\", False):\n            self.forward_urg_seen = True"
+    },
+    {
+      "class": "ForwardTCPFlagStats",
+      "method": "get_features",
+      "start_line": 248,
+      "end_line": 252,
+      "source": "    def get_features(self):\n        return {\n            \"Fwd PSH Flags\": int(self.forward_psh_seen),\n            \"Fwd URG Flags\": int(self.forward_urg_seen)\n        }"
+    },
+    {
+      "class": "TCPFlagStats",
+      "method": "__init__",
+      "start_line": 275,
+      "end_line": 279,
+      "source": "    def __init__(self):\n        self.counts = {\n            flag: 0\n            for flag in self.FLAG_FEATURE_MAP\n        }"
+    },
+    {
+      "class": "TCPFlagStats",
+      "method": "update",
+      "start_line": 281,
+      "end_line": 315,
+      "source": "    def update(self, protocol, tcp_flags=None):\n\n        protocol = int(protocol)\n\n        # Non-TCP packets do not contribute to TCP flag counts.\n        if protocol != 6:\n            return\n\n        if tcp_flags is None:\n            tcp_flags = {}\n\n        if not isinstance(tcp_flags, dict):\n            raise ValueError(\n                \"tcp_flags must be a dictionary.\"\n            )\n\n        unknown_flags = (\n            set(tcp_flags)\n            - set(self.FLAG_FEATURE_MAP)\n        )\n\n        if unknown_flags:\n            raise ValueError(\n                f\"Unsupported TCP flags: {sorted(unknown_flags)}\"\n            )\n\n        for flag, value in tcp_flags.items():\n\n            if not isinstance(value, (bool, np.bool_)):\n                raise ValueError(\n                    f\"{flag} must have a Boolean value.\"\n                )\n\n            if value:\n                self.counts[flag] += 1"
+    },
+    {
+      "class": "TCPFlagStats",
+      "method": "get_features",
+      "start_line": 317,
+      "end_line": 322,
+      "source": "    def get_features(self):\n        return {\n            feature_name: self.counts[flag]\n            for flag, feature_name\n            in self.FLAG_FEATURE_MAP.items()\n        }"
+    },
+    {
+      "function": "segment_active_idle",
+      "start_line": 334,
+      "end_line": 390,
+      "source": "def segment_active_idle(timestamps, activity_timeout=5.0):\n    \"\"\"\n    Segment ordered packet timestamps into active and idle periods.\n\n    Input timestamps: seconds\n    Output durations: microseconds\n\n    This is a provisional implementation pending\n    CICFlowMeter compatibility verification.\n    \"\"\"\n\n    if activity_timeout <= 0:\n        raise ValueError(\"activity_timeout must be positive.\")\n\n    if not timestamps:\n        return [], []\n\n    timestamps = [float(t) for t in timestamps]\n\n    if any(\n        timestamps[i] < timestamps[i - 1]\n        for i in range(1, len(timestamps))\n    ):\n        raise ValueError(\"Timestamps must be chronological.\")\n\n    active_periods = []\n    idle_periods = []\n\n    active_start = timestamps[0]\n    previous_timestamp = timestamps[0]\n\n    for timestamp in timestamps[1:]:\n\n        gap = timestamp - previous_timestamp\n\n        if gap > activity_timeout:\n\n            active_duration = (\n                previous_timestamp - active_start\n            ) * 1_000_000\n\n            active_periods.append(active_duration)\n\n            idle_periods.append(gap * 1_000_000)\n\n            active_start = timestamp\n\n        previous_timestamp = timestamp\n\n    # Final active period\n    final_active_duration = (\n        previous_timestamp - active_start\n    ) * 1_000_000\n\n    active_periods.append(final_active_duration)\n\n    return active_periods, idle_periods"
+    },
+    {
+      "function": "segment_active_idle_experimental",
+      "start_line": 393,
+      "end_line": 465,
+      "source": "def segment_active_idle_experimental(\n    timestamps,\n    activity_timeout=5.0\n):\n    \"\"\"\n    Experimental Active/Idle segmentation.\n\n    Rules:\n    1. No qualifying idle gap -> no recorded Active/Idle periods.\n    2. Idle gaps > activity_timeout are recorded.\n    3. Positive active periods are recorded.\n    4. Zero-duration active periods are excluded.\n\n    This is a hypothesis, NOT verified CICFlowMeter behavior.\n\n    Input: seconds\n    Output: microseconds\n    \"\"\"\n\n    if not np.isfinite(activity_timeout) or activity_timeout <= 0:\n        raise ValueError(\"activity_timeout must be finite and positive.\")\n\n    timestamps = np.asarray(timestamps, dtype=float)\n\n    if timestamps.size == 0:\n        return [], []\n\n    if not np.isfinite(timestamps).all():\n        raise ValueError(\"Timestamps must be finite.\")\n\n    if np.any(np.diff(timestamps) < 0):\n        raise ValueError(\"Timestamps must be chronological.\")\n\n    gaps = np.diff(timestamps)\n\n    # No qualifying idle gap:\n    # hypothesize that no Active/Idle statistics are recorded.\n    if not np.any(gaps > activity_timeout):\n        return [], []\n\n    active_periods = []\n    idle_periods = []\n\n    active_start = timestamps[0]\n    previous_timestamp = timestamps[0]\n\n    for timestamp in timestamps[1:]:\n\n        gap = timestamp - previous_timestamp\n\n        if gap > activity_timeout:\n\n            active_duration = (\n                previous_timestamp - active_start\n            ) * 1_000_000\n\n            if active_duration > 0:\n                active_periods.append(float(active_duration))\n\n            idle_periods.append(float(gap * 1_000_000))\n\n            active_start = timestamp\n\n        previous_timestamp = timestamp\n\n    final_active_duration = (\n        previous_timestamp - active_start\n    ) * 1_000_000\n\n    if final_active_duration > 0:\n        active_periods.append(float(final_active_duration))\n\n    return active_periods, idle_periods"
+    },
+    {
+      "class": "FlowFeatureTracker",
+      "method": "__init__",
+      "start_line": 486,
+      "end_line": 489,
+      "source": "    def __init__(self):\n        self.length_stats = DirectionalPacketStats()\n        self.timing_stats = FlowTimingStats()\n        self.packet_count = 0"
+    },
+    {
+      "class": "FlowFeatureTracker",
+      "method": "update",
+      "start_line": 491,
+      "end_line": 525,
+      "source": "    def update(self, direction, packet_length, timestamp):\n        if direction not in (\"Forward\", \"Backward\"):\n            raise ValueError(\n                \"Direction must be 'Forward' or 'Backward'.\"\n            )\n\n        packet_length = int(packet_length)\n        timestamp = float(timestamp)\n\n        if packet_length < 0:\n            raise ValueError(\"Packet length cannot be negative.\")\n\n        if not np.isfinite(timestamp):\n            raise ValueError(\"Timestamp must be finite.\")\n\n        # Validate chronological order before updating either component.\n        if (\n            self.timing_stats.flow_timestamps\n            and timestamp < self.timing_stats.flow_timestamps[-1]\n        ):\n            raise ValueError(\n                \"Packet timestamps must be nondecreasing.\"\n            )\n\n        self.length_stats.update(\n            direction,\n            packet_length\n        )\n\n        self.timing_stats.update(\n            direction,\n            timestamp\n        )\n\n        self.packet_count += 1"
+    },
+    {
+      "class": "FlowFeatureTracker",
+      "method": "get_features",
+      "start_line": 527,
+      "end_line": 538,
+      "source": "    def get_features(self):\n        features = {}\n\n        features.update(\n            self.length_stats.get_features()\n        )\n\n        features.update(\n            self.timing_stats.get_features()\n        )\n\n        return features"
+    },
+    {
+      "class": "ExtendedFlowFeatureTracker",
+      "method": "__init__",
+      "start_line": 550,
+      "end_line": 554,
+      "source": "    def __init__(self):\n        super().__init__()\n\n        self.tcp_flag_stats = TCPFlagStats()\n        self.forward_flag_stats = ForwardTCPFlagStats()"
+    },
+    {
+      "class": "ExtendedFlowFeatureTracker",
+      "method": "update",
+      "start_line": 556,
+      "end_line": 608,
+      "source": "    def update(\n        self,\n        direction,\n        packet_length,\n        timestamp,\n        protocol=6,\n        tcp_flags=None\n    ):\n        # Validate flag inputs before updating any statistics.\n        protocol = int(protocol)\n\n        if tcp_flags is None:\n            tcp_flags = {}\n\n        if not isinstance(tcp_flags, dict):\n            raise ValueError(\"tcp_flags must be a dictionary.\")\n\n        if protocol == 6:\n            unknown_flags = (\n                set(tcp_flags)\n                - set(TCPFlagStats.FLAG_FEATURE_MAP)\n            )\n\n            if unknown_flags:\n                raise ValueError(\n                    f\"Unsupported TCP flags: {sorted(unknown_flags)}\"\n                )\n\n            for flag, value in tcp_flags.items():\n                if not isinstance(value, (bool, np.bool_)):\n                    raise ValueError(\n                        f\"{flag} must have a Boolean value.\"\n                    )\n\n        # Update the original 27 features.\n        super().update(\n            direction,\n            packet_length,\n            timestamp\n        )\n\n        # Update general TCP flag counters.\n        self.tcp_flag_stats.update(\n            protocol=protocol,\n            tcp_flags=tcp_flags\n        )\n\n        # Update forward-direction flag indicators.\n        self.forward_flag_stats.update(\n            protocol=protocol,\n            direction=direction,\n            tcp_flags=tcp_flags\n        )"
+    },
+    {
+      "class": "ExtendedFlowFeatureTracker",
+      "method": "get_features",
+      "start_line": 610,
+      "end_line": 627,
+      "source": "    def get_features(self):\n        features = super().get_features()\n\n        # Keep only general flag counts expected by our model.\n        general_flags = self.tcp_flag_stats.get_features()\n\n        features.update({\n            name: value\n            for name, value in general_flags.items()\n            if name in feature_columns\n        })\n\n        # Add forward-direction flag indicators.\n        features.update(\n            self.forward_flag_stats.get_features()\n        )\n\n        return features"
+    },
+    {
+      "class": "ProtocolExtendedTracker",
+      "method": "__init__",
+      "start_line": 736,
+      "end_line": 738,
+      "source": "    def __init__(self):\n        super().__init__()\n        self.flow_protocol = None"
+    },
+    {
+      "class": "ProtocolExtendedTracker",
+      "method": "update",
+      "start_line": 740,
+      "end_line": 771,
+      "source": "    def update(\n        self,\n        direction,\n        packet_length,\n        timestamp,\n        protocol=6,\n        tcp_flags=None\n    ):\n        protocol = int(protocol)\n\n        if not 0 <= protocol <= 255:\n            raise ValueError(\"Protocol must be between 0 and 255.\")\n\n        # A single flow must use one protocol.\n        if (\n            self.flow_protocol is not None\n            and protocol != self.flow_protocol\n        ):\n            raise ValueError(\n                \"Protocol changed within the same flow.\"\n            )\n\n        # Update existing statistics first.\n        super().update(\n            direction=direction,\n            packet_length=packet_length,\n            timestamp=timestamp,\n            protocol=protocol,\n            tcp_flags=tcp_flags\n        )\n\n        self.flow_protocol = protocol"
+    },
+    {
+      "class": "ProtocolExtendedTracker",
+      "method": "get_features",
+      "start_line": 773,
+      "end_line": 782,
+      "source": "    def get_features(self):\n        features = super().get_features()\n\n        features[\"Protocol\"] = (\n            float(self.flow_protocol)\n            if self.flow_protocol is not None\n            else 0.0\n        )\n\n        return features"
+    },
+    {
+      "class": "HeaderLengthExtendedTracker",
+      "method": "__init__",
+      "start_line": 787,
+      "end_line": 791,
+      "source": "    def __init__(self):\n        super().__init__()\n\n        self.forward_header_lengths = []\n        self.backward_header_lengths = []"
+    },
+    {
+      "class": "HeaderLengthExtendedTracker",
+      "method": "update",
+      "start_line": 793,
+      "end_line": 832,
+      "source": "    def update(\n        self,\n        direction,\n        packet_length,\n        timestamp,\n        protocol=6,\n        tcp_flags=None,\n        header_length=None\n    ):\n\n        # Validate header length before modifying tracker state.\n        if header_length is not None:\n\n            if not isinstance(header_length, (int, float)):\n                raise TypeError(\n                    \"header_length must be numeric or None.\"\n                )\n\n            if not math.isfinite(header_length) or header_length < 0:\n                raise ValueError(\n                    \"header_length must be finite and non-negative.\"\n                )\n\n        # Preserve the original 47-feature update logic.\n        super().update(\n            direction=direction,\n            packet_length=packet_length,\n            timestamp=timestamp,\n            protocol=protocol,\n            tcp_flags=tcp_flags\n        )\n\n        # Store validated header lengths by direction.\n        if header_length is not None:\n\n            if direction == \"Forward\":\n                self.forward_header_lengths.append(float(header_length))\n\n            elif direction == \"Backward\":\n                self.backward_header_lengths.append(float(header_length))"
+    },
+    {
+      "class": "ActiveIdleExtendedTracker",
+      "method": "__init__",
+      "start_line": 892,
+      "end_line": 903,
+      "source": "    def __init__(self, activity_timeout=5.0):\n        super().__init__()\n\n        if not isinstance(activity_timeout, (int, float)):\n            raise TypeError(\"activity_timeout must be numeric.\")\n\n        if not math.isfinite(activity_timeout) or activity_timeout <= 0:\n            raise ValueError(\n                \"activity_timeout must be finite and positive.\"\n            )\n\n        self.activity_timeout = float(activity_timeout)"
+    },
+    {
+      "class": "ActiveIdleExtendedTracker",
+      "method": "get_active_idle_periods",
+      "start_line": 905,
+      "end_line": 918,
+      "source": "    def get_active_idle_periods(self):\n        \"\"\"\n        Calculate active and idle periods from stored timestamps.\n\n        Input: seconds\n        Output: microseconds\n        \"\"\"\n\n        timestamps = self.timing_stats.flow_timestamps\n\n        return segment_active_idle(\n            timestamps,\n            activity_timeout=self.activity_timeout\n        )"
+    },
+    {
+      "class": "ActiveIdleFeatureTracker",
+      "method": "calculate_period_stats",
+      "start_line": 924,
+      "end_line": 947,
+      "source": "    def calculate_period_stats(periods, prefix):\n        \"\"\"\n        Calculate statistical features for active/idle periods.\n\n        Durations are in microseconds.\n        Uses population standard deviation (ddof=0).\n        \"\"\"\n\n        values = np.asarray(periods, dtype=float)\n\n        if len(values) == 0:\n            return {\n                f\"{prefix} Mean\": 0.0,\n                f\"{prefix} Std\": 0.0,\n                f\"{prefix} Max\": 0.0,\n                f\"{prefix} Min\": 0.0,\n            }\n\n        return {\n            f\"{prefix} Mean\": float(np.mean(values)),\n            f\"{prefix} Std\": float(np.std(values, ddof=0)),\n            f\"{prefix} Max\": float(np.max(values)),\n            f\"{prefix} Min\": float(np.min(values)),\n        }"
+    },
+    {
+      "class": "ActiveIdleFeatureTracker",
+      "method": "get_features",
+      "start_line": 949,
+      "end_line": 968,
+      "source": "    def get_features(self):\n\n        # Preserve existing 52 features\n        features = super().get_features()\n\n        active_periods, idle_periods = (\n            self.get_active_idle_periods()\n        )\n\n        # Add 4 Active features\n        features.update(\n            self.calculate_period_stats(active_periods, \"Active\")\n        )\n\n        # Add 4 Idle features\n        features.update(\n            self.calculate_period_stats(idle_periods, \"Idle\")\n        )\n\n        return features"
+    },
+    {
+      "class": "TCPWindowTrackingTracker",
+      "method": "__init__",
+      "start_line": 1054,
+      "end_line": 1061,
+      "source": "    def __init__(self, activity_timeout=5.0):\n        super().__init__(activity_timeout=activity_timeout)\n\n        self.initial_forward_window = None\n        self.initial_backward_window = None\n\n        self.forward_window_observations = 0\n        self.backward_window_observations = 0"
+    },
+    {
+      "class": "TCPWindowTrackingTracker",
+      "method": "update",
+      "start_line": 1063,
+      "end_line": 1121,
+      "source": "    def update(\n        self,\n        direction,\n        packet_length,\n        timestamp,\n        protocol=6,\n        tcp_flags=None,\n        header_length=None,\n        tcp_payload_length=None,\n        tcp_window_size=None\n    ):\n\n        # Validate TCP window size before modifying state.\n        if tcp_window_size is not None:\n\n            if isinstance(tcp_window_size, bool) or not isinstance(\n                tcp_window_size, int\n            ):\n                raise TypeError(\n                    \"tcp_window_size must be an integer or None.\"\n                )\n\n            if not 0 <= tcp_window_size <= 65535:\n                raise ValueError(\n                    \"tcp_window_size must be between 0 and 65535.\"\n                )\n\n            if int(protocol) != 6:\n                raise ValueError(\n                    \"tcp_window_size is only supported for TCP.\"\n                )\n\n        # Preserve existing 61-feature update logic.\n        super().update(\n            direction=direction,\n            packet_length=packet_length,\n            timestamp=timestamp,\n            protocol=protocol,\n            tcp_flags=tcp_flags,\n            header_length=header_length,\n            tcp_payload_length=tcp_payload_length\n        )\n\n        # Store first observed window size per direction.\n        if tcp_window_size is not None:\n\n            if direction == \"Forward\":\n\n                self.forward_window_observations += 1\n\n                if self.initial_forward_window is None:\n                    self.initial_forward_window = tcp_window_size\n\n            elif direction == \"Backward\":\n\n                self.backward_window_observations += 1\n\n                if self.initial_backward_window is None:\n                    self.initial_backward_window = tcp_window_size"
+    },
+    {
+      "class": "ActiveIdleCompatibilityTracker",
+      "method": "get_active_idle_periods",
+      "start_line": 1150,
+      "end_line": 1154,
+      "source": "    def get_active_idle_periods(self):\n        return segment_active_idle_experimental(\n            self.timing_stats.flow_timestamps,\n            activity_timeout=5.0\n        )"
+    },
+    {
+      "class": "SampleStdCompatibilityTracker",
+      "method": "get_features",
+      "start_line": 1159,
+      "end_line": 1177,
+      "source": "    def get_features(self):\n\n        features = super().get_features()\n\n        active_periods, idle_periods = self.get_active_idle_periods()\n\n        features[\"Active Std\"] = (\n            float(np.std(active_periods, ddof=1))\n            if len(active_periods) > 1\n            else 0.0\n        )\n\n        features[\"Idle Std\"] = (\n            float(np.std(idle_periods, ddof=1))\n            if len(idle_periods) > 1\n            else 0.0\n        )\n\n        return features"
+    },
+    {
+      "class": "BinaryFlagCompatibilityTracker",
+      "method": "get_features",
+      "start_line": 1182,
+      "end_line": 1189,
+      "source": "    def get_features(self):\n\n        features = super().get_features()\n\n        for feature in flag_features:\n            features[feature] = float(features[feature] > 0)\n\n        return features"
+    },
+    {
+      "function": "packet_to_tracker_input_v2",
+      "start_line": 1192,
+      "end_line": 1251,
+      "source": "def packet_to_tracker_input_v2(pkt):\n    \"\"\"\n    Convert Scapy TCP/UDP packets into tracker-compatible fields.\n\n    Packet length uses transport payload length for the\n    CIC-IDS2017-style packet-length features.\n\n    The original adapter remains unchanged.\n    \"\"\"\n\n    if IP in pkt:\n        ip = pkt[IP]\n        protocol = int(ip.proto)\n        ip_version = 4\n\n    elif IPv6 in pkt:\n        ip = pkt[IPv6]\n        protocol = 6 if TCP in pkt else 17 if UDP in pkt else None\n        ip_version = 6\n\n    else:\n        return None\n\n    if TCP in pkt:\n        transport = pkt[TCP]\n\n        packet_length = len(bytes(transport.payload))\n        tcp_payload_length = packet_length\n\n        tcp_flags = str(transport.flags)\n        header_length = int(transport.dataofs) * 4\n        tcp_window_size = int(transport.window)\n\n    elif UDP in pkt:\n        transport = pkt[UDP]\n\n        packet_length = len(bytes(transport.payload))\n        tcp_payload_length = None\n\n        tcp_flags = None\n        header_length = 8\n        tcp_window_size = None\n\n    else:\n        return None\n\n    return {\n        \"timestamp\": float(pkt.time),\n        \"src_ip\": ip.src,\n        \"dst_ip\": ip.dst,\n        \"src_port\": int(transport.sport),\n        \"dst_port\": int(transport.dport),\n        \"protocol\": protocol,\n        \"packet_length\": packet_length,\n        \"header_length\": header_length,\n        \"tcp_flags\": tcp_flags,\n        \"tcp_payload_length\": tcp_payload_length,\n        \"tcp_window_size\": tcp_window_size,\n        \"ip_version\": ip_version,\n    }"
+    }
+  ],
+  "production_modified": false
+}

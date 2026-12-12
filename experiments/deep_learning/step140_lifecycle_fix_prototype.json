@@ -1,0 +1,55 @@
+{
+  "step": 140,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "normal_within_timeout",
+      "active_flows": [
+        [
+          0.0,
+          0.1,
+          1.0
+        ]
+      ],
+      "detached_flows": []
+    },
+    {
+      "scenario": "late_packet_before_worker_expiration",
+      "active_flows": [
+        [
+          10.0
+        ]
+      ],
+      "detached_flows": [
+        {
+          "reason": "INACTIVITY_TIMEOUT_BEFORE_APPEND",
+          "timestamps": [
+            0.0,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "new_syn_same_flow_key",
+      "active_flows": [
+        [
+          0.3
+        ]
+      ],
+      "detached_flows": [
+        {
+          "reason": "NEW_TCP_SYN",
+          "timestamps": [
+            0.0,
+            0.1,
+            0.2
+          ]
+        }
+      ]
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,106 @@
+{
+  "version": "behavioral_v3",
+  "window_seconds": 60,
+  "feature_count": 18,
+  "features": [
+    "flow_count",
+    "unique_destination_ips",
+    "unique_destination_ports",
+    "total_fwd_packets",
+    "total_bwd_packets",
+    "total_fwd_bytes",
+    "total_bwd_bytes",
+    "mean_flow_duration",
+    "tcp_flow_ratio",
+    "syn_flow_ratio",
+    "rst_flow_ratio",
+    "flows_per_second",
+    "unique_destination_port_ratio",
+    "unique_destination_ip_ratio",
+    "syn_to_ack_ratio",
+    "backward_to_forward_packet_ratio",
+    "mean_packets_per_flow",
+    "mean_bytes_per_flow"
+  ],
+  "diagnostic_only": [
+    "source_ip",
+    "window_start",
+    "attack_flow_count",
+    "benign_flow_count",
+    "attack_flow_fraction",
+    "capture"
+  ],
+  "capture_stats": [
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "raw_rows": 225745,
+      "valid_flows": 225745,
+      "windows": 5900,
+      "attack_windows": 22,
+      "mixed_windows": 2
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "raw_rows": 286467,
+      "valid_flows": 286467,
+      "windows": 12041,
+      "attack_windows": 27,
+      "mixed_windows": 1
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "raw_rows": 191033,
+      "valid_flows": 191033,
+      "windows": 17372,
+      "attack_windows": 648,
+      "mixed_windows": 516
+    },
+    {
+      "capture": "Monday-WorkingHours.pcap_ISCX",
+      "raw_rows": 529918,
+      "valid_flows": 529918,
+      "windows": 45661,
+      "attack_windows": 0,
+      "mixed_windows": 0
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "raw_rows": 288602,
+      "valid_flows": 288602,
+      "windows": 20595,
+      "attack_windows": 28,
+      "mixed_windows": 28
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "raw_rows": 458968,
+      "valid_flows": 170366,
+      "windows": 16195,
+      "attack_windows": 68,
+      "mixed_windows": 0
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "raw_rows": 445909,
+      "valid_flows": 445909,
+      "windows": 38222,
+      "attack_windows": 127,
+      "mixed_windows": 5
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "raw_rows": 692703,
+      "valid_flows": 692703,
+      "windows": 39299,
+      "attack_windows": 86,
+      "mixed_windows": 49
+    }
+  ],
+  "v2_comparison": {
+    "v2_windows": 195285,
+    "v3_windows": 195285,
+    "v2_attacks": 1006,
+    "v3_attacks": 1006,
+    "per_capture_equal": true
+  }
+}

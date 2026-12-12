@@ -1,0 +1,263 @@
+{
+  "experiment": "real_pcap_termination_inventory",
+  "production_modified": false,
+  "captures": [
+    {
+      "file": "D:\\AI INTRUSION SYSTEM\\captures\\portscan_attack.pcap",
+      "packet_count": 2005,
+      "protocols": {
+        "NON_IP": 4,
+        "TCP": 2001
+      },
+      "unique_bidirectional_flows": 1000,
+      "unique_tcp_flows": 1000,
+      "tcp_rst_flows": 1000,
+      "tcp_both_fin_flows": 0,
+      "tcp_single_fin_flows": 0,
+      "tcp_without_fin_rst": 0,
+      "tcp_flows_with_5s_or_longer_gap": 0,
+      "capture_timestamp_regressions": 0,
+      "skipped_non_tcp_udp_packets": 4,
+      "potential_early_completion_flows": 1000,
+      "examples": [
+        {
+          "flow": "('TCP', (('192.168.100.10', 22), ('192.168.100.20', 46512)))",
+          "packets": 3,
+          "duration_seconds": 0.003882,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003071
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 110), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.00331,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.00331
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 993), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.003337,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003337
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 554), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.003358,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003358
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 113), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.003378,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003378
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 23), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.003789,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003789
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 143), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.003812,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003812
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 21), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 0.003833,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 0.003833
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 256), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 5e-06,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 5e-06
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 139), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 2.4e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 2.4e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 587), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 1.2e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 1.2e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 199), ('192.168.100.20', 46512)))",
+          "packets": 2,
+          "duration_seconds": 4.2e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 4.2e-05
+        }
+      ]
+    },
+    {
+      "file": "D:\\AI INTRUSION SYSTEM\\captures\\ids_lab_capture.pcap",
+      "packet_count": 88,
+      "protocols": {
+        "OTHER_IP": 40,
+        "NON_IP": 8,
+        "TCP": 40
+      },
+      "unique_bidirectional_flows": 20,
+      "unique_tcp_flows": 20,
+      "tcp_rst_flows": 20,
+      "tcp_both_fin_flows": 0,
+      "tcp_single_fin_flows": 0,
+      "tcp_without_fin_rst": 0,
+      "tcp_flows_with_5s_or_longer_gap": 0,
+      "capture_timestamp_regressions": 0,
+      "skipped_non_tcp_udp_packets": 48,
+      "potential_early_completion_flows": 20,
+      "examples": [
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53718)))",
+          "packets": 2,
+          "duration_seconds": 3.6e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 3.6e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53726)))",
+          "packets": 2,
+          "duration_seconds": 3.7e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 3.7e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53736)))",
+          "packets": 2,
+          "duration_seconds": 2.6e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 2.6e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53752)))",
+          "packets": 2,
+          "duration_seconds": 3.3e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 3.3e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53758)))",
+          "packets": 2,
+          "duration_seconds": 2.4e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 2.4e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53768)))",
+          "packets": 2,
+          "duration_seconds": 4.2e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 4.2e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53780)))",
+          "packets": 2,
+          "duration_seconds": 3.4e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 3.4e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53790)))",
+          "packets": 2,
+          "duration_seconds": 3.6e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 3.6e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53798)))",
+          "packets": 2,
+          "duration_seconds": 3e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 3e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53814)))",
+          "packets": 2,
+          "duration_seconds": 4e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 4e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53830)))",
+          "packets": 2,
+          "duration_seconds": 6.5e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 6.5e-05
+        },
+        {
+          "flow": "('TCP', (('192.168.100.10', 8000), ('192.168.100.20', 53834)))",
+          "packets": 2,
+          "duration_seconds": 2e-05,
+          "termination": "RST",
+          "fin_packets": 0,
+          "rst_packets": 1,
+          "max_interpacket_gap_seconds": 2e-05
+        }
+      ]
+    }
+  ]
+}

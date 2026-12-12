@@ -1,0 +1,73 @@
+{
+  "feature_coverage": {
+    "required": 63,
+    "generated": 63,
+    "missing": [],
+    "extra": []
+  },
+  "benchmarks": {
+    "packet_adapter": {
+      "runs": 100,
+      "mean_ms": 0.01615,
+      "median_ms": 0.0132,
+      "p95_ms": 0.0245,
+      "p99_ms": 0.0358,
+      "max_ms": 0.0695
+    },
+    "feature_extraction_20_packets": {
+      "runs": 100,
+      "mean_ms": 0.98111,
+      "median_ms": 0.94345,
+      "p95_ms": 1.3508,
+      "p99_ms": 1.4824,
+      "max_ms": 1.4944
+    },
+    "hgb_inference": {
+      "runs": 100,
+      "mean_ms": 6.36605,
+      "median_ms": 6.07475,
+      "p95_ms": 8.9423,
+      "p99_ms": 9.3564,
+      "max_ms": 10.4957
+    },
+    "full_flow_analysis": {
+      "runs": 30,
+      "mean_ms": 8.5119,
+      "median_ms": 7.82105,
+      "p95_ms": 13.2894,
+      "p99_ms": 13.9927,
+      "max_ms": 15.1646
+    },
+    "json_logging_initial_0": {
+      "runs": 20,
+      "mean_ms": 10.1211,
+      "median_ms": 9.8407,
+      "p95_ms": 14.9368,
+      "p99_ms": 14.9368,
+      "max_ms": 15.6512
+    },
+    "json_logging_initial_100": {
+      "runs": 20,
+      "mean_ms": 13.49367,
+      "median_ms": 14.333,
+      "p95_ms": 15.7457,
+      "p99_ms": 15.7457,
+      "max_ms": 17.2067
+    },
+    "json_logging_initial_1000": {
+      "runs": 20,
+      "mean_ms": 21.80543,
+      "median_ms": 21.2476,
+      "p95_ms": 24.8498,
+      "p99_ms": 24.8498,
+      "max_ms": 24.9309
+    }
+  },
+  "limitations": [
+    "Synthetic packets, not live network traffic",
+    "Single-process sequential benchmark",
+    "Does not measure SSH or tcpdump transport latency",
+    "Does not measure flow inactivity waiting time",
+    "Does not establish real-time throughput under load"
+  ]
+}

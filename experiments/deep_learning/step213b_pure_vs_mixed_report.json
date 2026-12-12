@@ -1,0 +1,196 @@
+{
+  "v2": {
+    "threshold": 0.83,
+    "test": {
+      "tp": 10,
+      "fp": 5,
+      "fn": 665,
+      "tn": 28733
+    },
+    "overall": {
+      "windows": 29413,
+      "attack_windows": 675,
+      "detected_attacks": 10,
+      "missed_attacks": 665,
+      "recall": 0.014814814814814815,
+      "false_positives": 5
+    },
+    "by_window_type": {
+      "BENIGN": {
+        "windows": 28738,
+        "attack_windows": 0,
+        "detected_attacks": 0,
+        "missed_attacks": 0,
+        "recall": null,
+        "false_positives": 5
+      },
+      "MIXED_ATTACK": {
+        "windows": 517,
+        "attack_windows": 517,
+        "detected_attacks": 1,
+        "missed_attacks": 516,
+        "recall": 0.0019342359767891683,
+        "false_positives": 0
+      },
+      "PURE_ATTACK": {
+        "windows": 158,
+        "attack_windows": 158,
+        "detected_attacks": 9,
+        "missed_attacks": 149,
+        "recall": 0.056962025316455694,
+        "false_positives": 0
+      }
+    },
+    "by_capture": {
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX": {
+        "overall": {
+          "windows": 12041,
+          "attack_windows": 27,
+          "detected_attacks": 10,
+          "missed_attacks": 17,
+          "recall": 0.37037037037037035,
+          "false_positives": 0
+        },
+        "pure_attack": {
+          "windows": 26,
+          "attack_windows": 26,
+          "detected_attacks": 9,
+          "missed_attacks": 17,
+          "recall": 0.34615384615384615,
+          "false_positives": 0
+        },
+        "mixed_attack": {
+          "windows": 1,
+          "attack_windows": 1,
+          "detected_attacks": 1,
+          "missed_attacks": 0,
+          "recall": 1.0,
+          "false_positives": 0
+        }
+      },
+      "Friday-WorkingHours-Morning.pcap_ISCX": {
+        "overall": {
+          "windows": 17372,
+          "attack_windows": 648,
+          "detected_attacks": 0,
+          "missed_attacks": 648,
+          "recall": 0.0,
+          "false_positives": 5
+        },
+        "pure_attack": {
+          "windows": 132,
+          "attack_windows": 132,
+          "detected_attacks": 0,
+          "missed_attacks": 132,
+          "recall": 0.0,
+          "false_positives": 0
+        },
+        "mixed_attack": {
+          "windows": 516,
+          "attack_windows": 516,
+          "detected_attacks": 0,
+          "missed_attacks": 516,
+          "recall": 0.0,
+          "false_positives": 0
+        }
+      }
+    }
+  },
+  "v3": {
+    "threshold": 0.7499999999999999,
+    "test": {
+      "tp": 6,
+      "fp": 6,
+      "fn": 669,
+      "tn": 28732
+    },
+    "overall": {
+      "windows": 29413,
+      "attack_windows": 675,
+      "detected_attacks": 6,
+      "missed_attacks": 669,
+      "recall": 0.008888888888888889,
+      "false_positives": 6
+    },
+    "by_window_type": {
+      "BENIGN": {
+        "windows": 28738,
+        "attack_windows": 0,
+        "detected_attacks": 0,
+        "missed_attacks": 0,
+        "recall": null,
+        "false_positives": 6
+      },
+      "MIXED_ATTACK": {
+        "windows": 517,
+        "attack_windows": 517,
+        "detected_attacks": 1,
+        "missed_attacks": 516,
+        "recall": 0.0019342359767891683,
+        "false_positives": 0
+      },
+      "PURE_ATTACK": {
+        "windows": 158,
+        "attack_windows": 158,
+        "detected_attacks": 5,
+        "missed_attacks": 153,
+        "recall": 0.03164556962025317,
+        "false_positives": 0
+      }
+    },
+    "by_capture": {
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX": {
+        "overall": {
+          "windows": 12041,
+          "attack_windows": 27,
+          "detected_attacks": 6,
+          "missed_attacks": 21,
+          "recall": 0.2222222222222222,
+          "false_positives": 0
+        },
+        "pure_attack": {
+          "windows": 26,
+          "attack_windows": 26,
+          "detected_attacks": 5,
+          "missed_attacks": 21,
+          "recall": 0.19230769230769232,
+          "false_positives": 0
+        },
+        "mixed_attack": {
+          "windows": 1,
+          "attack_windows": 1,
+          "detected_attacks": 1,
+          "missed_attacks": 0,
+          "recall": 1.0,
+          "false_positives": 0
+        }
+      },
+      "Friday-WorkingHours-Morning.pcap_ISCX": {
+        "overall": {
+          "windows": 17372,
+          "attack_windows": 648,
+          "detected_attacks": 0,
+          "missed_attacks": 648,
+          "recall": 0.0,
+          "false_positives": 6
+        },
+        "pure_attack": {
+          "windows": 132,
+          "attack_windows": 132,
+          "detected_attacks": 0,
+          "missed_attacks": 132,
+          "recall": 0.0,
+          "false_positives": 0
+        },
+        "mixed_attack": {
+          "windows": 516,
+          "attack_windows": 516,
+          "detected_attacks": 0,
+          "missed_attacks": 516,
+          "recall": 0.0,
+          "false_positives": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "step": 130,
+  "experiment_type": "synthetic_sensitivity_analysis",
+  "total_payload_bytes": 28640,
+  "aggregated_packet_count": 1,
+  "segmented_packet_count": 20,
+  "feature_count": 63,
+  "changed_feature_count": 23,
+  "changes": [
+    {
+      "feature": "Total Fwd Packets",
+      "aggregated": 1.0,
+      "segmented": 20.0,
+      "absolute_difference": 19.0
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "aggregated": 28640.0,
+      "segmented": 1432.0,
+      "absolute_difference": 27208.0
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "aggregated": 28640.0,
+      "segmented": 1432.0,
+      "absolute_difference": 27208.0
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "aggregated": 28640.0,
+      "segmented": 1432.0,
+      "absolute_difference": 27208.0
+    },
+    {
+      "feature": "Flow Duration",
+      "aggregated": 0.0,
+      "segmented": 18999.999999999905,
+      "absolute_difference": 18999.999999999905
+    },
+    {
+      "feature": "Flow IAT Min",
+      "aggregated": 0.0,
+      "segmented": 999.9999999998898,
+      "absolute_difference": 999.9999999998898
+    },
+    {
+      "feature": "Flow IAT Max",
+      "aggregated": 0.0,
+      "segmented": 1000.0000000001119,
+      "absolute_difference": 1000.0000000001119
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "aggregated": 0.0,
+      "segmented": 999.9999999999952,
+      "absolute_difference": 999.9999999999952
+    },
+    {
+      "feature": "Flow IAT Std",
+      "aggregated": 0.0,
+      "segmented": 1.1086153901459578e-10,
+      "absolute_difference": 1.1086153901459578e-10
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "aggregated": 0.0,
+      "segmented": 18999.99999999991,
+      "absolute_difference": 18999.99999999991
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "aggregated": 0.0,
+      "segmented": 999.9999999998898,
+      "absolute_difference": 999.9999999998898
+    },
+    {
+      "feature": "Fwd IAT Max",
+      "aggregated": 0.0,
+      "segmented": 1000.0000000001119,
+      "absolute_difference": 1000.0000000001119
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "aggregated": 0.0,
+      "segmented": 999.9999999999952,
+      "absolute_difference": 999.9999999999952
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "aggregated": 0.0,
+      "segmented": 1.1086153901459578e-10,
+      "absolute_difference": 1.1086153901459578e-10
+    },
+    {
+      "feature": "Packet Length Min",
+      "aggregated": 28640.0,
+      "segmented": 1432.0,
+      "absolute_difference": 27208.0
+    },
+    {
+      "feature": "Packet Length Max",
+      "aggregated": 28640.0,
+      "segmented": 1432.0,
+      "absolute_difference": 27208.0
+    },
+    {
+      "feature": "Packet Length Mean",
+      "aggregated": 28640.0,
+      "segmented": 1432.0,
+      "absolute_difference": 27208.0
+    },
+    {
+      "feature": "Avg Packet Size",
+      "aggregated": 14320.0,
+      "segmented": 1363.8095238095239,
+      "absolute_difference": 12956.190476190477
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "aggregated": 0.0,
+      "segmented": 1507368.4210526391,
+      "absolute_difference": 1507368.4210526391
+    },
+    {
+      "feature": "Flow Packets/s",
+      "aggregated": 0.0,
+      "segmented": 1052.6315789473736,
+      "absolute_difference": 1052.6315789473736
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "aggregated": 0.0,
+      "segmented": 1052.6315789473736,
+      "absolute_difference": 1052.6315789473736
+    },
+    {
+      "feature": "Fwd Header Length",
+      "aggregated": 20.0,
+      "segmented": 400.0,
+      "absolute_difference": 380.0
+    },
+    {
+      "feature": "Fwd Act Data Packets",
+      "aggregated": 1.0,
+      "segmented": 20.0,
+      "absolute_difference": 19.0
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

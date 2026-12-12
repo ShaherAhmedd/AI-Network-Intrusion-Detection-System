@@ -1,0 +1,58 @@
+{
+  "step": 162,
+  "status": "PASS",
+  "before_recovery": {
+    "received": 7,
+    "active": 1,
+    "detached": 2,
+    "quarantine": 2,
+    "rejected": 2,
+    "audit_sink": 0,
+    "total_accounted": 7
+  },
+  "after_sink_failure": {
+    "received": 7,
+    "active": 1,
+    "detached": 2,
+    "quarantine": 2,
+    "rejected": 2,
+    "audit_sink": 0,
+    "total_accounted": 7
+  },
+  "after_recovery": {
+    "received": 7,
+    "active": 1,
+    "detached": 2,
+    "quarantine": 0,
+    "rejected": 0,
+    "audit_sink": 4,
+    "total_accounted": 7
+  },
+  "sink_failures": 1,
+  "retries": 2,
+  "audit_records": [
+    {
+      "reason": "LATE_PREVIOUS_SYN",
+      "timestamp": 0.3,
+      "sequence": 1062930316
+    },
+    {
+      "reason": "LATE_PREVIOUS_SYN",
+      "timestamp": 0.4,
+      "sequence": 1063030316
+    },
+    {
+      "reason": "LATE_PREVIOUS_SYN",
+      "timestamp": 0.5,
+      "sequence": 1062930316
+    },
+    {
+      "reason": "LATE_PREVIOUS_SYN",
+      "timestamp": 0.6,
+      "sequence": 1063030316
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

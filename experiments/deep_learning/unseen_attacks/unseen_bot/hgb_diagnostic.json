@@ -1,0 +1,52 @@
+{
+  "experiment": "unseen_bot",
+  "roc_auc": 0.8430328655049788,
+  "average_precision": 0.046642853807385656,
+  "attack_prevalence": 0.008163010259148593,
+  "benign_median_probability": 3.175512323487362e-06,
+  "attack_median_probability": 0.00019890415327566922,
+  "threshold_analysis": [
+    {
+      "threshold": 0.5,
+      "recall": 0.0,
+      "fpr": 0.0005383703415215263,
+      "tp": 0,
+      "fp": 94
+    },
+    {
+      "threshold": 0.3,
+      "recall": 0.0,
+      "fpr": 0.0008190102003997686,
+      "tp": 0,
+      "fp": 143
+    },
+    {
+      "threshold": 0.1,
+      "recall": 0.0,
+      "fpr": 0.0014776547671548272,
+      "tp": 0,
+      "fp": 258
+    },
+    {
+      "threshold": 0.05,
+      "recall": 0.0013917884481558804,
+      "fpr": 0.0019243876037365192,
+      "tp": 2,
+      "fp": 336
+    },
+    {
+      "threshold": 0.01,
+      "recall": 0.0055671537926235215,
+      "fpr": 0.005297793254334168,
+      "tp": 8,
+      "fp": 925
+    },
+    {
+      "threshold": 0.001,
+      "recall": 0.0055671537926235215,
+      "fpr": 0.03225067439476292,
+      "tp": 8,
+      "fp": 5631
+    }
+  ]
+}

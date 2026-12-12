@@ -1,0 +1,64 @@
+{
+  "step": 180,
+  "status": "PASS",
+  "max_attempts": 3,
+  "flow_count": 20,
+  "completed_count": 19,
+  "dead_letter_count": 1,
+  "result_count": 19,
+  "packet_count": 40,
+  "transient_flow_history": [
+    [
+      0,
+      1,
+      "retry"
+    ],
+    [
+      0,
+      2,
+      "retry"
+    ],
+    [
+      0,
+      3,
+      "completed"
+    ]
+  ],
+  "permanent_flow_history": [
+    [
+      1,
+      1,
+      "retry"
+    ],
+    [
+      1,
+      2,
+      "retry"
+    ],
+    [
+      1,
+      3,
+      "dead_letter"
+    ]
+  ],
+  "checks": {
+    "all_20_flows_present": true,
+    "transient_failure_recovered": true,
+    "permanent_failure_dead_lettered": true,
+    "transient_retry_history_correct": true,
+    "permanent_retry_history_correct": true,
+    "all_other_flows_completed_once": true,
+    "nineteen_durable_results": true,
+    "exactly_one_dead_letter": true,
+    "dead_letter_has_error_details": true,
+    "no_result_for_dead_letter": true,
+    "all_results_valid_json": true,
+    "all_40_packets_preserved": true,
+    "no_processing_or_pending_flows": true,
+    "restart_did_not_reprocess_terminal_flows": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step180_bounded_retries.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

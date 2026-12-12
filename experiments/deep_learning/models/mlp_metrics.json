@@ -1,0 +1,14 @@
+{
+  "model": "MLP",
+  "accuracy": 0.99129044787714,
+  "precision": 0.951384007447233,
+  "recall": 0.9929412697783242,
+  "f1": 0.9717185241241474,
+  "false_positive_rate": 0.009002448497129348,
+  "true_negative": 281697,
+  "false_positive": 2559,
+  "false_negative": 356,
+  "true_positive": 50078,
+  "inference_seconds": 1.1855885999975726,
+  "milliseconds_per_sample": 0.0035423484418344517
+}

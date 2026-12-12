@@ -1,0 +1,22 @@
+{
+  "threshold": 0.2680370509624481,
+  "recall": 0.029923451635351428,
+  "precision": 0.022860180754917598,
+  "false_positive_rate": 0.01052685837996346,
+  "f1": 0.02591922845087402,
+  "tp": 43,
+  "fp": 1838,
+  "fn": 1394,
+  "tn": 172763,
+  "experiment": "unseen_bot_autoencoder",
+  "best_epoch": 12,
+  "training_class": "BENIGN only",
+  "training_samples": 120000,
+  "threshold_source": "validation benign calibration subset",
+  "target_validation_fpr": 0.01,
+  "feature_clip": [
+    -8.0,
+    8.0
+  ],
+  "test_records": 176038
+}

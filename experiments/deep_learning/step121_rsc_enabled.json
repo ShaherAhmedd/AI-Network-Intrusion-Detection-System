@@ -1,0 +1,174 @@
+{
+  "step": 119,
+  "interface": "\\Device\\NPF_{F41BB274-792D-40CB-A2CB-55F3BD122120}",
+  "capture_duration_seconds": 20.00467789999675,
+  "total_packets": 1165,
+  "tcp_packets": 1127,
+  "max_tcp_payload": 31504,
+  "payloads_over_1460": 281,
+  "payloads_over_9000": 28,
+  "largest_packets": [
+    {
+      "timestamp": 1794953835.991598,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 31504
+    },
+    {
+      "timestamp": 1794953845.655198,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 25776
+    },
+    {
+      "timestamp": 1794953847.164714,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 22912
+    },
+    {
+      "timestamp": 1794953835.593167,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 21480
+    },
+    {
+      "timestamp": 1794953843.374952,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 20048
+    },
+    {
+      "timestamp": 1794953847.519736,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 20048
+    },
+    {
+      "timestamp": 1794953835.995405,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 17184
+    },
+    {
+      "timestamp": 1794953838.859447,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 17184
+    },
+    {
+      "timestamp": 1794953845.963315,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 17184
+    },
+    {
+      "timestamp": 1794953840.569983,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 15752
+    },
+    {
+      "timestamp": 1794953836.710152,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 14320
+    },
+    {
+      "timestamp": 1794953836.711656,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 14320
+    },
+    {
+      "timestamp": 1794953840.884145,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 14320
+    },
+    {
+      "timestamp": 1794953842.111928,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 14320
+    },
+    {
+      "timestamp": 1794953841.243671,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 12888
+    },
+    {
+      "timestamp": 1794953842.418697,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 12888
+    },
+    {
+      "timestamp": 1794953842.423247,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 12888
+    },
+    {
+      "timestamp": 1794953844.140305,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 12888
+    },
+    {
+      "timestamp": 1794953845.729941,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 12888
+    },
+    {
+      "timestamp": 1794953847.863479,
+      "source_ip": "62.138.16.84",
+      "destination_ip": "192.168.1.12",
+      "source_port": 443,
+      "destination_port": 59528,
+      "payload_bytes": 12888
+    }
+  ],
+  "network_settings_modified": false,
+  "production_modified": false
+}

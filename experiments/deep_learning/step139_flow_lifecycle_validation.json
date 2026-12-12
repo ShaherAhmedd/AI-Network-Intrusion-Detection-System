@@ -1,0 +1,55 @@
+{
+  "step": 139,
+  "scenarios": [
+    {
+      "scenario": "normal_within_timeout",
+      "flow_count": 1,
+      "packets_in_flow": 3,
+      "timestamps": [
+        0.0,
+        0.1,
+        1.0
+      ],
+      "flags": [
+        "S",
+        "A",
+        "PA"
+      ]
+    },
+    {
+      "scenario": "late_packet_before_worker_expiration",
+      "flow_count": 1,
+      "packets_in_flow": 3,
+      "timestamps": [
+        0.0,
+        0.1,
+        10.0
+      ],
+      "flags": [
+        "S",
+        "A",
+        "S"
+      ]
+    },
+    {
+      "scenario": "new_syn_same_flow_key",
+      "flow_count": 1,
+      "packets_in_flow": 4,
+      "timestamps": [
+        0.0,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "flags": [
+        "S",
+        "FA",
+        "A",
+        "S"
+      ]
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

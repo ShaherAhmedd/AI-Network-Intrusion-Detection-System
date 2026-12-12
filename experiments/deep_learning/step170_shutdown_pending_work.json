@@ -1,0 +1,49 @@
+{
+  "step": 170,
+  "status": "PASS",
+  "total_packets": 12,
+  "failure_attempts_before_stop": 2,
+  "after_stop": {
+    "active": 0,
+    "detached": 0,
+    "pending": 12
+  },
+  "after_recovery": {
+    "active": 0,
+    "detached": 0,
+    "pending": 0
+  },
+  "recovered_results": 12,
+  "successful_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "missing_ids": [],
+  "duplicate_ids": [],
+  "unexpected_ids": [],
+  "checks": {
+    "persistent_failures_observed": true,
+    "worker_stopped": true,
+    "pending_work_retained_in_memory": true,
+    "manual_recovery_successful": true,
+    "no_missing_packets": true,
+    "no_duplicate_packets": true,
+    "no_unexpected_packets": true,
+    "no_active_packets": true,
+    "no_detached_packets": true,
+    "no_pending_packets": true
+  },
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

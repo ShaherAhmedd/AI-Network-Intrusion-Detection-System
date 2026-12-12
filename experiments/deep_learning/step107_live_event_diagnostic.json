@@ -1,0 +1,49 @@
+{
+  "step": 107,
+  "total_events": 37,
+  "first_event_keys": [
+    "timestamp",
+    "source_ip",
+    "source_port",
+    "destination_ip",
+    "destination_port",
+    "protocol",
+    "classification",
+    "prediction",
+    "attack_probability",
+    "packets_processed",
+    "model",
+    "expiration_reason"
+  ],
+  "field_counts": {
+    "timestamp": 37,
+    "source_ip": 37,
+    "source_port": 37,
+    "destination_ip": 37,
+    "destination_port": 37,
+    "protocol": 37,
+    "classification": 37,
+    "prediction": 37,
+    "attack_probability": 37,
+    "packets_processed": 37,
+    "model": 37,
+    "expiration_reason": 37
+  },
+  "classifications": {
+    "classification": {
+      "BENIGN": 37
+    },
+    "prediction": {
+      "0": 37
+    }
+  },
+  "confidence_stats": {
+    "attack_probability": {
+      "count": 37,
+      "minimum": 2e-06,
+      "median": 0.000131,
+      "maximum": 0.020102
+    }
+  },
+  "production_modified": false
+}

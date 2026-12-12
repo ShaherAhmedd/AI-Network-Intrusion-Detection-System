@@ -1,0 +1,39 @@
+{
+  "samples_verified": 200,
+  "predictions_identical": true,
+  "benchmark": {
+    "original_wrapper": {
+      "mean_ms": 7.87884,
+      "median_ms": 7.4129,
+      "p95_ms": 10.8577
+    },
+    "direct_predict": {
+      "mean_ms": 3.5783,
+      "median_ms": 3.56785,
+      "p95_ms": 4.9029
+    },
+    "direct_probability": {
+      "mean_ms": 3.71127,
+      "median_ms": 3.5988,
+      "p95_ms": 5.22
+    },
+    "predict_plus_probability": {
+      "mean_ms": 6.18178,
+      "median_ms": 6.10435,
+      "p95_ms": 7.7451
+    },
+    "single_probability_call": {
+      "mean_ms": 3.30697,
+      "median_ms": 3.14155,
+      "p95_ms": 4.496
+    }
+  },
+  "notes": [
+    "CPU-only, one-flow inference",
+    "Uses the existing trained HGB estimator",
+    "Preserves the estimator class ordering",
+    "Does not modify production source files",
+    "Does not include flow expiration or alert latency",
+    "The source inspection must confirm whether the production wrapper performs redundant calls"
+  ]
+}

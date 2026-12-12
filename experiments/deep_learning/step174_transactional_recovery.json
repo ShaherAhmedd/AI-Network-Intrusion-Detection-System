@@ -1,0 +1,21 @@
+{
+  "step": 174,
+  "status": "PASS",
+  "flow_count": 20,
+  "packet_count": 40,
+  "durable_result_count": 20,
+  "checks": {
+    "all_20_flows_present": true,
+    "all_40_packets_preserved": true,
+    "all_flows_completed": true,
+    "exactly_one_result_per_flow": true,
+    "all_results_valid_json": true,
+    "committed_flows_not_reprocessed": true,
+    "interrupted_flow_recovered": true,
+    "remaining_flows_processed_once": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step174_transactional_recovery.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

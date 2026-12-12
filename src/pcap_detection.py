@@ -123,6 +123,19 @@ def analyze_pcap(pcap_path):
     ml_attack_detected = counts.get("ATTACK", 0) > 0
     behavioral_attack_detected = len(behavioral_alerts) > 0
 
+    detection_sources = []
+
+    if ml_attack_detected:
+        detection_sources.append("AI_MODEL")
+
+    if behavioral_attack_detected:
+        detection_sources.append("BEHAVIORAL")
+
+    detection_source = (
+        " + ".join(detection_sources)
+        if detection_sources else "NONE"
+    )
+
     final_attack_detected = (
         ml_attack_detected or behavioral_attack_detected
     )
@@ -135,11 +148,25 @@ def analyze_pcap(pcap_path):
 
         print("\nFINAL SYSTEM DECISION: BENIGN")
 
+    print("Detection source:", detection_source)
+
+    model_names = sorted({
+        str(result["model"]) for result in results
+    })
+    print("AI model(s):", ", ".join(model_names) if model_names else "NONE")
+
     print("\nAnalysis completed successfully.")
 
     return {
         "ml_results": results,
         "behavioral_alerts": behavioral_alerts,
+        "detection_source": detection_source,
+        "detection_sources": detection_sources,
+        "ai_attack_count": counts.get("ATTACK", 0),
+        "behavioral_alert_count": len(behavioral_alerts),
+        "ai_models": sorted({
+            str(result["model"]) for result in results
+        }),
         "final_decision": (
             "ATTACK" if final_attack_detected else "BENIGN"
         ),

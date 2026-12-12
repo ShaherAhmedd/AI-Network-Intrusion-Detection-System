@@ -1,0 +1,59 @@
+{
+  "threshold": 0.7499999999999999,
+  "features": [
+    "flow_count",
+    "unique_destination_ips",
+    "unique_destination_ports",
+    "total_fwd_packets",
+    "total_bwd_packets",
+    "total_fwd_bytes",
+    "total_bwd_bytes",
+    "mean_flow_duration",
+    "tcp_flow_ratio",
+    "syn_flow_ratio",
+    "rst_flow_ratio",
+    "flows_per_second",
+    "unique_destination_port_ratio",
+    "unique_destination_ip_ratio",
+    "syn_to_ack_ratio",
+    "backward_to_forward_packet_ratio",
+    "mean_packets_per_flow",
+    "mean_bytes_per_flow"
+  ],
+  "train_captures": [
+    "Monday-WorkingHours.pcap_ISCX",
+    "Tuesday-WorkingHours.pcap_ISCX",
+    "Wednesday-workingHours.pcap_ISCX",
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX"
+  ],
+  "validation_captures": [
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX"
+  ],
+  "test_captures": [
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+    "Friday-WorkingHours-Morning.pcap_ISCX"
+  ],
+  "validation": {
+    "precision": 0.6363636363636364,
+    "recall": 0.25,
+    "f1": 0.358974358974359,
+    "pr_auc_average_precision": 0.1242885926482367,
+    "false_positive_rate": 0.0001944863130257208,
+    "tp": 7,
+    "fp": 4,
+    "fn": 21,
+    "tn": 20563
+  },
+  "test": {
+    "precision": 0.5,
+    "recall": 0.008888888888888889,
+    "f1": 0.017467248908296942,
+    "pr_auc_average_precision": 0.09361734492685858,
+    "false_positive_rate": 0.00020878279629758508,
+    "tp": 6,
+    "fp": 6,
+    "fn": 669,
+    "tn": 28732
+  }
+}

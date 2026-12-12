@@ -1,0 +1,64 @@
+{
+  "step": 151,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "default_legacy_mode",
+      "manager": "AutoDetectionFlowManager",
+      "active_packets": [
+        [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      ]
+    },
+    {
+      "scenario": "optional_v2_mode",
+      "manager": "CandidateFlowManagerV2",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.3
+        ]
+      ],
+      "published_results": 2,
+      "active_flows": 1
+    },
+    {
+      "scenario": "v2_inference_retry",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.3
+        ],
+        [
+          0.2,
+          0.3
+        ]
+      ],
+      "published_before_retry": 1,
+      "pending_before_retry": 1,
+      "total_published": 2
+    },
+    {
+      "scenario": "flag_interaction",
+      "legacy_termination_aware": true,
+      "v2_termination_aware": false,
+      "note": "V2 currently ignores termination_aware=True. Do not combine these flags until explicitly supported."
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

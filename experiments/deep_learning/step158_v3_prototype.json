@@ -1,0 +1,374 @@
+{
+  "step": 158,
+  "status": "PASS",
+  "policy": "CandidateFlowManagerV3 prototype",
+  "scenarios": [
+    {
+      "scenario": "normal_syn_response",
+      "input_packets": 2,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        },
+        "v2": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        },
+        "v3": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "identical_syn_retransmission",
+      "input_packets": 3,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 3,
+          "reasons": {},
+          "flow_sizes": [
+            3
+          ]
+        },
+        "v2": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 3,
+          "reasons": {},
+          "flow_sizes": [
+            3
+          ]
+        },
+        "v3": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 3,
+          "reasons": {},
+          "flow_sizes": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "response_before_initial_syn",
+      "input_packets": 2,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        },
+        "v2": {
+          "total_flows": 2,
+          "active_flows": 1,
+          "detached_flows": 1,
+          "preserved_packets": 2,
+          "reasons": {
+            "INITIAL_SYN_AFTER_MIDSTREAM": 1
+          },
+          "flow_sizes": [
+            1,
+            1
+          ]
+        },
+        "v3": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "late_old_syn_after_new_syn",
+      "input_packets": 4,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 4,
+          "reasons": {},
+          "flow_sizes": [
+            4
+          ]
+        },
+        "v2": {
+          "total_flows": 3,
+          "active_flows": 1,
+          "detached_flows": 2,
+          "preserved_packets": 4,
+          "reasons": {
+            "NEW_TCP_SYN_SEQUENCE": 2
+          },
+          "flow_sizes": [
+            2,
+            1,
+            1
+          ]
+        },
+        "v3": {
+          "total_flows": 2,
+          "active_flows": 1,
+          "detached_flows": 1,
+          "preserved_packets": 4,
+          "reasons": {
+            "NEW_TCP_SYN_SEQUENCE": 1
+          },
+          "flow_sizes": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "out_of_order_timestamps",
+      "input_packets": 3,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 3,
+          "reasons": {},
+          "flow_sizes": [
+            3
+          ]
+        },
+        "v2": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 3,
+          "reasons": {},
+          "flow_sizes": [
+            3
+          ]
+        },
+        "v3": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 3,
+          "reasons": {},
+          "flow_sizes": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "new_syn_same_endpoints",
+      "input_packets": 4,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 4,
+          "reasons": {},
+          "flow_sizes": [
+            4
+          ]
+        },
+        "v2": {
+          "total_flows": 2,
+          "active_flows": 1,
+          "detached_flows": 1,
+          "preserved_packets": 4,
+          "reasons": {
+            "NEW_TCP_SYN_SEQUENCE": 1
+          },
+          "flow_sizes": [
+            2,
+            2
+          ]
+        },
+        "v3": {
+          "total_flows": 2,
+          "active_flows": 1,
+          "detached_flows": 1,
+          "preserved_packets": 4,
+          "reasons": {
+            "NEW_TCP_SYN_SEQUENCE": 1
+          },
+          "flow_sizes": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "midstream_then_new_syn",
+      "input_packets": 2,
+      "results": {
+        "legacy": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        },
+        "v2": {
+          "total_flows": 2,
+          "active_flows": 1,
+          "detached_flows": 1,
+          "preserved_packets": 2,
+          "reasons": {
+            "INITIAL_SYN_AFTER_MIDSTREAM": 1
+          },
+          "flow_sizes": [
+            1,
+            1
+          ]
+        },
+        "v3": {
+          "total_flows": 1,
+          "active_flows": 1,
+          "detached_flows": 0,
+          "preserved_packets": 2,
+          "reasons": {},
+          "flow_sizes": [
+            2
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "full_original_pcap",
+      "input_packets": 40,
+      "results": {
+        "legacy": {
+          "total_flows": 20,
+          "active_flows": 20,
+          "detached_flows": 0,
+          "preserved_packets": 40,
+          "reasons": {},
+          "flow_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "v2": {
+          "total_flows": 20,
+          "active_flows": 20,
+          "detached_flows": 0,
+          "preserved_packets": 40,
+          "reasons": {},
+          "flow_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "v3": {
+          "total_flows": 20,
+          "active_flows": 20,
+          "detached_flows": 0,
+          "preserved_packets": 40,
+          "reasons": {},
+          "flow_sizes": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,242 @@
+{
+  "trials": 10,
+  "summary": {
+    "baseline": {
+      "mean_ms": 5191.668,
+      "median_ms": 5101.426,
+      "p95_ms": 5613.589,
+      "max_ms": 6024.51
+    },
+    "optimized": {
+      "mean_ms": 88.498,
+      "median_ms": 78.132,
+      "p95_ms": 138.444,
+      "max_ms": 186.68
+    },
+    "mean_speedup": 58.664
+  },
+  "results": [
+    {
+      "trial": 1,
+      "mode": "baseline",
+      "latency_ms": 6024.51,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 1,
+      "mode": "optimized",
+      "latency_ms": 77.986,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 2,
+      "mode": "baseline",
+      "latency_ms": 5111.352,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 2,
+      "mode": "optimized",
+      "latency_ms": 79.488,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 3,
+      "mode": "baseline",
+      "latency_ms": 5101.826,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 3,
+      "mode": "optimized",
+      "latency_ms": 78.278,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 4,
+      "mode": "baseline",
+      "latency_ms": 5085.214,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 4,
+      "mode": "optimized",
+      "latency_ms": 77.896,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 5,
+      "mode": "baseline",
+      "latency_ms": 5100.643,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 5,
+      "mode": "optimized",
+      "latency_ms": 74.162,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 6,
+      "mode": "baseline",
+      "latency_ms": 5096.11,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 6,
+      "mode": "optimized",
+      "latency_ms": 78.536,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 7,
+      "mode": "baseline",
+      "latency_ms": 5101.148,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 7,
+      "mode": "optimized",
+      "latency_ms": 186.68,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 8,
+      "mode": "baseline",
+      "latency_ms": 5089.077,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 8,
+      "mode": "optimized",
+      "latency_ms": 79.395,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 9,
+      "mode": "baseline",
+      "latency_ms": 5105.1,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 9,
+      "mode": "optimized",
+      "latency_ms": 77.703,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    },
+    {
+      "trial": 10,
+      "mode": "baseline",
+      "latency_ms": 5101.704,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "INACTIVITY_TIMEOUT",
+      "events": 1
+    },
+    {
+      "trial": 10,
+      "mode": "optimized",
+      "latency_ms": 74.858,
+      "prediction": 0,
+      "classification": "BENIGN",
+      "attack_probability": 0.004375,
+      "packets_processed": 9,
+      "expiration_reason": "TCP_BOTH_FIN_GRACE",
+      "events": 1
+    }
+  ],
+  "production_modified": false,
+  "capture_included": false
+}

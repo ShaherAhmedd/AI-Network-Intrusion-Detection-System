@@ -1,0 +1,159 @@
+{
+  "step": 153,
+  "configuration_validation": "PASS",
+  "regressions": [
+    {
+      "script": "step149_production_import_validation.py",
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "============================================================================\nSTEP 149 - PRODUCTION IMPORT AND COMPATIBILITY\n============================================================================\n\nProduction import: PASS\nCandidateFlowManagerV2 available: YES\n\nDefault engine manager: AutoDetectionFlowManager\nNew lifecycle policy enabled by default: NO\n\nLegacy active packets: [[0.0, 0.1, 0.2]]\nLegacy detached flows: 0\n\nCandidate active packets: [[0.2]]\nCandidate detached flows: [{'reason': 'NEW_TCP_SYN_SEQUENCE', 'timestamps': [0.0, 0.1]}]\n\nSTEP 149 PASSED\nProduction import and backward compatibility validated.\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step149_production_import_validation.json\nProduction files modified: NO\nModel files modified: NO\nNetwork settings modified: NO\n",
+      "stderr": ""
+    },
+    {
+      "script": "step147_worker_regression.py",
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "============================================================================\nSTEP 147 - WORKER INTEGRATION AND REGRESSION\n============================================================================\n\nSCENARIO: successful_worker_integration\ninference_calls: [[0.0, 0.1], [0.2, 0.3]]\npublished_results: 2\nactive_flows: 1\n\nSCENARIO: retry_after_failure\ninference_calls: [[0.0, 0.1], [0.2, 0.3], [0.2, 0.3]]\npublished_before_retry: 1\npending_before_retry: 1\ntotal_published: 2\n\nSCENARIO: legacy_behavior_unchanged\nactive_packets: [[0.0, 0.1, 0.2, 0.3, 0.4]]\nactive_flows: 1\n\nSTEP 147 PASSED\nWorker integration, retry, and legacy regression validated.\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step147_worker_regression.json\nProduction files modified: NO\nModel files modified: NO\nNetwork settings modified: NO\n",
+      "stderr": ""
+    }
+  ],
+  "all_regressions_passed": true,
+  "source_audit": [
+    {
+      "file": "src\\pcap_detection.py",
+      "matches": [
+        {
+          "line": 5,
+          "context": [
+            "2: from collections import Counter",
+            "3: import argparse",
+            "4: ",
+            "5: from scapy.all import rdpcap",
+            "6: ",
+            "7: from live_detection import NetworkFlowManager, analyze_packet_flow",
+            "8: from behavioral_detection import PortScanDetector"
+          ]
+        },
+        {
+          "line": 7,
+          "context": [
+            "4: ",
+            "5: from scapy.all import rdpcap",
+            "6: ",
+            "7: from live_detection import NetworkFlowManager, analyze_packet_flow",
+            "8: from behavioral_detection import PortScanDetector",
+            "9: ",
+            "10: "
+          ]
+        },
+        {
+          "line": 22,
+          "context": [
+            "19:     print(\"\\n===== AI NETWORK INTRUSION DETECTION =====\")",
+            "20:     print(\"PCAP file:\", pcap_path)",
+            "21: ",
+            "22:     packets = rdpcap(str(pcap_path))",
+            "23:     print(\"Total captured packets:\", len(packets))",
+            "24: ",
+            "25:     # -----------------------------------"
+          ]
+        },
+        {
+          "line": 40,
+          "context": [
+            "37:     # 2. ML Flow Reconstruction",
+            "38:     # -----------------------------------",
+            "39: ",
+            "40:     manager = NetworkFlowManager()",
+            "41: ",
+            "42:     for packet in packets:",
+            "43: "
+          ]
+        },
+        {
+          "line": 46,
+          "context": [
+            "43: ",
+            "44:         manager.add_packet(packet)",
+            "45: ",
+            "46:         alert = behavioral_detector.process_packet(packet)",
+            "47: ",
+            "48:         if alert:",
+            "49:             behavioral_alerts.append(alert)"
+          ]
+        },
+        {
+          "line": 65,
+          "context": [
+            "62:         manager.flows.values(), start=1",
+            "63:     ):",
+            "64: ",
+            "65:         result = analyze_packet_flow(flow_packets)",
+            "66:         results.append(result)",
+            "67: ",
+            "68:         print("
+          ]
+        }
+      ]
+    },
+    {
+      "file": "src\\run_detection.py",
+      "matches": [
+        {
+          "line": 55,
+          "context": [
+            "52:         nonlocal packet_count",
+            "53: ",
+            "54:         if IP in packet and (TCP in packet or UDP in packet):",
+            "55:             engine.process_packet(packet)",
+            "56:             packet_count += 1",
+            "57: ",
+            "58:     print(\"=\" * 60)"
+          ]
+        },
+        {
+          "line": 70,
+          "context": [
+            "67:     engine.start()",
+            "68: ",
+            "69:     try:",
+            "70:         sniff(",
+            "71:             iface=args.interface,",
+            "72:             prn=handle_packet,",
+            "73:             store=False"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "src\\remote_live_capture.py",
+      "matches": [
+        {
+          "line": 154,
+          "context": [
+            "151:             ):",
+            "152:                 continue",
+            "153: ",
+            "154:             engine.process_packet(packet)",
+            "155:             packet_count += 1",
+            "156: ",
+            "157:             # Save any pending behavioral alerts immediately."
+          ]
+        }
+      ]
+    }
+  ],
+  "pcap_files": [
+    {
+      "path": "captures\\ids_lab_capture.pcap",
+      "size_bytes": 8320
+    },
+    {
+      "path": "captures\\portscan_attack.pcap",
+      "size_bytes": 146372
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,42 @@
+{
+  "step": 131,
+  "experiment_type": "synthetic_model_sensitivity",
+  "scenarios": {
+    "aggregated_1_packet": {
+      "packet_count": 1,
+      "prediction": "0",
+      "class_probabilities": {
+        "0": 0.999990254106554,
+        "1": 9.745893446017514e-06
+      }
+    },
+    "segmented_20_packets": {
+      "packet_count": 20,
+      "prediction": "0",
+      "class_probabilities": {
+        "0": 0.9999894956067513,
+        "1": 1.0504393248643952e-05
+      }
+    },
+    "segmented_10_packets": {
+      "packet_count": 10,
+      "prediction": "0",
+      "class_probabilities": {
+        "0": 0.9999875139104283,
+        "1": 1.2486089571735663e-05
+      }
+    },
+    "segmented_5_packets": {
+      "packet_count": 5,
+      "prediction": "0",
+      "class_probabilities": {
+        "0": 0.9999869806099037,
+        "1": 1.3019390096369043e-05
+      }
+    }
+  },
+  "prediction_changed": false,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

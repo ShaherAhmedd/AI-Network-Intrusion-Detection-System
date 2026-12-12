@@ -1,0 +1,243 @@
+{
+  "step": 123,
+  "elapsed_seconds": 20.08396960000391,
+  "statistics": {
+    "total": 2456,
+    "tcp": 2438,
+    "ipv4": 2438,
+    "direction_INBOUND": 1497,
+    "consistent": 2308,
+    "direction_OUTBOUND": 941,
+    "mismatched": 130,
+    "mismatch_ipv4": 130,
+    "mismatch_INBOUND": 130,
+    "mismatch_normal_size": 130
+  },
+  "difference_counts": {
+    "-6": 130
+  },
+  "examples": [
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 57102,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 61899,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 61899,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 61899,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 61899,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 61899,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    },
+    {
+      "ip_version": 4,
+      "direction": "INBOUND",
+      "source_port": 443,
+      "destination_port": 61899,
+      "payload_bytes": 6,
+      "declared_payload_bytes": 0,
+      "difference_bytes": -6,
+      "tcp_flags": "A",
+      "tcp_header_bytes": 20
+    }
+  ],
+  "production_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,27 @@
+{
+  "capture": "D:\\AI INTRUSION SYSTEM\\captures\\portscan_attack.pcap",
+  "total_capture_packets": 2005,
+  "tcp_packets_processed": 2001,
+  "behavioral_alert_count": 1,
+  "first_alert_tcp_packet": 100,
+  "alert_types": {
+    "PORT_SCAN": 1
+  },
+  "alert_sources": {
+    "192.168.100.20": 1
+  },
+  "first_five_alerts": [
+    {
+      "event_type": "BEHAVIORAL",
+      "attack_type": "PORT_SCAN",
+      "source_ip": "192.168.100.20",
+      "destination_ip": "192.168.100.10",
+      "unique_ports": 50,
+      "time_window": 5.0,
+      "timestamp": "2026-11-17T21:52:07.103520+00:00"
+    }
+  ],
+  "production_modified": false,
+  "hgb_inference_included": false,
+  "expiration_worker_started": false
+}

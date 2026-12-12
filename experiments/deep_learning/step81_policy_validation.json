@@ -1,0 +1,16 @@
+{
+  "results": {
+    "disabled_default": "PASS",
+    "rst_completion": "PASS",
+    "single_fin_fallback": "PASS",
+    "dual_fin_grace": "PASS",
+    "fin_retransmission": "PASS",
+    "late_ack_separate_flow": "PASS",
+    "connection_state_reset": "PASS",
+    "timestamp_regression": "PASS"
+  },
+  "enabled_by_default": false,
+  "integrated_with_live_engine": false,
+  "production_engine_modified": false,
+  "model_modified": false
+}

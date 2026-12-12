@@ -1,0 +1,49 @@
+{
+  "step": 94,
+  "timestamp": "2026-11-17T21:52:09.079154+00:00",
+  "tests": [
+    {
+      "test": "Expiration API compatibility",
+      "script": "step92_expiration_api_regression.py",
+      "passed": true,
+      "duration_seconds": 2.991,
+      "return_code": 0,
+      "output_tail": "========================================================================\nSTEP 92 - FLOW EXPIRATION API REGRESSION\n========================================================================\n\nLEGACY expire_flows()\nStatus: PASS\nReturn type: list\nResult count: 1\n\nNEW detach_expired_flows()\nBaseline: {'passed': True, 'record_count': 1, 'reasons': ['INACTIVITY_TIMEOUT'], 'remaining_flows': 0}\nTermination-aware: {'passed': True, 'record_count': 1, 'reasons': ['INACTIVITY_TIMEOUT'], 'remaining_flows': 0}\n\nVALIDATION\nLegacy expiration API: PASS\nNew baseline API: PASS\nNew optimized API: PASS\nProduction files unchanged: PASS\n\nSTEP 92 COMPLETE\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step92_expiration_api_regression.json\n"
+    },
+    {
+      "test": "Real PCAP flow grouping",
+      "script": "step87_real_pcap_replay.py",
+      "passed": true,
+      "duration_seconds": 2.306,
+      "return_code": 0,
+      "output_tail": "========================================================================\nSTEP 87 - REAL PCAP FLOW-MANAGER REPLAY\n========================================================================\n\nCAPTURE: portscan_attack.pcap\nBaseline completed flows: 1000\nOptimized completed flows: 1000\nBaseline reasons: {'INACTIVITY_TIMEOUT': 1000}\nOptimized reasons: {'TCP_RST': 1000}\nBaseline fragmented endpoint keys: 0\nOptimized fragmented endpoint keys: 0\nAccepted packet counts equal: True\nPacket replay lossless: True\nIdentical packet groups: True\n\nCAPTURE: ids_lab_capture.pcap\nBaseline completed flows: 20\nOptimized completed flows: 20\nBaseline reasons: {'INACTIVITY_TIMEOUT': 20}\nOptimized reasons: {'TCP_RST': 20}\nBaseline fragmented endpoint keys: 0\nOptimized fragmented endpoint keys: 0\nAccepted packet counts equal: True\nPacket replay lossless: True\nIdentical packet groups: True\n\nVALIDATION\nportscan_attack.pcap: lossless=True, same_groups=True\nids_lab_capture.pcap: lossless=True, same_groups=True\nProduction files unchanged: PASS\n\nSTEP 87 COMPLETE\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step87_real_pcap_replay.json\n"
+    },
+    {
+      "test": "Real PCAP HGB equivalence",
+      "script": "step88_real_pcap_hgb.py",
+      "passed": true,
+      "duration_seconds": 13.022,
+      "return_code": 0,
+      "output_tail": "========================================================================\nSTEP 88 - REAL PCAP HGB EQUIVALENCE\n========================================================================\n\nCAPTURE: portscan_attack.pcap\n  Baseline flows: 1000\n  Optimized flows: 1000\n  Running baseline HGB inference...\n    Evaluated 200/1000 flows\n    Evaluated 400/1000 flows\n    Evaluated 600/1000 flows\n    Evaluated 800/1000 flows\n    Evaluated 1000/1000 flows\n  Running optimized HGB inference...\n    Evaluated 200/1000 flows\n    Evaluated 400/1000 flows\n    Evaluated 600/1000 flows\n    Evaluated 800/1000 flows\n    Evaluated 1000/1000 flows\n  Prediction mismatches: 0\n  Probability mismatches: 0\n  Packet-count mismatches: 0\n  Attack predictions: 0 (baseline), 0 (optimized)\n  Maximum probability difference: 0.0\n  Inference time: 10.27 s\n\nCAPTURE: ids_lab_capture.pcap\n  Baseline flows: 20\n  Optimized flows: 20\n  Running baseline HGB inference...\n  Running optimized HGB inference...\n  Prediction mismatches: 0\n  Probability mismatches: 0\n  Packet-count mismatches: 0\n  Attack predictions: 0 (baseline), 0 (optimized)\n  Maximum probability difference: 0.0\n  Inference time: 0.16 s\n\nVALIDATION\nPrediction equivalence: PASS\nProbability equivalence: PASS\nPacket-count equivalence: PASS\nExisting attack diagnostics restored: PASS\nLive capture configuration unchanged: PASS\n\nSTEP 88 COMPLETE\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step88_real_pcap_hgb_equivalence.json\n"
+    },
+    {
+      "test": "Behavioral port-scan detection",
+      "script": "step90_behavioral_portscan.py",
+      "passed": true,
+      "duration_seconds": 1.499,
+      "return_code": 0,
+      "output_tail": "========================================================================\nSTEP 90 - REAL PCAP BEHAVIORAL DETECTOR VALIDATION\n========================================================================\n\nTCP packets processed: 2001\nBehavioral alerts: 1\nFirst alert at TCP packet: 100\nAlert types: {'PORT_SCAN': 1}\nAlert sources: {'192.168.100.20': 1}\n\nFIRST ALERT\n{\n  \"event_type\": \"BEHAVIORAL\",\n  \"attack_type\": \"PORT_SCAN\",\n  \"source_ip\": \"192.168.100.20\",\n  \"destination_ip\": \"192.168.100.10\",\n  \"unique_ports\": 50,\n  \"time_window\": 5.0,\n  \"timestamp\": \"2026-11-17T21:52:07.103520+00:00\"\n}\n\nVALIDATION\nReal PCAP replay completed: PASS\nProduction files unchanged: PASS\nHGB model unchanged: PASS\n\nSTEP 90 COMPLETE\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step90_behavioral_portscan.json\n"
+    },
+    {
+      "test": "Behavioral JSONL persistence",
+      "script": "step91_behavioral_persistence.py",
+      "passed": true,
+      "duration_seconds": 1.481,
+      "return_code": 0,
+      "output_tail": "========================================================================\nSTEP 91 - BEHAVIORAL ALERT PERSISTENCE\n========================================================================\n\nTCP packets: 2001\nPersisted events: 1\nBehavioral events: 1\n\nPERSISTED ALERT\n{\n  \"timestamp\": \"2026-11-17T21:52:08.581118+00:00\",\n  \"event_type\": \"BEHAVIORAL\",\n  \"attack_type\": \"PORT_SCAN\",\n  \"source_ip\": \"192.168.100.20\",\n  \"destination_ip\": \"192.168.100.10\",\n  \"unique_ports\": 50,\n  \"time_window\": 5.0,\n  \"classification\": \"ATTACK\",\n  \"detection_method\": \"BEHAVIORAL\"\n}\n\nVALIDATION\nBehavioral alert persisted: PASS\nJSONL reload: PASS\nAlert identity and details: PASS\nProduction files unchanged: PASS\n\nSTEP 91 COMPLETE\nReport: D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step91_behavioral_persistence.json\n"
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "production_modified": false
+}

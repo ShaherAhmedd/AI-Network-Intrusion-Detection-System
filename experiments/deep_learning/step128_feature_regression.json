@@ -1,0 +1,66 @@
+{
+  "normal": {},
+  "padding": {
+    "packet_length": {
+      "old": 6,
+      "new": 0
+    },
+    "tcp_payload_length": {
+      "old": 6,
+      "new": 0
+    }
+  },
+  "oversized": {},
+  "normal_flow": {},
+  "padding_flow": {
+    "Fwd Packets Length Total": {
+      "old": 306.0,
+      "new": 300.0
+    },
+    "Fwd Packet Length Min": {
+      "old": 6.0,
+      "new": 0.0
+    },
+    "Fwd Packet Length Mean": {
+      "old": 102.0,
+      "new": 100.0
+    },
+    "Fwd Packet Length Std": {
+      "old": 79.21279357948858,
+      "new": 81.64965809277261
+    },
+    "Packet Length Min": {
+      "old": 6.0,
+      "new": 0.0
+    },
+    "Packet Length Mean": {
+      "old": 102.0,
+      "new": 100.0
+    },
+    "Packet Length Std": {
+      "old": 79.21279357948858,
+      "new": 81.64965809277261
+    },
+    "Packet Length Variance": {
+      "old": 6274.666666666667,
+      "new": 6666.666666666667
+    },
+    "Avg Packet Size": {
+      "old": 76.5,
+      "new": 75.0
+    },
+    "Flow Bytes/s": {
+      "old": 153.0,
+      "new": 150.0
+    },
+    "Subflow Fwd Bytes": {
+      "old": 306.0,
+      "new": 300.0
+    },
+    "Fwd Act Data Packets": {
+      "old": 3.0,
+      "new": 2.0
+    }
+  },
+  "oversized_flow": {}
+}

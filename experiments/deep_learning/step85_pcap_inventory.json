@@ -1,0 +1,17 @@
+{
+  "pcap_files_found": 2,
+  "captures": [
+    {
+      "path": "D:\\AI INTRUSION SYSTEM\\captures\\portscan_attack.pcap",
+      "size_mb": 0.14,
+      "extension": ".pcap"
+    },
+    {
+      "path": "D:\\AI INTRUSION SYSTEM\\captures\\ids_lab_capture.pcap",
+      "size_mb": 0.008,
+      "extension": ".pcap"
+    }
+  ],
+  "production_modified": false,
+  "parquet_files_found": 8
+}

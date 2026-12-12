@@ -1,0 +1,17 @@
+{
+  "train": {
+    "rows": 1561884,
+    "changed_feature_rows": 0,
+    "changed_labels": 0
+  },
+  "val": {
+    "rows": 334689,
+    "changed_feature_rows": 0,
+    "changed_labels": 0
+  },
+  "test": {
+    "rows": 334690,
+    "changed_feature_rows": 0,
+    "changed_labels": 0
+  }
+}

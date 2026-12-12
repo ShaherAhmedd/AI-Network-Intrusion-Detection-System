@@ -1,0 +1,26 @@
+{
+  "legacy_api": {
+    "passed": true,
+    "result_type": "list",
+    "result_count": 1,
+    "error": null
+  },
+  "new_api_baseline": {
+    "passed": true,
+    "record_count": 1,
+    "reasons": [
+      "INACTIVITY_TIMEOUT"
+    ],
+    "remaining_flows": 0
+  },
+  "new_api_termination_aware": {
+    "passed": true,
+    "record_count": 1,
+    "reasons": [
+      "INACTIVITY_TIMEOUT"
+    ],
+    "remaining_flows": 0
+  },
+  "legacy_method_source": "    def expire_flows(self, current_time):\n        \"\"\"\n        Legacy synchronous expiration API.\n\n        The engine uses detach_expired_flows() instead so inference\n        can run without holding the packet-ingestion lock.\n        \"\"\"\n        expired = self.detach_expired_flows(current_time)\n        results = []\n        for flow_key, packets, expiration_reason in expired:\n            detection = analyze_packet_flow(packets)\n            results.append({\n                \"flow_id\": str(flow_key),\n                **detection,\n                \"expiration_reason\": \"INACTIVITY_TIMEOUT\"\n            })\n        return results\n",
+  "production_modified": false
+}

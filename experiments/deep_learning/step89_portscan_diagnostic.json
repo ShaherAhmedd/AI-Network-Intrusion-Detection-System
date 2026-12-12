@@ -1,0 +1,49 @@
+{
+  "capture": "D:\\AI INTRUSION SYSTEM\\captures\\portscan_attack.pcap",
+  "tcp_packets": 2001,
+  "unique_bidirectional_flows": 1000,
+  "tcp_flag_counts": {
+    "S": 1000,
+    "SA": 1,
+    "RA": 999,
+    "R": 1
+  },
+  "top_source_ips": [
+    [
+      "192.168.100.20",
+      1001
+    ],
+    [
+      "192.168.100.10",
+      1000
+    ]
+  ],
+  "top_destination_ips": [
+    [
+      "192.168.100.10",
+      1001
+    ],
+    [
+      "192.168.100.20",
+      1000
+    ]
+  ],
+  "flow_packet_count_distribution": {
+    "3": 1,
+    "2": 999
+  },
+  "median_flow_duration_ms": 0.072,
+  "syn_scan_sources": [
+    {
+      "source_ip": "192.168.100.20",
+      "syn_attempts": 1000,
+      "distinct_destination_ports": 1000,
+      "distinct_destination_ips": 1,
+      "max_distinct_ip_port_targets_in_5s": 1000,
+      "first_attempt_time": 1793360087.797177,
+      "last_attempt_time": 1793360087.847492
+    }
+  ],
+  "sources_reaching_50_distinct_targets_in_5s": 1,
+  "production_modified": false
+}

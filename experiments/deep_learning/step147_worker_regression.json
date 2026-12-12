@@ -1,0 +1,57 @@
+{
+  "step": 147,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "successful_worker_integration",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.3
+        ]
+      ],
+      "published_results": 2,
+      "active_flows": 1
+    },
+    {
+      "scenario": "retry_after_failure",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.3
+        ],
+        [
+          0.2,
+          0.3
+        ]
+      ],
+      "published_before_retry": 1,
+      "pending_before_retry": 1,
+      "total_published": 2
+    },
+    {
+      "scenario": "legacy_behavior_unchanged",
+      "active_packets": [
+        [
+          0.0,
+          0.1,
+          0.2,
+          0.3,
+          0.4
+        ]
+      ],
+      "active_flows": 1
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

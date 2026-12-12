@@ -82,12 +82,12 @@ def main():
         events = engine.logger.load_events()
 
         benign_count = sum(
-            event["prediction"] == 0
+            event.get("prediction") == 0
             for event in events
         )
 
         attack_count = sum(
-            event["prediction"] == 1
+            event.get("prediction") == 1
             for event in events
         )
 
@@ -95,9 +95,16 @@ def main():
         print("DETECTION SUMMARY")
         print("=" * 60)
         print("Packets captured:", packet_count)
-        print("Flows analyzed:", len(events))
+        print("Flows analyzed:", benign_count + attack_count)
         print("Predicted BENIGN:", benign_count)
         print("Predicted ATTACK:", attack_count)
+        print(
+            "Behavioral alerts:",
+            sum(
+                event.get("event_type") == "BEHAVIORAL"
+                for event in events
+            )
+        )
         print("Event log:", log_path)
         print("=" * 60)
 

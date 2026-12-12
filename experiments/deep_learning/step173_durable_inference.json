@@ -1,0 +1,768 @@
+{
+  "step": 173,
+  "status": "PASS",
+  "original_flows": 20,
+  "recovered_flows": 20,
+  "original_packets": 40,
+  "recovered_packets": 40,
+  "matching_inference_results": 20,
+  "elapsed_seconds": 1.2818044000014197,
+  "missing_packet_ids": [],
+  "duplicate_packet_ids": [],
+  "mismatches": [],
+  "inference_errors": [],
+  "comparison": [
+    {
+      "flow_id": 0,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53718,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53718,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 1,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53726,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53726,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 2,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.02085195058142531,
+        "benign_probability": 0.9791480494185747,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53736,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.02085195058142531,
+        "benign_probability": 0.9791480494185747,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53736,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 3,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.022766608159923582,
+        "benign_probability": 0.9772333918400764,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53752,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.022766608159923582,
+        "benign_probability": 0.9772333918400764,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53752,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 4,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.01905675159940403,
+        "benign_probability": 0.980943248400596,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53758,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.01905675159940403,
+        "benign_probability": 0.980943248400596,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53758,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 5,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53768,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53768,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 6,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.022888431338758078,
+        "benign_probability": 0.9771115686612419,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53780,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.022888431338758078,
+        "benign_probability": 0.9771115686612419,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53780,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 7,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53790,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53790,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 8,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.022766608159923582,
+        "benign_probability": 0.9772333918400764,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53798,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.022766608159923582,
+        "benign_probability": 0.9772333918400764,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53798,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 9,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53814,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53814,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 10,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53830,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53830,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 11,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.016091142217676973,
+        "benign_probability": 0.9839088577823231,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53834,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.016091142217676973,
+        "benign_probability": 0.9839088577823231,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53834,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 12,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53836,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53836,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 13,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53844,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.019713794131914906,
+        "benign_probability": 0.9802862058680851,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53844,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 14,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53858,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53858,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 15,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53860,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53860,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 16,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53874,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.018091364144086446,
+        "benign_probability": 0.9819086358559136,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53874,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 17,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.02085195058142531,
+        "benign_probability": 0.9791480494185747,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53876,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.02085195058142531,
+        "benign_probability": 0.9791480494185747,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53876,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 18,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.02367469007576654,
+        "benign_probability": 0.9763253099242335,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53880,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.02367469007576654,
+        "benign_probability": 0.9763253099242335,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53880,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    },
+    {
+      "flow_id": 19,
+      "packet_count": 2,
+      "inference_matches": true,
+      "original_result": {
+        "attack_probability": 0.016091142217676973,
+        "benign_probability": 0.9839088577823231,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53896,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      },
+      "recovered_result": {
+        "attack_probability": 0.016091142217676973,
+        "benign_probability": 0.9839088577823231,
+        "classification": "BENIGN",
+        "features_used": 63,
+        "flow_key": [
+          "192.168.100.20",
+          53896,
+          "192.168.100.10",
+          8000,
+          6
+        ],
+        "model": "HistGradientBoostingClassifier",
+        "packets_processed": 2,
+        "prediction": 0
+      }
+    }
+  ],
+  "checks": {
+    "all_flows_recovered": true,
+    "all_packets_recovered": true,
+    "all_flows_inferred": true,
+    "inference_results_identical": true,
+    "no_inference_errors": true,
+    "no_missing_packets": true,
+    "no_duplicate_packets": true
+  },
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

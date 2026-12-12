@@ -1,0 +1,51 @@
+{
+  "step": 144,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "failure_on_first_flow",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.3
+        ]
+      ],
+      "pending_after_failure": 2,
+      "successful_results_after_retry": 2,
+      "remaining_pending": 0
+    },
+    {
+      "scenario": "failure_on_second_flow",
+      "inference_calls": [
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.2,
+          0.3
+        ],
+        [
+          0.2,
+          0.3
+        ]
+      ],
+      "published_after_failure": 1,
+      "pending_after_failure": 1,
+      "successful_results_after_retry": 1,
+      "total_published_results": 2,
+      "remaining_pending": 0
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

@@ -1,0 +1,19 @@
+{
+  "step": "161B",
+  "status": "PASS",
+  "initial_packets": 3,
+  "late_packets": 3,
+  "quarantine_capacity": 2,
+  "overflow_detected": true,
+  "overflow_message": "Late-SYN quarantine capacity exceeded; packet was not accepted.",
+  "drained_packets": 2,
+  "retried_packets": 1,
+  "remaining_quarantine": 1,
+  "active_flows": 1,
+  "detached_flows": 2,
+  "history_entries": 3,
+  "total_accounted_packets": 6,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

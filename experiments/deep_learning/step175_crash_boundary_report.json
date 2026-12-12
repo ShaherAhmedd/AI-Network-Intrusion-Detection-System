@@ -1,0 +1,85 @@
+{
+  "step": 175,
+  "status": "PASS",
+  "scenarios": {
+    "before_inference": {
+      "status": "PASS",
+      "before_recovery": {
+        "flow_0_status": "pending",
+        "flow_0_attempts": 0,
+        "result_count": 0
+      },
+      "final_flow_count": 20,
+      "final_result_count": 20,
+      "checks": {
+        "all_flows_present": true,
+        "all_flows_completed": true,
+        "one_result_per_flow": true,
+        "completed_results_unchanged": true,
+        "completed_flows_not_reprocessed": true,
+        "attempt_counts_correct": true
+      },
+      "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step175_before_inference.sqlite3"
+    },
+    "after_inference": {
+      "status": "PASS",
+      "before_recovery": {
+        "flow_0_status": "pending",
+        "flow_0_attempts": 0,
+        "result_count": 0
+      },
+      "final_flow_count": 20,
+      "final_result_count": 20,
+      "checks": {
+        "all_flows_present": true,
+        "all_flows_completed": true,
+        "one_result_per_flow": true,
+        "completed_results_unchanged": true,
+        "completed_flows_not_reprocessed": true,
+        "attempt_counts_correct": true
+      },
+      "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step175_after_inference.sqlite3"
+    },
+    "during_transaction": {
+      "status": "PASS",
+      "before_recovery": {
+        "flow_0_status": "pending",
+        "flow_0_attempts": 0,
+        "result_count": 0
+      },
+      "final_flow_count": 20,
+      "final_result_count": 20,
+      "checks": {
+        "all_flows_present": true,
+        "all_flows_completed": true,
+        "one_result_per_flow": true,
+        "completed_results_unchanged": true,
+        "completed_flows_not_reprocessed": true,
+        "attempt_counts_correct": true
+      },
+      "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step175_during_transaction.sqlite3"
+    },
+    "after_commit": {
+      "status": "PASS",
+      "before_recovery": {
+        "flow_0_status": "completed",
+        "flow_0_attempts": 1,
+        "result_count": 1
+      },
+      "final_flow_count": 20,
+      "final_result_count": 20,
+      "checks": {
+        "all_flows_present": true,
+        "all_flows_completed": true,
+        "one_result_per_flow": true,
+        "completed_results_unchanged": true,
+        "completed_flows_not_reprocessed": true,
+        "attempt_counts_correct": true
+      },
+      "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step175_after_commit.sqlite3"
+    }
+  },
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

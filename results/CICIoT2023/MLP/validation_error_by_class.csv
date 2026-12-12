@@ -1,0 +1,6 @@
+Class,Total_Samples,Predicted_Attack,Predicted_Benign,Errors,Error_Rate_%
+Benign,98710,2543,96167,2543,2.5762
+DDoS,80467,80467,0,0,0.0
+DoS,79837,79837,0,0,0.0
+PortScan,12469,5955,6514,6514,52.2416
+DNS_Spoofing,26681,21502,5179,5179,19.4108

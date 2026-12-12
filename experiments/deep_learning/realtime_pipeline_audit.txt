@@ -1,0 +1,664 @@
+================================================================================
+STEP 64 - REAL-TIME IDS PIPELINE AUDIT
+================================================================================
+Project: D:\AI INTRUSION SYSTEM
+Python files inspected: 30
+
+================================================================================
+1. PIPELINE COMPONENT DISCOVERY
+================================================================================
+
+PACKET_CAPTURE (5 files)
+  src\behavioral_detection.py
+  src\feature_extraction.py
+  src\pcap_detection.py
+  src\remote_live_capture.py
+  src\run_detection.py
+
+FLOW_EXTRACTION (5 files)
+  src\feature_extraction.py
+  src\inference.py
+  src\live_detection.py
+  src\remote_live_capture.py
+  src\run_detection.py
+
+INFERENCE (12 files)
+  src\inference.py
+  src\live_detection.py
+  experiments\deep_learning\analyze_hybrid_overlap.py
+  experiments\deep_learning\check_preprocessing_compatibility.py
+  experiments\deep_learning\compare_models.py
+  experiments\deep_learning\diagnose_unseen_hgb.py
+  experiments\deep_learning\optimize_thresholds.py
+  experiments\deep_learning\train_cnn.py
+  experiments\deep_learning\train_mlp.py
+  experiments\deep_learning\train_unseen_dl.py
+  experiments\deep_learning\train_unseen_hgb.py
+  experiments\deep_learning\verify_hgb.py
+
+ALERTING (4 files)
+  src\behavioral_detection.py
+  src\live_detection.py
+  src\pcap_detection.py
+  src\remote_live_capture.py
+
+================================================================================
+2. LIVE IMPLEMENTATION DETAILS
+================================================================================
+
+FILE: experiments\deep_learning\analyze_hybrid_overlap.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  neural_predictions (line 63)
+  metrics (line 110)
+  __init__ (line 24)
+  forward (line 36)
+  __init__ (line 41)
+  forward (line 59)
+
+inference references:
+  L68: torch.load(
+  L82: with torch.inference_mode():
+  L148: isolation_model = joblib.load(
+  L168: scaler = joblib.load(
+  L171: hgb = joblib.load(
+  L185: hgb.predict_proba(X_hgb)[:, 1]
+
+FILE: experiments\deep_learning\check_preprocessing_compatibility.py
+----------------------------------------------------------------------
+
+inference references:
+  L25: hgb = joblib.load(hgb_path)
+  L90: old_obj = joblib.load(old / f"{name}.joblib")
+  L91: new_obj = joblib.load(new / f"{name}.joblib")
+
+FILE: experiments\deep_learning\compare_models.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  evaluate (line 30)
+  __init__ (line 77)
+  forward (line 89)
+  __init__ (line 94)
+  forward (line 112)
+
+inference references:
+  L52: "Inference_seconds": elapsed,
+  L61: scaler = joblib.load(DATA / "scaler.joblib")
+  L64: hgb = joblib.load(
+  L69: hgb_pred = hgb.predict(X_hgb)
+  L123: torch.load(
+  L134: with torch.inference_mode():
+  L170: "Inference_seconds"
+
+Timing / concurrency references:
+  L68: start = time.perf_counter()
+  L70: elapsed = time.perf_counter() - start
+  L132: start = time.perf_counter()
+  L148: elapsed = time.perf_counter() - start
+
+FILE: experiments\deep_learning\diagnose_unseen_hgb.py
+----------------------------------------------------------------------
+
+inference references:
+  L31: model = joblib.load(folder / "hgb_model.joblib")
+  L32: scaler = joblib.load(folder / "scaler.joblib")
+  L46: probabilities = model.predict_proba(X)[:, 1]
+
+FILE: experiments\deep_learning\optimize_thresholds.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  predict_probabilities (line 47)
+  __init__ (line 18)
+  forward (line 26)
+  __init__ (line 30)
+  forward (line 44)
+
+inference references:
+  L47: def predict_probabilities(model, X, is_cnn):
+  L49: with torch.inference_mode():
+  L79: torch.load(
+  L87: val_probs = predict_probabilities(model, X_val, is_cnn)
+  L104: test_probs = predict_probabilities(model, X_test, is_cnn)
+
+FILE: experiments\deep_learning\train_cnn.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  make_loader (line 39)
+  __init__ (line 65)
+  forward (line 86)
+
+inference references:
+  L179: torch.load(
+  L197: inference_seconds = time.perf_counter() - start
+  L217: "inference_seconds": inference_seconds,
+  L218: "milliseconds_per_sample": inference_seconds / len(y_test) * 1000
+
+Timing / concurrency references:
+  L39: def make_loader(X, y, batch_size, shuffle=False):
+  L53: batch_size=batch_size,
+  L108: start = time.perf_counter()
+  L143: elapsed = time.perf_counter() - start
+  L189: start = time.perf_counter()
+  L197: inference_seconds = time.perf_counter() - start
+
+FILE: experiments\deep_learning\train_mlp.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  __init__ (line 59)
+  forward (line 71)
+
+inference references:
+  L152: torch.load(MODELS / "mlp_best.pt", map_location="cpu", weights_only=True)
+  L169: inference_seconds = time.perf_counter() - start
+  L188: "inference_seconds": inference_seconds,
+  L189: "milliseconds_per_sample": inference_seconds / len(y_test) * 1000
+
+Timing / concurrency references:
+  L45: batch_size=2048,
+  L54: batch_size=4096,
+  L91: start = time.perf_counter()
+  L121: elapsed = time.perf_counter() - start
+  L158: batch_size=4096,
+  L162: start = time.perf_counter()
+  L169: inference_seconds = time.perf_counter() - start
+
+FILE: experiments\deep_learning\train_unseen_dl.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  make_loader (line 66)
+  predict_probabilities (line 91)
+  select_threshold (line 105)
+  evaluate (line 126)
+  __init__ (line 27)
+  forward (line 39)
+  __init__ (line 44)
+  forward (line 62)
+
+inference references:
+  L91: def predict_probabilities(model, loader):
+  L95: with torch.inference_mode():
+  L325: with torch.inference_mode():
+  L393: val_probabilities = predict_probabilities(
+  L417: test_probabilities = predict_probabilities(
+
+Timing / concurrency references:
+  L66: def make_loader(X, y, batch_size, shuffle, cnn):
+  L85: batch_size=batch_size,
+  L297: training_start = time.perf_counter()
+  L300: start = time.perf_counter()
+  L339: time.perf_counter() - start
+  L380: time.perf_counter() - training_start
+
+FILE: experiments\deep_learning\train_unseen_hgb.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  calculate_metrics (line 35)
+
+inference references:
+  L85: scaler = joblib.load(folder / "scaler.joblib")
+  L149: val_probabilities = model.predict_proba(X_val)[:, 1]
+  L184: test_probabilities = model.predict_proba(X_test)[:, 1]
+
+Timing / concurrency references:
+  L135: start = time.time()
+  L140: training_seconds = time.time() - start
+
+FILE: experiments\deep_learning\verify_hgb.py
+----------------------------------------------------------------------
+
+inference references:
+  L26: model = joblib.load(
+  L30: scaler = joblib.load(processed / "scaler.joblib")
+  L58: predictions = model.predict(X_df)
+
+FILE: src\behavioral_detection.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  analyze_pcap (line 57)
+  __init__ (line 6)
+  process_packet (line 13)
+
+packet_capture references:
+  L2: from scapy.all import IP, TCP, rdpcap
+  L57: def analyze_pcap(pcap_path):
+  L59: packets = rdpcap(pcap_path)
+  L73: pcap_path = "captures/portscan_attack.pcap"
+  L75: alerts = analyze_pcap(pcap_path)
+
+alerting references:
+  L11: self.alerted_sources = set()
+  L42: if key not in self.alerted_sources:
+  L43: self.alerted_sources.add(key)
+  L61: alerts = []
+  L64: alert = detector.process_packet(packet)
+  L66: if alert:
+  L67: alerts.append(alert)
+  L69: return alerts
+  L75: alerts = analyze_pcap(pcap_path)
+  L79: if alerts:
+  L80: for alert in alerts:
+  L82: print("Attack type:", alert["attack_type"])
+  L83: print("Source IP:", alert["source_ip"])
+  L84: print("Target IP:", alert["destination_ip"])
+  L85: print("Unique ports:", alert["unique_ports"])
+
+FILE: src\feature_extraction.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  segment_active_idle (line 334)
+  segment_active_idle_experimental (line 393)
+  packet_to_tracker_input_v2 (line 1192)
+  __init__ (line 18)
+  update (line 22)
+  calculate_stats (line 41)
+  get_features (line 64)
+  __init__ (line 99)
+  update (line 104)
+  calculate_iat_stats (line 132)
+  get_features (line 158)
+  __init__ (line 210)
+  update (line 214)
+  get_features (line 248)
+  __init__ (line 275)
+  update (line 281)
+  get_features (line 317)
+  __init__ (line 486)
+  update (line 491)
+  get_features (line 527)
+  __init__ (line 550)
+  update (line 556)
+  get_features (line 610)
+  get_features (line 632)
+  get_features (line 691)
+  __init__ (line 736)
+  update (line 740)
+  get_features (line 773)
+  __init__ (line 787)
+  update (line 793)
+
+packet_capture references:
+  L2: from scapy.layers.inet import IP
+  L3: from scapy.layers.inet import TCP
+  L4: from scapy.layers.inet import UDP
+  L5: from scapy.layers.inet6 import IPv6
+  L1194: Convert Scapy TCP/UDP packets into tracker-compatible fields.
+
+flow_extraction references:
+  L489: self.packet_count = 0
+  L525: self.packet_count += 1
+  L646: packet_count = len(all_lengths)
+  L648: if packet_count > 0:
+  L671: np.sum(all_lengths) / (packet_count + 1)
+  L976: self.forward_data_packet_count = 0
+  L1035: self.forward_data_packet_count += 1
+  L1046: self.forward_data_packet_count
+
+Timing / concurrency references:
+  L334: def segment_active_idle(timestamps, activity_timeout=5.0):
+  L345: if activity_timeout <= 0:
+  L346: raise ValueError("activity_timeout must be positive.")
+  L369: if gap > activity_timeout:
+  L395: activity_timeout=5.0
+  L402: 2. Idle gaps > activity_timeout are recorded.
+  L412: if not np.isfinite(activity_timeout) or activity_timeout <= 0:
+  L413: raise ValueError("activity_timeout must be finite and positive.")
+  L430: if not np.any(gaps > activity_timeout):
+  L443: if gap > activity_timeout:
+  L892: def __init__(self, activity_timeout=5.0):
+  L895: if not isinstance(activity_timeout, (int, float)):
+  L896: raise TypeError("activity_timeout must be numeric.")
+  L898: if not math.isfinite(activity_timeout) or activity_timeout <= 0:
+  L900: "activity_timeout must be finite and positive."
+  L903: self.activity_timeout = float(activity_timeout)
+  L917: activity_timeout=self.activity_timeout
+  L973: def __init__(self, activity_timeout=5.0):
+  L974: super().__init__(activity_timeout=activity_timeout)
+  L1054: def __init__(self, activity_timeout=5.0):
+  L1055: super().__init__(activity_timeout=activity_timeout)
+  L1153: activity_timeout=5.0
+
+FILE: src\inference.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  __init__ (line 12)
+  predict (line 34)
+
+flow_extraction references:
+  L34: def predict(self, flow_features):
+  L41: if name not in flow_features
+  L48: flow_features[name]
+
+inference references:
+  L17: self.model = joblib.load(model_path)
+  L60: prediction = int(self.model.predict(X)[0])
+  L62: probabilities = self.model.predict_proba(X)[0]
+
+FILE: src\live_detection.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  detect_network_flow (line 19)
+  analyze_packet_flow (line 30)
+  detection_to_event (line 139)
+  __init__ (line 176)
+  get_flow_key (line 178)
+  add_packet (line 196)
+  analyze_flows (line 206)
+  get_flow_count (line 218)
+  clear_flows (line 220)
+  __init__ (line 225)
+  add_packet (line 229)
+  expire_flows (line 237)
+  __init__ (line 259)
+  process_packet (line 273)
+  check_expired_flows (line 293)
+  _expiration_loop (line 303)
+  start (line 309)
+  stop (line 322)
+  get_results (line 331)
+  get_active_flow_count (line 339)
+  __init__ (line 348)
+  save_results (line 351)
+  load_events (line 378)
+  __init__ (line 387)
+  flush_detections (line 398)
+  _expiration_loop (line 411)
+  stop (line 418)
+
+flow_extraction references:
+  L7: from feature_extraction import (
+  L94: flow_features = tracker.get_features()
+  L96: detection = detect_network_flow(flow_features)
+  L110: "feature_count": len(flow_features),
+  L113: for name, value in flow_features.items()
+
+inference references:
+  L12: from inference import IntrusionDetectionModel
+  L27: return _detection_model.predict(features)
+
+alerting references:
+  L282: alert = self.behavioral_detector.process_packet(packet)
+  L284: if alert:
+  L287: **alert,
+
+Timing / concurrency references:
+  L2: import threading
+  L225: def __init__(self, inactivity_timeout=5.0):
+  L227: self.inactivity_timeout = inactivity_timeout
+  L239: Analyze and remove flows inactive for the timeout period.
+  L244: if current_time - last_packet_time < self.inactivity_timeout:
+  L251: "expiration_reason": "INACTIVITY_TIMEOUT"
+  L259: def __init__(self, inactivity_timeout=5.0, check_interval=1.0):
+  L261: inactivity_timeout=inactivity_timeout
+  L267: self.check_interval = check_interval
+  L270: self.lock = threading.Lock()
+  L271: self.stop_event = threading.Event()
+  L299: current_time=time.time()
+  L307: while not self.stop_event.wait(self.check_interval):
+  L317: self.worker = threading.Thread(
+  L390: inactivity_timeout=5.0,
+  L391: check_interval=1.0
+  L394: inactivity_timeout=inactivity_timeout,
+  L395: check_interval=check_interval
+  L406: # Clear the queue only after a successful save.
+  L415: while not self.stop_event.wait(self.check_interval):
+  L420: Stop the worker and save any remaining queued results.
+
+FILE: src\pcap_detection.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  analyze_pcap (line 11)
+
+packet_capture references:
+  L5: from scapy.all import rdpcap
+  L11: def analyze_pcap(pcap_path):
+  L12: """Analyze PCAP traffic using ML and behavioral detection."""
+  L14: pcap_path = Path(pcap_path)
+  L16: if not pcap_path.is_file():
+  L17: raise FileNotFoundError(f"PCAP file not found: {pcap_path}")
+  L20: print("PCAP file:", pcap_path)
+  L22: packets = rdpcap(str(pcap_path))
+  L158: "--pcap",
+  L160: default=project_root / "captures" / "ids_lab_capture.pcap",
+  L161: help="Path to the PCAP file",
+  L166: analyze_pcap(args.pcap)
+
+alerting references:
+  L34: behavioral_alerts = []
+  L46: alert = behavioral_detector.process_packet(packet)
+  L48: if alert:
+  L49: behavioral_alerts.append(alert)
+  L85: if behavioral_alerts:
+  L87: for alert in behavioral_alerts:
+  L90: print("Attack type:", alert["attack_type"])
+  L91: print("Source IP:", alert["source_ip"])
+  L92: print("Target IP:", alert["destination_ip"])
+  L93: print("Unique ports:", alert["unique_ports"])
+  L94: print("Detection window:", alert["time_window"], "seconds")
+  L110: print("Behavioral alerts:", len(behavioral_alerts))
+  L124: behavioral_attack_detected = len(behavioral_alerts) > 0
+  L142: "behavioral_alerts": behavioral_alerts,
+
+FILE: src\remote_live_capture.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  start_remote_capture (line 24)
+  read_exact (line 49)
+  stream_packets (line 64)
+  run_live_detection (line 125)
+
+packet_capture references:
+  L7: from scapy.all import Ether, IP, TCP, UDP
+  L25: """Start tcpdump on the Ubuntu Target VM through SSH."""
+  L28: f"sudo -n /usr/bin/tcpdump "
+  L65: """Read PCAP records and convert them into Scapy packets."""
+  L69: # Read the 24-byte PCAP global header
+  L73: raise RuntimeError("Failed to receive PCAP header.")
+  L75: # Determine PCAP byte order
+  L91: raise ValueError("Unsupported PCAP format.")
+  L99: print("[INFO] PCAP stream connected successfully.")
+  L112: raise ValueError("Invalid packet length in PCAP stream.")
+
+flow_extraction references:
+  L135: packet_count = 0
+  L155: packet_count += 1
+  L165: if packet_count % 100 == 0:
+  L167: f"[INFO] Processed {packet_count} packets."
+  L185: print(f"[INFO] Total TCP/UDP packets: {packet_count}")
+
+alerting references:
+  L157: # Save any pending behavioral alerts immediately.
+  L162: f"[ALERT] {saved} detection event(s) saved."
+
+Timing / concurrency references:
+  L3: import threading
+  L130: inactivity_timeout=5.0,
+  L131: check_interval=1.0,
+  L178: process.wait(timeout=3)
+  L179: except (subprocess.TimeoutExpired, KeyboardInterrupt):
+  L181: process.wait(timeout=3)
+
+FILE: src\run_detection.py
+----------------------------------------------------------------------
+Functions/classes methods:
+  main (line 11)
+  handle_packet (line 51)
+
+packet_capture references:
+  L6: from scapy.all import IP, TCP, UDP, sniff
+  L19: help="Npcap network interface name"
+  L70: sniff(
+
+flow_extraction references:
+  L49: packet_count = 0
+  L52: nonlocal packet_count
+  L56: packet_count += 1
+  L97: print("Packets captured:", packet_count)
+
+Timing / concurrency references:
+  L23: "--timeout",
+  L26: help="Flow inactivity timeout in seconds"
+  L31: if args.timeout <= 0:
+  L32: parser.error("--timeout must be greater than zero")
+  L45: inactivity_timeout=args.timeout,
+  L46: check_interval=1.0
+  L62: print("Flow timeout:", args.timeout, "seconds")
+
+================================================================================
+3. TRAINED FEATURE SCHEMA
+================================================================================
+Trained features: 63
+01. ACK Flag Count
+02. Active Max
+03. Active Mean
+04. Active Min
+05. Active Std
+06. Avg Packet Size
+07. Bwd Header Length
+08. Bwd IAT Max
+09. Bwd IAT Mean
+10. Bwd IAT Min
+11. Bwd IAT Std
+12. Bwd IAT Total
+13. Bwd Packet Length Max
+14. Bwd Packet Length Mean
+15. Bwd Packet Length Min
+16. Bwd Packet Length Std
+17. Bwd Packets Length Total
+18. Bwd Packets/s
+19. Down/Up Ratio
+20. ECE Flag Count
+21. FIN Flag Count
+22. Flow Bytes/s
+23. Flow Duration
+24. Flow IAT Max
+25. Flow IAT Mean
+26. Flow IAT Min
+27. Flow IAT Std
+28. Flow Packets/s
+29. Fwd Act Data Packets
+30. Fwd Header Length
+31. Fwd IAT Max
+32. Fwd IAT Mean
+33. Fwd IAT Min
+34. Fwd IAT Std
+35. Fwd IAT Total
+36. Fwd PSH Flags
+37. Fwd Packet Length Max
+38. Fwd Packet Length Mean
+39. Fwd Packet Length Min
+40. Fwd Packet Length Std
+41. Fwd Packets Length Total
+42. Fwd Packets/s
+43. Fwd Seg Size Min
+44. Fwd URG Flags
+45. Idle Max
+46. Idle Mean
+47. Idle Min
+48. Idle Std
+49. Init Bwd Win Bytes
+50. Init Fwd Win Bytes
+51. PSH Flag Count
+52. Packet Length Max
+53. Packet Length Mean
+54. Packet Length Min
+55. Packet Length Std
+56. Packet Length Variance
+57. Protocol
+58. RST Flag Count
+59. Subflow Bwd Bytes
+60. Subflow Fwd Bytes
+61. Total Backward Packets
+62. Total Fwd Packets
+63. URG Flag Count
+
+================================================================================
+4. LIVE FEATURE COVERAGE CANDIDATES
+================================================================================
+Feature names referenced in candidate code: 57/63
+WARNING: Text matching is not proof that a feature is correctly calculated.
+
+REFERENCED FEATURES:
+  [FOUND] ACK Flag Count
+  [FOUND] Active Std
+  [FOUND] Avg Packet Size
+  [FOUND] Bwd Header Length
+  [FOUND] Bwd IAT Max
+  [FOUND] Bwd IAT Mean
+  [FOUND] Bwd IAT Min
+  [FOUND] Bwd IAT Std
+  [FOUND] Bwd IAT Total
+  [FOUND] Bwd Packet Length Max
+  [FOUND] Bwd Packet Length Mean
+  [FOUND] Bwd Packet Length Min
+  [FOUND] Bwd Packet Length Std
+  [FOUND] Bwd Packets Length Total
+  [FOUND] Bwd Packets/s
+  [FOUND] Down/Up Ratio
+  [FOUND] ECE Flag Count
+  [FOUND] FIN Flag Count
+  [FOUND] Flow Bytes/s
+  [FOUND] Flow Duration
+  [FOUND] Flow IAT Max
+  [FOUND] Flow IAT Mean
+  [FOUND] Flow IAT Min
+  [FOUND] Flow IAT Std
+  [FOUND] Flow Packets/s
+  [FOUND] Fwd Act Data Packets
+  [FOUND] Fwd Header Length
+  [FOUND] Fwd IAT Max
+  [FOUND] Fwd IAT Mean
+  [FOUND] Fwd IAT Min
+  [FOUND] Fwd IAT Std
+  [FOUND] Fwd IAT Total
+  [FOUND] Fwd PSH Flags
+  [FOUND] Fwd Packet Length Max
+  [FOUND] Fwd Packet Length Mean
+  [FOUND] Fwd Packet Length Min
+  [FOUND] Fwd Packet Length Std
+  [FOUND] Fwd Packets Length Total
+  [FOUND] Fwd Packets/s
+  [FOUND] Fwd Seg Size Min
+  [FOUND] Fwd URG Flags
+  [FOUND] Idle Std
+  [FOUND] Init Bwd Win Bytes
+  [FOUND] Init Fwd Win Bytes
+  [FOUND] PSH Flag Count
+  [FOUND] Packet Length Max
+  [FOUND] Packet Length Mean
+  [FOUND] Packet Length Min
+  [FOUND] Packet Length Std
+  [FOUND] Packet Length Variance
+  [FOUND] Protocol
+  [FOUND] RST Flag Count
+  [FOUND] Subflow Bwd Bytes
+  [FOUND] Subflow Fwd Bytes
+  [FOUND] Total Backward Packets
+  [FOUND] Total Fwd Packets
+  [FOUND] URG Flag Count
+
+FEATURES NOT REFERENCED:
+  [CHECK] Active Max
+  [CHECK] Active Mean
+  [CHECK] Active Min
+  [CHECK] Idle Max
+  [CHECK] Idle Mean
+  [CHECK] Idle Min
+
+================================================================================
+5. REAL-TIME PERFORMANCE AUDIT TARGETS
+================================================================================
+
+A. Packet capture overhead
+B. Flow creation and update latency
+C. Flow expiration and timeout delays
+D. Feature computation time
+E. Preprocessing and feature alignment
+F. Model inference time
+G. Alert generation and delivery time
+H. Queue growth and dropped packets
+I. CPU and memory consumption
+J. End-to-end capture-to-alert latency
+
+NOTE: This is a static code audit.
+No live traffic or latency has been measured.
+Feature-name matches require semantic verification.

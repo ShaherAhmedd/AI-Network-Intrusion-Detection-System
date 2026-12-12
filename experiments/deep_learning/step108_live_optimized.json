@@ -1,0 +1,39 @@
+{
+  "step": 108,
+  "mode": "optimized",
+  "capture_seconds": 15,
+  "drain_seconds": 7,
+  "elapsed_seconds": 22.0091,
+  "packet_counts": {
+    "total": 1704,
+    "tcp": 1654,
+    "udp": 46,
+    "non_ip": 4
+  },
+  "ingestion_latency_ms": {
+    "median": 0.0676,
+    "p95": 0.1382,
+    "max": 0.6762
+  },
+  "events_total": 49,
+  "ml_classifications": {
+    "BENIGN": 48,
+    "ATTACK": 1
+  },
+  "ml_predictions": {
+    "0": 48,
+    "1": 1
+  },
+  "behavioral_alerts": 0,
+  "expiration_reasons": {
+    "TCP_BOTH_FIN_GRACE": 21,
+    "INACTIVITY_TIMEOUT": 28
+  },
+  "attack_probability": {
+    "median": 0.00014,
+    "maximum": 0.650022
+  },
+  "errors_count": 0,
+  "errors_sample": [],
+  "event_log": "D:\\AI INTRUSION SYSTEM\\outputs\\step108_live_optimized.jsonl"
+}

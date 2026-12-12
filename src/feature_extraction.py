@@ -1216,6 +1216,20 @@ def packet_to_tracker_input_v2(pkt):
         transport = pkt[TCP]
 
         packet_length = len(bytes(transport.payload))
+
+        # Exclude bytes outside the declared IPv4 packet length.
+        # Scapy may expose trailing capture bytes as Padding.
+        if ip_version == 4:
+            declared_payload_length = (
+                int(ip.len)
+                - int(ip.ihl) * 4
+                - int(transport.dataofs) * 4
+            )
+            packet_length = max(
+                0,
+                min(packet_length, declared_payload_length)
+            )
+
         tcp_payload_length = packet_length
 
         tcp_flags = str(transport.flags)

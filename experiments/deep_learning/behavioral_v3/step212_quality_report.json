@@ -1,0 +1,1406 @@
+{
+  "window_distribution": {
+    "BENIGN": 194279,
+    "MIXED_ATTACK": 601,
+    "PURE_ATTACK": 405
+  },
+  "capture_distribution": {
+    "BENIGN": {
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX": 5878,
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX": 12014,
+      "Friday-WorkingHours-Morning.pcap_ISCX": 16724,
+      "Monday-WorkingHours.pcap_ISCX": 45661,
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX": 20567,
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX": 16127,
+      "Tuesday-WorkingHours.pcap_ISCX": 38095,
+      "Wednesday-workingHours.pcap_ISCX": 39213
+    },
+    "MIXED_ATTACK": {
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX": 2,
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX": 1,
+      "Friday-WorkingHours-Morning.pcap_ISCX": 516,
+      "Monday-WorkingHours.pcap_ISCX": 0,
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX": 28,
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX": 0,
+      "Tuesday-WorkingHours.pcap_ISCX": 5,
+      "Wednesday-workingHours.pcap_ISCX": 49
+    },
+    "PURE_ATTACK": {
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX": 20,
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX": 26,
+      "Friday-WorkingHours-Morning.pcap_ISCX": 132,
+      "Monday-WorkingHours.pcap_ISCX": 0,
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX": 0,
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX": 68,
+      "Tuesday-WorkingHours.pcap_ISCX": 122,
+      "Wednesday-workingHours.pcap_ISCX": 37
+    }
+  },
+  "attack_purity": [
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "attack_windows": 22,
+      "mean_attack_fraction": 0.9545128034559073,
+      "median_attack_fraction": 1.0,
+      "min_attack_fraction": 0.0015022533800701,
+      "max_attack_fraction": 1.0,
+      "mixed_windows": 2,
+      "mixed_percentage": 9.090909090909092
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "attack_windows": 27,
+      "mean_attack_fraction": 0.9999966073979081,
+      "median_attack_fraction": 1.0,
+      "min_attack_fraction": 0.9999083997435192,
+      "max_attack_fraction": 1.0,
+      "mixed_windows": 1,
+      "mixed_percentage": 3.7037037037037037
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "attack_windows": 648,
+      "mean_attack_fraction": 0.38727493743604,
+      "median_attack_fraction": 0.25,
+      "min_attack_fraction": 0.0008517887563884,
+      "max_attack_fraction": 1.0,
+      "mixed_windows": 516,
+      "mixed_percentage": 79.62962962962963
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "attack_windows": 28,
+      "mean_attack_fraction": 0.07067955627774289,
+      "median_attack_fraction": 0.0010005025035084501,
+      "min_attack_fraction": 0.0002438429651304,
+      "max_attack_fraction": 0.3333333333333333,
+      "mixed_windows": 28,
+      "mixed_percentage": 100.0
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "attack_windows": 68,
+      "mean_attack_fraction": 1.0,
+      "median_attack_fraction": 1.0,
+      "min_attack_fraction": 1.0,
+      "max_attack_fraction": 1.0,
+      "mixed_windows": 0,
+      "mixed_percentage": 0.0
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "attack_windows": 127,
+      "mean_attack_fraction": 0.9920876082220512,
+      "median_attack_fraction": 1.0,
+      "min_attack_fraction": 0.6764705882352942,
+      "max_attack_fraction": 1.0,
+      "mixed_windows": 5,
+      "mixed_percentage": 3.937007874015748
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "attack_windows": 86,
+      "mean_attack_fraction": 0.9082718777594421,
+      "median_attack_fraction": 0.997570144874381,
+      "min_attack_fraction": 0.0714285714285714,
+      "max_attack_fraction": 1.0,
+      "mixed_windows": 49,
+      "mixed_percentage": 56.97674418604651
+    }
+  ],
+  "feature_separability": [
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.9998762720777011,
+      "oriented_auc": 0.9998762720777011,
+      "average_precision": 0.9795063658700021,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 262.6857981196824,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.4464335426397352,
+      "oriented_auc": 0.5535664573602648,
+      "average_precision": 0.004216006892881148,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.130656393999944,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.35370333137430787,
+      "oriented_auc": 0.6462966686256921,
+      "average_precision": 0.005429526600475551,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.4561003155820795,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.9998376071019828,
+      "oriented_auc": 0.9998376071019828,
+      "average_precision": 0.9734283832109918,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 261.0557936793114,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.9993504284079309,
+      "oriented_auc": 0.9993504284079309,
+      "average_precision": 0.9444488647057817,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 253.28401371655053,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.987951993566148,
+      "oriented_auc": 0.987951993566148,
+      "average_precision": 0.17482485609567724,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 46.88484777111344,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.998407003000402,
+      "oriented_auc": 0.998407003000402,
+      "average_precision": 0.9355977355977354,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 250.91030181939266,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.9482507964984999,
+      "oriented_auc": 0.9482507964984999,
+      "average_precision": 0.034759948853678925,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 9.32198628348662,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.5580941260168889,
+      "oriented_auc": 0.5580941260168889,
+      "average_precision": 0.004217405551959297,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.1310314889345388,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.40795029230721647,
+      "oriented_auc": 0.5920497076927835,
+      "average_precision": 0.00457446059814556,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.2267871604117637,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.4988941816944539,
+      "oriented_auc": 0.5011058183055461,
+      "average_precision": 0.00373704773229149,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.0022082554781722,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.9998762720777011,
+      "oriented_auc": 0.9998762720777011,
+      "average_precision": 0.9795063658700021,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 262.6857981196824,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.010029694701351727,
+      "oriented_auc": 0.9899703052986483,
+      "average_precision": 0.9553036046591771,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 256.1950576131429,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 6.95969562931104e-05,
+      "oriented_auc": 0.9999304030437068,
+      "average_precision": 0.9850756439961834,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 264.1793772535219,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.4071073958365555,
+      "oriented_auc": 0.5928926041634446,
+      "average_precision": 0.004579340430701941,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.2280958427791566,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.5909864208605277,
+      "oriented_auc": 0.5909864208605277,
+      "average_precision": 0.005454401567569046,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 1.4627713294844258,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.8850412941940672,
+      "oriented_auc": 0.8850412941940672,
+      "average_precision": 0.016270174143670976,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 4.363364883984489,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.9796235577964058,
+      "oriented_auc": 0.9796235577964058,
+      "average_precision": 0.08355435911234901,
+      "attack_prevalence": 0.003728813559322034,
+      "ap_lift": 22.407759943766326,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.8414596550937486,
+      "oriented_auc": 0.8414596550937486,
+      "average_precision": 0.4032488895945463,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 179.83406961510858,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.4247482874917534,
+      "oriented_auc": 0.5752517125082466,
+      "average_precision": 0.002638753179937889,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.1767861866530414,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.7926107812490366,
+      "oriented_auc": 0.7926107812490366,
+      "average_precision": 0.4132849183184932,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 184.30976672122134,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.893083069751956,
+      "oriented_auc": 0.893083069751956,
+      "average_precision": 0.17870408916608976,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 79.69540509810692,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.8976456479785929,
+      "oriented_auc": 0.8976456479785929,
+      "average_precision": 0.17108546539361924,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 76.2977810668359,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.5721396025624426,
+      "oriented_auc": 0.5721396025624426,
+      "average_precision": 0.004683448438607846,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 2.0886445425658176,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.8234405539216593,
+      "oriented_auc": 0.8234405539216593,
+      "average_precision": 0.013814467905591394,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 6.160741038934295,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.7954901380488195,
+      "oriented_auc": 0.7954901380488195,
+      "average_precision": 0.00729086268762884,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 3.2514547267310685,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.4374294804209902,
+      "oriented_auc": 0.5625705195790098,
+      "average_precision": 0.0034652146703503103,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.5453574016921512,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.3878391876144498,
+      "oriented_auc": 0.6121608123855502,
+      "average_precision": 0.002888936443398245,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.2883586561095655,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.4993341102047611,
+      "oriented_auc": 0.500665889795239,
+      "average_precision": 0.0022453222453222453,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.0013305613305612,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.8414596550937486,
+      "oriented_auc": 0.8414596550937486,
+      "average_precision": 0.4032488895945463,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 179.83406961510858,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.17610472966724006,
+      "oriented_auc": 0.82389527033276,
+      "average_precision": 0.01234801856466947,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 5.5067589458216695,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 0.1340827676352897,
+      "oriented_auc": 0.8659172323647103,
+      "average_precision": 0.45147518167497813,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 201.34120972401524,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.3878391876144498,
+      "oriented_auc": 0.6121608123855502,
+      "average_precision": 0.002888936443398245,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.2883586561095655,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.5497120643200216,
+      "oriented_auc": 0.5497120643200216,
+      "average_precision": 0.002381496583505126,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.0620592726661193,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.7248503289372275,
+      "oriented_auc": 0.7248503289372275,
+      "average_precision": 0.007270266948283864,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 3.2422697897883705,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.44176238832473225,
+      "oriented_auc": 0.5582376116752678,
+      "average_precision": 0.0028633601449101695,
+      "attack_prevalence": 0.0022423386761896854,
+      "ap_lift": 1.276952574254198,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.8176398651601453,
+      "oriented_auc": 0.8176398651601453,
+      "average_precision": 0.13087535514406698,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 3.50859053944866,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.8526786834769872,
+      "oriented_auc": 0.8526786834769872,
+      "average_precision": 0.16012724375849116,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.2927939484143645,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.782040982723136,
+      "oriented_auc": 0.782040982723136,
+      "average_precision": 0.09740922652218285,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 2.611409078924939,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.8606660218478065,
+      "oriented_auc": 0.8606660218478065,
+      "average_precision": 0.14963343111826688,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.011469082386624,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.9063079026666785,
+      "oriented_auc": 0.9063079026666785,
+      "average_precision": 0.1815633550010266,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.867466980058386,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.8074403219591273,
+      "oriented_auc": 0.8074403219591273,
+      "average_precision": 0.16268160736111725,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.361272967711927,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.9078491286271523,
+      "oriented_auc": 0.9078491286271523,
+      "average_precision": 0.1770438262781777,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.746304552630406,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.86147979653695,
+      "oriented_auc": 0.86147979653695,
+      "average_precision": 0.14893403772310357,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 3.992719295255795,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.2502741956558328,
+      "oriented_auc": 0.7497258043441672,
+      "average_precision": 0.09011087582314313,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 2.4157502080241398,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.5273640620709206,
+      "oriented_auc": 0.5273640620709206,
+      "average_precision": 0.03530977443008815,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 0.9466071009251409,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.49907318823248026,
+      "oriented_auc": 0.5009268117675197,
+      "average_precision": 0.03736808719220345,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 1.0017876708378985,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.8176398651601453,
+      "oriented_auc": 0.8176398651601453,
+      "average_precision": 0.13087535514406698,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 3.50859053944866,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.22747567811174008,
+      "oriented_auc": 0.7725243218882599,
+      "average_precision": 0.10877371999811833,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 2.916075715752024,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 0.30181790381827256,
+      "oriented_auc": 0.6981820961817274,
+      "average_precision": 0.0625596332790176,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 1.6771388106837868,
+      "direction": "lower"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.5371891526482235,
+      "oriented_auc": 0.5371891526482235,
+      "average_precision": 0.0368419377628869,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 0.9876823191618382,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.7260515031993645,
+      "oriented_auc": 0.7260515031993645,
+      "average_precision": 0.0937531047282689,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 2.5133934187337763,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.8702865845196229,
+      "oriented_auc": 0.8702865845196229,
+      "average_precision": 0.1680203260226758,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.5043967649165495,
+      "direction": "higher"
+    },
+    {
+      "capture": "Friday-WorkingHours-Morning.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.8456213403669155,
+      "oriented_auc": 0.8456213403669155,
+      "average_precision": 0.16098870538323204,
+      "attack_prevalence": 0.03730140455906056,
+      "ap_lift": 4.31588856468751,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.9537452507136953,
+      "oriented_auc": 0.9537452507136953,
+      "average_precision": 0.2786651075784775,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 204.96813894924088,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.9476684216741105,
+      "oriented_auc": 0.9476684216741105,
+      "average_precision": 0.016797101138528368,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 12.354867783856848,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.9494387680681258,
+      "oriented_auc": 0.9494387680681258,
+      "average_precision": 0.2767111883671964,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 203.53096158651462,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.9828001166917879,
+      "oriented_auc": 0.9828001166917879,
+      "average_precision": 0.11988726041506488,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 88.1813617231522,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.9794322041550612,
+      "oriented_auc": 0.9794322041550612,
+      "average_precision": 0.07147991909682729,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 52.576033349969926,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.9726981155665457,
+      "oriented_auc": 0.9726981155665457,
+      "average_precision": 0.11803790484379623,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 86.82109465207084,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.9572746563496308,
+      "oriented_auc": 0.9572746563496308,
+      "average_precision": 0.021091320415372403,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 15.51341942694981,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.9205558140988686,
+      "oriented_auc": 0.9205558140988686,
+      "average_precision": 0.009038401332869723,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 6.648066980373284,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.15324479575464162,
+      "oriented_auc": 0.8467552042453583,
+      "average_precision": 0.005124046184259084,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 3.768918970171994,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.7696552730101618,
+      "oriented_auc": 0.7696552730101618,
+      "average_precision": 0.003006391315291885,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 2.211308183515585,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.7306364564593767,
+      "oriented_auc": 0.7306364564593767,
+      "average_precision": 0.06637303552632338,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 48.81973809516536,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.9537452507136953,
+      "oriented_auc": 0.9537452507136953,
+      "average_precision": 0.2786651075784775,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 204.96813894924088,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.1445319825795831,
+      "oriented_auc": 0.8554680174204169,
+      "average_precision": 0.005264635996550281,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 3.872327798176894,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 0.11351749334926267,
+      "oriented_auc": 0.8864825066507374,
+      "average_precision": 0.081237327585347,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 59.75295577215077,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.8129215317186339,
+      "oriented_auc": 0.8129215317186339,
+      "average_precision": 0.04737468941595912,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 34.84577601863136,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.6874604949676666,
+      "oriented_auc": 0.6874604949676666,
+      "average_precision": 0.004017289575141744,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 2.954859957144437,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.8907065062617646,
+      "oriented_auc": 0.8907065062617646,
+      "average_precision": 0.16366940099266838,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 120.38468976585735,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.8558370204696845,
+      "oriented_auc": 0.8558370204696845,
+      "average_precision": 0.047762998856968705,
+      "attack_prevalence": 0.0013595532896334061,
+      "ap_lift": 35.13139148068823,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.9346670180442735,
+      "oriented_auc": 0.9346670180442735,
+      "average_precision": 0.03892532064291841,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 9.27052305605976,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.399888385936628,
+      "oriented_auc": 0.600111614063372,
+      "average_precision": 0.005244485577664661,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.2490359401511646,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.30383828362373655,
+      "oriented_auc": 0.6961617163762635,
+      "average_precision": 0.006890960680989056,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.6411633563032024,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.956067464500527,
+      "oriented_auc": 0.956067464500527,
+      "average_precision": 0.0564526632099079,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 13.444865892418507,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.9492999500289978,
+      "oriented_auc": 0.9492999500289978,
+      "average_precision": 0.04470810275502681,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 10.647760648789108,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.9197577865399276,
+      "oriented_auc": 0.9197577865399276,
+      "average_precision": 0.0908368470420461,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 21.63386379185201,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.9247234269164972,
+      "oriented_auc": 0.9247234269164972,
+      "average_precision": 0.055704632503099274,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 13.266713579230776,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.9123610751425268,
+      "oriented_auc": 0.9123610751425268,
+      "average_precision": 0.023141938925884998,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 5.5115250133045235,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.5764246295033174,
+      "oriented_auc": 0.5764246295033174,
+      "average_precision": 0.004952658412235979,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.1795338674435543,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.39393563589012215,
+      "oriented_auc": 0.6060643641098779,
+      "average_precision": 0.005323312979489589,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.267809613276969,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.49906988280523346,
+      "oriented_auc": 0.5009301171947665,
+      "average_precision": 0.004206619239096814,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.0018558614290134,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.9346670180442735,
+      "oriented_auc": 0.9346670180442735,
+      "average_precision": 0.03892532064291841,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 9.27052305605976,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.02703358270200867,
+      "oriented_auc": 0.9729664172979914,
+      "average_precision": 0.08741625012988558,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 20.81920839490437,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 0.01896891949562116,
+      "oriented_auc": 0.9810310805043788,
+      "average_precision": 0.18446658757255666,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 43.93288802555228,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.39393563589012215,
+      "oriented_auc": 0.6060643641098779,
+      "average_precision": 0.005323312979489589,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.267809613276969,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.45242632924689685,
+      "oriented_auc": 0.5475736707531031,
+      "average_precision": 0.004704151275680937,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 1.1203489692595996,
+      "direction": "lower"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.9388265568520457,
+      "oriented_auc": 0.9388265568520457,
+      "average_precision": 0.035109764661864204,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 8.361803510277806,
+      "direction": "higher"
+    },
+    {
+      "capture": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.919215674116115,
+      "oriented_auc": 0.919215674116115,
+      "average_precision": 0.058342792268476884,
+      "attack_prevalence": 0.004198826798394566,
+      "ap_lift": 13.895022364529165,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.9661427657544908,
+      "oriented_auc": 0.9661427657544908,
+      "average_precision": 0.06409873651888418,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 19.291196119880244,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.42273956633488796,
+      "oriented_auc": 0.577260433665112,
+      "average_precision": 0.0039277757993834445,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 1.1821058787719214,
+      "direction": "lower"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.3242386160582795,
+      "oriented_auc": 0.6757613839417205,
+      "average_precision": 0.00528216002435997,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 1.5897222082762739,
+      "direction": "lower"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.9741406946785545,
+      "oriented_auc": 0.9741406946785545,
+      "average_precision": 0.06791459890978518,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 20.439620468738656,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.9767495889368994,
+      "oriented_auc": 0.9767495889368994,
+      "average_precision": 0.07708652765835924,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 23.200009922502417,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.9476838364098044,
+      "oriented_auc": 0.9476838364098044,
+      "average_precision": 0.0406813010855645,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 12.243470000727925,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.9427714385813336,
+      "oriented_auc": 0.9427714385813336,
+      "average_precision": 0.030037413931857576,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 9.040079018137483,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.9118244587453868,
+      "oriented_auc": 0.9118244587453868,
+      "average_precision": 0.018114865782716393,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 5.451861416905402,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.5666360414752591,
+      "oriented_auc": 0.5666360414752591,
+      "average_precision": 0.003831648815809323,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 1.1531754412430233,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.6297366819172541,
+      "oriented_auc": 0.6297366819172541,
+      "average_precision": 0.005302514384071115,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 1.595848069196584,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.49921249507809423,
+      "oriented_auc": 0.5007875049219057,
+      "average_precision": 0.0033279178240134166,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 1.0015722446412663,
+      "direction": "lower"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.9661427657544908,
+      "oriented_auc": 0.9661427657544908,
+      "average_precision": 0.06409873651888418,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 19.291196119880244,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.019113529892632698,
+      "oriented_auc": 0.9808864701073673,
+      "average_precision": 0.16519190812086734,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 49.716260725951116,
+      "direction": "lower"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 0.014968794342366212,
+      "oriented_auc": 0.9850312056576338,
+      "average_precision": 0.28453351271791266,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 85.6333852212918,
+      "direction": "lower"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.6690210859093461,
+      "oriented_auc": 0.6690210859093461,
+      "average_precision": 0.007941982394103738,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 2.3902240241530164,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.9794360968693062,
+      "oriented_auc": 0.9794360968693062,
+      "average_precision": 0.13628360843516316,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 41.01600064258903,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.9544368461358003,
+      "oriented_auc": 0.9544368461358003,
+      "average_precision": 0.03332949306162149,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 10.030865226781863,
+      "direction": "higher"
+    },
+    {
+      "capture": "Tuesday-WorkingHours.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.8856509782319998,
+      "oriented_auc": 0.8856509782319998,
+      "average_precision": 0.014405354805957768,
+      "attack_prevalence": 0.0033226937365914916,
+      "ap_lift": 4.3354446566402975,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "flow_count",
+      "roc_auc": 0.8871415744304066,
+      "oriented_auc": 0.8871415744304066,
+      "average_precision": 0.33916767163537587,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 154.9877945069609,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "unique_destination_ips",
+      "roc_auc": 0.6556052839619515,
+      "oriented_auc": 0.6556052839619515,
+      "average_precision": 0.004678930125230633,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 2.1381078487376586,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "unique_destination_ports",
+      "roc_auc": 0.6908101489835775,
+      "oriented_auc": 0.6908101489835775,
+      "average_precision": 0.05516551066891279,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 25.208713997413998,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "total_fwd_packets",
+      "roc_auc": 0.9759112278260827,
+      "oriented_auc": 0.9759112278260827,
+      "average_precision": 0.17662680269267927,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 80.7122874304605,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "total_bwd_packets",
+      "roc_auc": 0.928128812288758,
+      "oriented_auc": 0.928128812288758,
+      "average_precision": 0.1150325133669014,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 52.56584584657975,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "total_fwd_bytes",
+      "roc_auc": 0.9374492559717084,
+      "oriented_auc": 0.9374492559717084,
+      "average_precision": 0.2169467120410424,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 99.13707949419681,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "total_bwd_bytes",
+      "roc_auc": 0.852710954305021,
+      "oriented_auc": 0.852710954305021,
+      "average_precision": 0.1393794438439863,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 63.691543763079274,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "mean_flow_duration",
+      "roc_auc": 0.9284395777622396,
+      "oriented_auc": 0.9284395777622396,
+      "average_precision": 0.05409905316450016,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 24.721380119903394,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "tcp_flow_ratio",
+      "roc_auc": 0.566189784000204,
+      "oriented_auc": 0.566189784000204,
+      "average_precision": 0.0025214026034947813,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 1.152193033892342,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "syn_flow_ratio",
+      "roc_auc": 0.5953823156653671,
+      "oriented_auc": 0.5953823156653671,
+      "average_precision": 0.0025223692310740124,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 1.1526347489764839,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "rst_flow_ratio",
+      "roc_auc": 0.49900543187208324,
+      "oriented_auc": 0.5009945681279168,
+      "average_precision": 0.002192702888758573,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 1.0019887305270136,
+      "direction": "lower"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "flows_per_second",
+      "roc_auc": 0.8871415744304066,
+      "oriented_auc": 0.8871415744304066,
+      "average_precision": 0.33916767163537587,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 154.9877945069609,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "unique_destination_port_ratio",
+      "roc_auc": 0.12127148151508839,
+      "oriented_auc": 0.8787285184849116,
+      "average_precision": 0.28383695514585855,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 129.70358721252438,
+      "direction": "lower"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "unique_destination_ip_ratio",
+      "roc_auc": 0.1021602944918006,
+      "oriented_auc": 0.8978397055081994,
+      "average_precision": 0.4961522341865416,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 226.72426338717324,
+      "direction": "lower"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "syn_to_ack_ratio",
+      "roc_auc": 0.631197295154253,
+      "oriented_auc": 0.631197295154253,
+      "average_precision": 0.0036252657927286006,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 1.6566200045167592,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "backward_to_forward_packet_ratio",
+      "roc_auc": 0.4470171555588768,
+      "oriented_auc": 0.5529828444411232,
+      "average_precision": 0.0022674464160324006,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 1.036143915158806,
+      "direction": "lower"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "mean_packets_per_flow",
+      "roc_auc": 0.8625627832250695,
+      "oriented_auc": 0.8625627832250695,
+      "average_precision": 0.04444477822890182,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 20.30971325136759,
+      "direction": "higher"
+    },
+    {
+      "capture": "Wednesday-workingHours.pcap_ISCX",
+      "feature": "mean_bytes_per_flow",
+      "roc_auc": 0.8895359215827213,
+      "oriented_auc": 0.8895359215827213,
+      "average_precision": 0.062489500543382065,
+      "attack_prevalence": 0.002188350848622102,
+      "ap_lift": 28.55552188202758,
+      "direction": "higher"
+    }
+  ],
+  "mixed_vs_pure": [
+    {
+      "window_type": "MIXED_ATTACK",
+      "windows": 601,
+      "median_flows": 13.0,
+      "median_attack_fraction": 0.2,
+      "mean_attack_fraction": 0.2795988100526069
+    },
+    {
+      "window_type": "PURE_ATTACK",
+      "windows": 405,
+      "median_flows": 38.0,
+      "median_attack_fraction": 1.0,
+      "mean_attack_fraction": 1.0
+    }
+  ],
+  "quality_flags": {
+    "attack_prevalence": 0.005151445323501549,
+    "mixed_attack_windows": 601,
+    "mixed_fraction_of_attack_windows": 0.5974155069582505,
+    "captures_with_no_attack_windows": [
+      "Monday-WorkingHours.pcap_ISCX"
+    ],
+    "feature_count": 18,
+    "total_windows": 195285,
+    "attack_windows": 1006
+  },
+  "notes": [
+    "Feature orientation selected on each capture is diagnostic only.",
+    "Feature separability is not held-out generalization.",
+    "Mixed-label windows are not necessarily incorrect labels.",
+    "No model or production configuration was modified."
+  ]
+}

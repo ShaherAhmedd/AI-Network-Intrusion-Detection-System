@@ -1,0 +1,46 @@
+{
+  "step": 136,
+  "checks": [
+    {
+      "name": "Forward mean * forward count = forward bytes",
+      "observed": 1891966.0000000002,
+      "expected": 1891966.0,
+      "passed": true
+    },
+    {
+      "name": "Backward mean * backward count = backward bytes",
+      "observed": 868.0,
+      "expected": 868.0,
+      "passed": true
+    },
+    {
+      "name": "Flow packets/s",
+      "observed": 95.88234881400479,
+      "expected": 95.88234881400479,
+      "passed": true
+    },
+    {
+      "name": "Forward packets/s",
+      "observed": 57.805081809700994,
+      "expected": 57.805081809700994,
+      "passed": true
+    },
+    {
+      "name": "Backward packets/s",
+      "observed": 38.077267004303785,
+      "expected": 38.077267004303785,
+      "passed": true
+    },
+    {
+      "name": "Flow bytes/s",
+      "observed": 163063.2253683809,
+      "expected": 163063.2253683809,
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "review": 0,
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

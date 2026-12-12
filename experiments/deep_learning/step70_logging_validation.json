@@ -1,0 +1,16 @@
+{
+  "json_compatibility": true,
+  "jsonl_persistence": true,
+  "event_equivalence": true,
+  "json": {
+    "mean_ms": 25.54961,
+    "p95_ms": 29.4178
+  },
+  "jsonl": {
+    "mean_ms": 0.17297,
+    "p95_ms": 0.2395
+  },
+  "speedup": 147.71,
+  "production_capture_switched_to_jsonl": false,
+  "backup": "D:\\AI INTRUSION SYSTEM\\src\\live_detection_step70_backup_20261117_232252_494027.py"
+}

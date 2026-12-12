@@ -1,0 +1,14 @@
+{
+  "model": "CNN1D",
+  "accuracy": 0.9875317457946159,
+  "precision": 0.9285251125479371,
+  "recall": 0.9937542134274497,
+  "f1": 0.9600329467201731,
+  "false_positive_rate": 0.013572272880783519,
+  "true_negative": 280398,
+  "false_positive": 3858,
+  "false_negative": 315,
+  "true_positive": 50119,
+  "inference_seconds": 5.3571555000089575,
+  "milliseconds_per_sample": 0.01600632077447476
+}

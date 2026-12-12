@@ -1,0 +1,11 @@
+{
+  "step": 116,
+  "pcap_flows": 1000,
+  "checked_flows": 1000,
+  "failed_flows": 0,
+  "feature_mismatches": 0,
+  "first_errors": [],
+  "first_differences": [],
+  "production_modified": false,
+  "model_inference_executed": false
+}

@@ -1,0 +1,35 @@
+{
+  "step": 177,
+  "status": "PASS",
+  "flow_count": 20,
+  "result_count": 20,
+  "packet_count": 40,
+  "flow_zero_claim_history": [
+    [
+      0,
+      "crashed-worker",
+      1
+    ],
+    [
+      0,
+      "recovery-worker",
+      2
+    ]
+  ],
+  "checks": {
+    "all_20_flows_present": true,
+    "all_flows_completed": true,
+    "exactly_one_result_per_flow": true,
+    "crashed_flow_reclaimed": true,
+    "crashed_flow_has_two_claims": true,
+    "recovered_result_has_new_owner": true,
+    "other_flows_processed_once": true,
+    "leases_cleared_after_completion": true,
+    "all_packets_preserved": true,
+    "no_stale_result_overwrite": true
+  },
+  "database": "D:\\AI INTRUSION SYSTEM\\experiments\\deep_learning\\step177_lease_recovery.sqlite3",
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

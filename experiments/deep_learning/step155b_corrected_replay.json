@@ -1,0 +1,85 @@
+{
+  "step": "155B",
+  "status": "PASS",
+  "capture": "captures\\ids_lab_capture.pcap",
+  "capture_duration_seconds": 0.12775015830993652,
+  "replay_offset_seconds": 10.127750158309937,
+  "results": [
+    {
+      "scenario": "original_capture",
+      "input_packets": 40,
+      "legacy": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "active_packets": 40,
+        "detached_packets": 0,
+        "preserved_packets": 40,
+        "expiration_reasons": {}
+      },
+      "lifecycle_v2": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "active_packets": 40,
+        "detached_packets": 0,
+        "preserved_packets": 40,
+        "expiration_reasons": {}
+      },
+      "flow_difference": 0
+    },
+    {
+      "scenario": "replay_after_inactivity",
+      "input_packets": 80,
+      "legacy": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "active_packets": 80,
+        "detached_packets": 0,
+        "preserved_packets": 80,
+        "expiration_reasons": {}
+      },
+      "lifecycle_v2": {
+        "active_flows": 20,
+        "detached_flows": 20,
+        "total_flows": 40,
+        "active_packets": 40,
+        "detached_packets": 40,
+        "preserved_packets": 80,
+        "expiration_reasons": {
+          "INACTIVITY_TIMEOUT_BEFORE_APPEND": 20
+        }
+      },
+      "flow_difference": 20
+    },
+    {
+      "scenario": "replay_with_new_tcp_sequences",
+      "input_packets": 80,
+      "legacy": {
+        "active_flows": 20,
+        "detached_flows": 0,
+        "total_flows": 20,
+        "active_packets": 80,
+        "detached_packets": 0,
+        "preserved_packets": 80,
+        "expiration_reasons": {}
+      },
+      "lifecycle_v2": {
+        "active_flows": 20,
+        "detached_flows": 20,
+        "total_flows": 40,
+        "active_packets": 40,
+        "detached_packets": 40,
+        "preserved_packets": 80,
+        "expiration_reasons": {
+          "INACTIVITY_TIMEOUT_BEFORE_APPEND": 20
+        }
+      },
+      "flow_difference": 20
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

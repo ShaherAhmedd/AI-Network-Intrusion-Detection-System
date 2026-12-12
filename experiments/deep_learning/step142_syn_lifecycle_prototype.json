@@ -1,0 +1,65 @@
+{
+  "step": 142,
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "normal_connection",
+      "active": [
+        [
+          0.0,
+          0.1,
+          1.0
+        ]
+      ],
+      "detached": []
+    },
+    {
+      "scenario": "syn_retransmission",
+      "active": [
+        [
+          0.0,
+          0.1,
+          0.2
+        ]
+      ],
+      "detached": []
+    },
+    {
+      "scenario": "new_syn_different_sequence",
+      "active": [
+        [
+          0.2
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "NEW_TCP_SYN_SEQUENCE",
+          "timestamps": [
+            0.0,
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "expired_flow_before_append",
+      "active": [
+        [
+          10.0
+        ]
+      ],
+      "detached": [
+        {
+          "reason": "INACTIVITY_TIMEOUT_BEFORE_APPEND",
+          "timestamps": [
+            0.0,
+            0.1
+          ]
+        }
+      ]
+    }
+  ],
+  "production_modified": false,
+  "model_modified": false,
+  "network_settings_modified": false
+}

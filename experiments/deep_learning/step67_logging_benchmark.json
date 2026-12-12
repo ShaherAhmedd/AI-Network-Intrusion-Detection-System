@@ -1,0 +1,70 @@
+{
+  "0": {
+    "json_rewrite": {
+      "mean_ms": 13.06247,
+      "median_ms": 13.26085,
+      "p95_ms": 16.4718
+    },
+    "jsonl_append": {
+      "mean_ms": 0.3764,
+      "median_ms": 0.39345,
+      "p95_ms": 0.4877
+    },
+    "jsonl_durable": {
+      "mean_ms": 1.28775,
+      "median_ms": 1.24445,
+      "p95_ms": 1.8509
+    }
+  },
+  "100": {
+    "json_rewrite": {
+      "mean_ms": 15.75392,
+      "median_ms": 15.6707,
+      "p95_ms": 18.0886
+    },
+    "jsonl_append": {
+      "mean_ms": 0.18574,
+      "median_ms": 0.15355,
+      "p95_ms": 0.3505
+    },
+    "jsonl_durable": {
+      "mean_ms": 0.95876,
+      "median_ms": 0.87405,
+      "p95_ms": 1.4227
+    }
+  },
+  "1000": {
+    "json_rewrite": {
+      "mean_ms": 22.93957,
+      "median_ms": 22.84665,
+      "p95_ms": 26.2816
+    },
+    "jsonl_append": {
+      "mean_ms": 0.15453,
+      "median_ms": 0.14365,
+      "p95_ms": 0.2176
+    },
+    "jsonl_durable": {
+      "mean_ms": 0.90579,
+      "median_ms": 0.86925,
+      "p95_ms": 1.0892
+    }
+  },
+  "5000": {
+    "json_rewrite": {
+      "mean_ms": 49.44723,
+      "median_ms": 48.00475,
+      "p95_ms": 59.0865
+    },
+    "jsonl_append": {
+      "mean_ms": 0.16411,
+      "median_ms": 0.1424,
+      "p95_ms": 0.2245
+    },
+    "jsonl_durable": {
+      "mean_ms": 1.02756,
+      "median_ms": 0.92835,
+      "p95_ms": 1.4216
+    }
+  }
+}
