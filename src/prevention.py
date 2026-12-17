@@ -1,9 +1,15 @@
-﻿import ipaddress
+import ipaddress
 from datetime import datetime, timezone
 
 
 class PreventionEngine:
-    def __init__(self):
+    def __init__(self, mode="DRY_RUN"):
+
+        if mode not in ("DRY_RUN", "REAL"):
+            raise ValueError(
+                "Unsupported prevention mode."
+            )
+
         self.allowed_sources = {
             "192.168.56.101",
             "192.168.56.102",
@@ -13,7 +19,7 @@ class PreventionEngine:
 
         self.block_duration = 60
 
-        self.mode = "DRY_RUN"
+        self.mode = mode
 
         self.actions = []
 
@@ -51,7 +57,11 @@ class PreventionEngine:
             "action": "WOULD_BLOCK",
             "duration_seconds": self.block_duration,
             "mode": self.mode,
-            "status": "SIMULATED",
+            "status": (
+                "SIMULATED"
+                if self.mode == "DRY_RUN"
+                else "PENDING_ENFORCEMENT"
+            ),
         }
 
         self.actions.append(action)

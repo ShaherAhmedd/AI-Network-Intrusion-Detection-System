@@ -21,6 +21,7 @@ from feature_extraction import (
 from inference import IntrusionDetectionModel
 from behavioral_detection import PortScanDetector
 from prevention import PreventionEngine
+from firewall_worker import FirewallWorker
 
 
 _detection_model = None
@@ -190,7 +191,7 @@ def analyze_packet_flow(packets):
 
 
 def detection_to_event(result):
-    if result.get("event_type") == "PREVENTION":
+    if result.get("event_type") in ("PREVENTION", "FIREWALL"):
         return dict(result)
 
     if result.get("event_type") == "BEHAVIORAL":
@@ -551,6 +552,13 @@ class LiveDetectionEngine:
                 if prevention_event:
                     self.detection_results.append(prevention_event)
 
+                    firewall_worker = getattr(
+                        self, "firewall_worker", None
+                    )
+
+                    if firewall_worker is not None:
+                        firewall_worker.submit(prevention_event)
+
             return flow_key
 
     def check_expired_flows(self):
@@ -713,16 +721,43 @@ class LoggedDetectionEngine(LiveDetectionEngine):
         inactivity_timeout=5.0,
         check_interval=1.0,
         termination_aware=False,
-        fin_grace=0.1
+        fin_grace=0.1,
+        prevention_mode="DRY_RUN",
     ):
+        if prevention_mode not in ("DRY_RUN", "REAL"):
+            raise ValueError("Unsupported prevention mode.")
+
         super().__init__(
             inactivity_timeout=inactivity_timeout,
             check_interval=check_interval,
             termination_aware=termination_aware,
             fin_grace=fin_grace
         )
+
+        self.prevention_engine = PreventionEngine(
+            mode=prevention_mode
+        )
+
         self.logger = DetectionEventLogger(log_path)
         self._flush_lock = threading.Lock()
+
+        self.firewall_worker = FirewallWorker(
+            mode=prevention_mode,
+            on_result=self._on_firewall_result,
+        )
+
+    def _on_firewall_result(self, event):
+        with self.lock:
+            self.detection_results.append(event)
+
+    def start(self):
+        self.firewall_worker.start()
+
+        try:
+            super().start()
+        except Exception:
+            self.firewall_worker.stop()
+            raise
     def flush_detections(self):
         """
         Persist pending events without holding the packet-ingestion lock.
@@ -765,5 +800,6 @@ class LoggedDetectionEngine(LiveDetectionEngine):
         """
         Stop the worker and save any remaining queued results.
         """
+        self.firewall_worker.stop()
         super().stop()
         self.flush_detections()
