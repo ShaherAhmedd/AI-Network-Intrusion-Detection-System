@@ -568,3 +568,9 @@ conceal weaknesses in specific attack categories.
 - CNN checkpoint: `results/CICIoT2023/CNN/best_cnn.pt`
 - Test results: `results/CICIoT2023/final_test_comparison.csv`
 - Detailed documentation: `results/CICIoT2023/documentation/`
+
+## Documentation
+
+- [Operations Guide](docs/OPERATIONS_GUIDE.md)
+- [Final Demo Runbook](docs/DEMO_RUNBOOK.md)
+- [Validation Evidence](docs/TEST_EVIDENCE.md)
