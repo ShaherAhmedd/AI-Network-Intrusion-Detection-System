@@ -40,6 +40,12 @@ def main():
         help="Explicitly authorize temporary blocking in the isolated lab."
     )
 
+    parser.add_argument(
+        "--stop-file",
+        default=None,
+        help="Optional file whose creation requests graceful shutdown."
+    )
+
     args = parser.parse_args()
 
     if args.prevention_mode == "REAL":
@@ -104,11 +110,17 @@ def main():
     engine.start()
 
     try:
-        sniff(
-            iface=args.interface,
-            prn=handle_packet,
-            store=False
-        )
+        stop_file = Path(args.stop_file) if args.stop_file else None
+
+        while stop_file is None or not stop_file.exists():
+            sniff(
+                iface=args.interface,
+                prn=handle_packet,
+                store=False,
+                timeout=1,
+            )
+
+        print("\nDashboard requested graceful shutdown.")
 
     except KeyboardInterrupt:
         print("\nStopping capture...")
