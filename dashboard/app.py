@@ -214,6 +214,7 @@ def start_capture(interface, mode):
     run_id = uuid.uuid4().hex[:12]
     stop_file = RUNTIME / f"stop_{run_id}.signal"
     console_file = RUNTIME / f"capture_{run_id}.log"
+    telemetry_file = RUNTIME / f"telemetry_{run_id}.json"
 
     command = [
         str(PYTHON),
@@ -222,6 +223,7 @@ def start_capture(interface, mode):
         "--interface", interface,
         "--prevention-mode", mode,
         "--stop-file", str(stop_file),
+        "--telemetry-file", str(telemetry_file),
     ]
 
     if mode == "REAL":
@@ -247,6 +249,7 @@ def start_capture(interface, mode):
         "mode": mode,
         "stop_file": str(stop_file),
         "console_file": str(console_file),
+        "telemetry_file": str(telemetry_file),
         "run_id": run_id,
     })
 
@@ -321,6 +324,63 @@ def session_log(state):
         return None
 
     return candidate
+
+
+
+def load_live_telemetry(state):
+    path_value = state.get("telemetry_file")
+
+    if not path_value:
+        return None
+
+    path = Path(path_value)
+
+    if path.parent.resolve() != RUNTIME.resolve():
+        return None
+
+    if not path.is_file():
+        return None
+
+    try:
+        data = json.loads(
+            path.read_text(encoding="utf-8")
+        )
+        return data if isinstance(data, dict) else None
+
+    except (OSError, ValueError):
+        return None
+
+
+def packet_capture_status(telemetry, is_running):
+    if not telemetry:
+        return "WAITING FOR TELEMETRY" if is_running else "STOPPED"
+
+    if not is_running:
+        return "STOPPED"
+
+    if telemetry.get("status") != "RUNNING":
+        return "CAPTURE STATUS UNKNOWN"
+
+    last_packet = pd.to_datetime(
+        telemetry.get("last_packet_at"),
+        utc=True,
+        errors="coerce",
+    )
+
+    if pd.isna(last_packet):
+        return "WAITING FOR TRAFFIC"
+
+    age = (
+        pd.Timestamp.now(tz="UTC") - last_packet
+    ).total_seconds()
+
+    if age < 0:
+        return "CLOCK CHECK REQUIRED"
+
+    if age <= 10:
+        return "RECENT PACKET ACTIVITY"
+
+    return "IDLE - NO RECENT PACKETS"
 
 
 def recent_logs():
@@ -604,6 +664,63 @@ def live_dashboard():
                 f"Last event: {latest_time}"
             )
 
+
+    telemetry = load_live_telemetry(current)
+
+    if is_running:
+        st.markdown("### Live Packet Monitoring")
+
+        health = packet_capture_status(
+            telemetry, is_running
+        )
+
+        packet_total = (
+            telemetry.get("packets_captured", 0)
+            if telemetry else 0
+        )
+
+        flow_total = (
+            telemetry.get("flows_analyzed", 0)
+            if telemetry else 0
+        )
+
+        last_packet = (
+            telemetry.get("last_packet_at")
+            if telemetry else None
+        )
+
+        p1, p2, p3 = st.columns(3)
+
+        p1.metric(
+            "Packets Captured",
+            packet_total,
+        )
+
+        p2.metric(
+            "Recorded ML Flows",
+            flow_total,
+        )
+
+        p3.metric(
+            "Session Events",
+            telemetry.get("total_events", 0)
+            if telemetry else 0,
+        )
+
+        st.caption(f"Capture Activity: {health}")
+
+        if last_packet:
+            st.caption(
+                "Last packet received (UTC): "
+                + str(last_packet)
+            )
+
+        if telemetry:
+            st.caption(
+                "Telemetry updated (UTC): "
+                + str(telemetry.get("updated_at", "N/A"))
+            )
+
     st.markdown("### Security Overview")
     m1, m2, m3, m4 = st.columns(4)
 
@@ -861,31 +978,617 @@ def live_dashboard():
                 hide_index=True,
             )
 
+
+
     with response:
-        st.markdown("#### Prevention Decisions")
+        verification_file = RUNTIME / "firewall_verifications.json"
+
+        def load_verifications():
+            if not verification_file.exists():
+                return {}
+            try:
+                data = json.loads(
+                    verification_file.read_text(encoding="utf-8")
+                )
+                return data if isinstance(data, dict) else {}
+            except (OSError, ValueError):
+                return {}
+
+        def save_verification(rule, result):
+            records = load_verifications()
+            records[rule] = result
+
+            temporary = verification_file.with_suffix(".tmp")
+            temporary.write_text(
+                json.dumps(records, indent=2),
+                encoding="utf-8",
+            )
+            temporary.replace(verification_file)
+
+        st.markdown("### Prevention Operations")
+        st.caption(
+            "Incident response lifecycle based on recorded "
+            "detection and firewall events."
+        )
+
+        def clean_value(record, key, default="N/A"):
+            if record is None:
+                return default
+
+            value = record.get(key, default)
+
+            if value is None:
+                return default
+
+            if isinstance(value, (list, dict)):
+                return value
+
+            try:
+                if pd.isna(value):
+                    return default
+            except (TypeError, ValueError):
+                pass
+
+            return value
+
+        def is_enforced(record):
+            value = clean_value(record, "enforced", False)
+            return str(value).strip().lower() == "true"
+
+        def find_matching(frame, alert):
+            if frame.empty:
+                return None
+
+            matches = frame.copy()
+
+            for field_name in ["source_ip", "destination_ip"]:
+                value = clean_value(alert, field_name)
+
+                if (
+                    value != "N/A"
+                    and field_name in matches.columns
+                ):
+                    matches = matches[
+                        matches[field_name] == value
+                    ]
+
+            if matches.empty:
+                return None
+
+            if "timestamp" in matches.columns:
+                matches = matches.sort_values(
+                    "timestamp", ascending=True
+                )
+
+            return matches.iloc[0]
+
+
+        def recovery_evidence(fw_event):
+            """Read cleanup and subsequent firewall verification evidence."""
+
+            if fw_event is None:
+                return {}
+
+            rule_name = str(clean_value(fw_event, "rule_name"))
+
+            if rule_name != "NIDPS-LAB-BLOCK-19216856101":
+                return {}
+
+            enforced_at = pd.to_datetime(
+                clean_value(fw_event, "timestamp"),
+                utc=True,
+                errors="coerce",
+            )
+
+            if pd.isna(enforced_at):
+                return {}
+
+            cleanup_file = Path(
+                r"C:\ProgramData\NIDPSLab\cleanup.log"
+            )
+
+            cleanup_at = None
+
+            if cleanup_file.is_file():
+                for line in cleanup_file.read_text(
+                    encoding="utf-8-sig",
+                    errors="replace",
+                ).splitlines():
+
+                    parts = line.split(" | ", 2)
+
+                    if len(parts) != 3:
+                        continue
+
+                    timestamp_text, status, message = parts
+
+                    if (
+                        status.strip() != "SUCCESS"
+                        or "rule absent" not in message.lower()
+                    ):
+                        continue
+
+                    timestamp = pd.to_datetime(
+                        timestamp_text,
+                        utc=True,
+                        errors="coerce",
+                    )
+
+                    if pd.isna(timestamp):
+                        continue
+
+                    if (
+                        enforced_at <= timestamp
+                        <= enforced_at + pd.Timedelta(minutes=5)
+                    ):
+                        if cleanup_at is None or timestamp > cleanup_at:
+                            cleanup_at = timestamp
+
+            verification_file = (
+                RUNTIME / "firewall_verifications.json"
+            )
+
+            verification = {}
+
+            if verification_file.is_file():
+                try:
+                    records = json.loads(
+                        verification_file.read_text(
+                            encoding="utf-8"
+                        )
+                    )
+                    verification = records.get(rule_name, {})
+                except (OSError, ValueError, AttributeError):
+                    pass
+
+            verified_at = pd.to_datetime(
+                verification.get("checked_at"),
+                utc=True,
+                errors="coerce",
+            )
+
+            absent_after_cleanup = (
+                verification.get("state") == "ABSENT"
+                and cleanup_at is not None
+                and not pd.isna(verified_at)
+                and verified_at >= cleanup_at
+            )
+
+            return {
+                "cleanup_at": cleanup_at,
+                "verified_at": verified_at,
+                "cleanup_recorded": cleanup_at is not None,
+                "recovery_verified": bool(absent_after_cleanup),
+            }
+
+        if behavioral.empty:
+            st.info("No behavioral incidents in this session.")
+
+        else:
+            for incident_number, (_, alert) in enumerate(
+                behavioral.iterrows(), start=1
+            ):
+                decision = find_matching(prevention, alert)
+                fw_event = find_matching(firewall, alert)
+
+                attack = clean_value(alert, "attack_type")
+                source = clean_value(alert, "source_ip")
+                destination = clean_value(
+                    alert, "destination_ip"
+                )
+                ports = clean_value(alert, "unique_ports")
+                window = clean_value(alert, "time_window")
+
+                mode_value = str(
+                    clean_value(
+                        decision, "mode",
+                        clean_value(fw_event, "mode", "UNKNOWN")
+                    )
+                ).upper()
+
+                action = clean_value(
+                    decision, "action", "NOT_RECORDED"
+                )
+
+                enforced = is_enforced(fw_event)
+
+                with st.container(border=True):
+                    top_left, top_right = st.columns([3, 1])
+
+                    with top_left:
+                        st.markdown(
+                            f"#### Incident {incident_number}: {attack}"
+                        )
+                        st.caption(
+                            f"Source: {source} | Target: {destination}"
+                        )
+
+                    with top_right:
+                        st.metric("Unique Ports", ports)
+
+                    cols = st.columns(4)
+
+                    with cols[0]:
+                        st.markdown("**DETECTION**")
+                        st.error("THREAT DETECTED")
+
+                    with cols[1]:
+                        st.markdown("**DECISION**")
+
+                        if decision is None:
+                            st.warning("NOT RECORDED")
+                        elif mode_value == "DRY_RUN":
+                            st.info("SIMULATED")
+                        else:
+                            st.write(str(action))
+
+                    with cols[2]:
+                        st.markdown("**ENFORCEMENT**")
+
+                        if enforced:
+                            st.success("BLOCK REPORTED")
+                        elif mode_value == "DRY_RUN":
+                            st.info("NOT APPLIED")
+                        else:
+                            st.warning("UNCONFIRMED")
+
+
+                    with cols[3]:
+                        st.markdown("**RECOVERY**")
+
+                        evidence = (
+                            recovery_evidence(fw_event)
+                            if enforced else {}
+                        )
+
+                        if mode_value == "DRY_RUN":
+                            st.info("NOT REQUIRED")
+
+                        elif evidence.get("recovery_verified"):
+                            st.success("RECOVERY VERIFIED")
+                            st.caption(
+                                "Cleanup: "
+                                + str(evidence["cleanup_at"])
+                            )
+                            st.caption(
+                                "Firewall checked: "
+                                + str(evidence["verified_at"])
+                            )
+
+                        elif evidence.get("cleanup_recorded"):
+                            st.warning("CLEANUP RECORDED")
+                            st.caption(
+                                "Verify Windows Firewall again."
+                            )
+
+                        elif enforced:
+                            st.warning("RECOVERY NOT VERIFIED")
+
+                        else:
+                            st.caption("NO VERIFIED BLOCK")
+
+                    with st.expander("Technical incident details"):
+                        details = {
+                            "Attack type": attack,
+                            "Source IP": source,
+                            "Destination IP": destination,
+                            "Unique destination ports": ports,
+                            "Detection window (s)": window,
+                            "Detection timestamp": clean_value(
+                                alert, "timestamp"
+                            ),
+                            "Prevention mode": mode_value,
+                            "Prevention action": action,
+                            "Prevention status": clean_value(
+                                decision, "status"
+                            ),
+                            "Configured duration (s)": clean_value(
+                                decision, "duration_seconds"
+                            ),
+                            "Firewall rule": clean_value(
+                                fw_event, "rule_name"
+                            ),
+                            "Firewall action": clean_value(
+                                fw_event, "action"
+                            ),
+                            "Firewall enforced": enforced,
+                        }
+
+                        for label, value in details.items():
+                            st.write(f"**{label}:** {value}")
+
+        st.markdown("#### Prevention Event History")
+
         if prevention.empty:
             st.info("No prevention decisions recorded.")
         else:
+            fields = [
+                "timestamp",
+                "source_ip",
+                "destination_ip",
+                "attack_type",
+                "action",
+                "status",
+                "mode",
+                "duration_seconds",
+            ]
+
+            available = [
+                col for col in fields
+                if col in prevention.columns
+            ]
+
             st.dataframe(
-                prevention.iloc[::-1],
+                prevention[available],
                 width="stretch",
                 hide_index=True,
             )
 
-        st.markdown("#### Firewall Enforcement")
+        st.markdown("#### Firewall Event History")
+
         if firewall.empty:
-            st.info("No firewall actions recorded.")
+            st.info("No firewall events recorded.")
         else:
+            fields = [
+                "timestamp",
+                "source_ip",
+                "destination_ip",
+                "rule_name",
+                "action",
+                "status",
+                "enforced",
+                "mode",
+            ]
+
+            available = [
+                col for col in fields
+                if col in firewall.columns
+            ]
+
             st.dataframe(
-                firewall.iloc[::-1],
+                firewall[available],
                 width="stretch",
                 hide_index=True,
             )
 
         st.caption(
-            "Reported BLOCK events are historical enforcement results, "
-            "not confirmation that a rule is still active."
+            "DRY_RUN does not change firewall rules. "
+            "A recorded block is not proof that the rule "
+            "is still active or that recovery is complete."
         )
+
+
+        st.divider()
+        st.markdown("#### Live Windows Firewall Verification")
+
+        st.caption(
+            "Read-only verification against the current Windows host. "
+            "Historical enforcement events are not proof that a rule "
+            "is still active."
+        )
+
+        import os
+        import re
+        from datetime import datetime, timezone
+
+        rule_names = []
+
+        if "rule_name" in firewall.columns:
+            rule_names = [
+                str(value)
+                for value in firewall["rule_name"].dropna().unique()
+                if re.fullmatch(
+                    r"NIDPS-LAB-BLOCK-[0-9]{8,12}",
+                    str(value),
+                )
+            ]
+
+        if not rule_names:
+            st.info(
+                "No matching NIDPS lab firewall rule "
+                "was recorded in this session."
+            )
+        else:
+            rule_name = st.selectbox(
+                "Firewall Rule",
+                rule_names,
+                key="nidps_live_rule",
+            )
+
+            if st.button(
+                "Verify Windows Firewall",
+                key="nidps_verify_firewall",
+                type="secondary",
+            ):
+                if os.name != "nt":
+                    st.session_state["nidps_firewall_check"] = {
+                        "rule": rule_name,
+                        "error": "Verification requires Windows.",
+                    }
+                else:
+                    powershell = (
+                        "$ErrorActionPreference='Stop'; "
+                        "$r = @(Get-NetFirewallRule -ErrorAction Stop "
+                        "| Where-Object { "
+                        "$_.Name -eq '" + rule_name + "' "
+                        "-or $_.DisplayName -eq '" + rule_name + "' "
+                        "}); "
+                        "if ($r.Count -eq 0) { "
+                        "Write-Output 'RULE_NOT_FOUND' "
+                        "} else { "
+                        "$r | Select-Object "
+                        "Name,DisplayName,Enabled,Direction,Action "
+                        "| ConvertTo-Json -Compress "
+                        "}"
+                    )
+
+                    try:
+                        result = subprocess.run(
+                            [
+                                "powershell.exe",
+                                "-NoProfile",
+                                "-NonInteractive",
+                                "-Command",
+                                powershell,
+                            ],
+                            capture_output=True,
+                            text=True,
+                            timeout=20,
+                            check=False,
+                        )
+
+                        st.session_state["nidps_firewall_check"] = {
+                            "rule": rule_name,
+                            "returncode": result.returncode,
+                            "stdout": result.stdout.strip(),
+                            "stderr": result.stderr.strip(),
+                            "checked_at": datetime.now(
+                                timezone.utc
+                            ).isoformat(),
+                        }
+
+                    except (OSError, subprocess.TimeoutExpired) as exc:
+                        st.session_state["nidps_firewall_check"] = {
+                            "rule": rule_name,
+                            "error": str(exc),
+                        }
+
+            check = st.session_state.get(
+                "nidps_firewall_check", {}
+            )
+
+            if check.get("rule") == rule_name:
+
+                if (
+                    check.get("returncode") == 0
+                    and check.get("checked_at")
+                ):
+                    output = check.get("stdout", "")
+
+                    verified_state = None
+
+                    if output == "RULE_NOT_FOUND":
+                        verified_state = "ABSENT"
+
+                    elif output:
+                        try:
+                            parsed = json.loads(output)
+                            rules = (
+                                parsed
+                                if isinstance(parsed, list)
+                                else [parsed]
+                            )
+
+                            if (
+                                rules
+                                and all(
+                                    isinstance(r, dict)
+                                    for r in rules
+                                )
+                            ):
+                                active = any(
+                                    str(r.get("Enabled")).lower()
+                                    == "true"
+                                    and str(r.get("Action")).lower()
+                                    == "block"
+                                    for r in rules
+                                )
+
+                                verified_state = (
+                                    "ACTIVE_BLOCK"
+                                    if active
+                                    else "PRESENT_OTHER"
+                                )
+
+                        except (ValueError, TypeError):
+                            pass
+
+                    if verified_state is not None:
+                        existing = load_verifications().get(
+                            rule_name, {}
+                        )
+
+                        if (
+                            existing.get("checked_at")
+                            != check["checked_at"]
+                        ):
+                            try:
+                                save_verification(
+                                    rule_name,
+                                    {
+                                        "state": verified_state,
+                                        "checked_at": check["checked_at"],
+                                        "rule_name": rule_name,
+                                        "source": "Windows Firewall",
+                                    },
+                                )
+                            except OSError as exc:
+                                st.warning(
+                                    "Verification succeeded but "
+                                    f"could not be saved: {exc}"
+                                )
+
+                if check.get("error"):
+                    st.error(check["error"])
+
+                elif check.get("returncode") != 0:
+                    st.error(
+                        "Windows Firewall query failed: "
+                        + check.get("stderr", "Unknown error")
+                    )
+
+                elif check.get("stdout") == "RULE_NOT_FOUND":
+                    st.success(
+                        "NO MATCHING RULE FOUND on the current host."
+                    )
+                    st.caption(
+                        "This is a current-state check. It does "
+                        "not independently prove how or when "
+                        "a previous rule was removed."
+                    )
+
+                elif check.get("stdout"):
+                    try:
+                        rules = json.loads(check["stdout"])
+
+                        if isinstance(rules, dict):
+                            rules = [rules]
+
+                        active = [
+                            rule for rule in rules
+                            if str(rule.get("Enabled")).lower()
+                            == "true"
+                            and str(rule.get("Action")).lower()
+                            == "block"
+                        ]
+
+                        if active:
+                            st.warning(
+                                "ENABLED BLOCK RULE FOUND "
+                                "on the current Windows host."
+                            )
+                        else:
+                            st.info(
+                                "Matching rule found, but no "
+                                "enabled BLOCK action confirmed."
+                            )
+
+                        st.dataframe(
+                            pd.DataFrame(rules),
+                            width="stretch",
+                            hide_index=True,
+                        )
+
+                    except (ValueError, TypeError):
+                        st.error(
+                            "Could not interpret Windows Firewall output."
+                        )
+
+                if check.get("checked_at"):
+                    st.caption(
+                        "Verified at (UTC): "
+                        + check["checked_at"]
+                    )
 
     with explorer:
         types = sorted(df["event_type"].dropna().unique().tolist())

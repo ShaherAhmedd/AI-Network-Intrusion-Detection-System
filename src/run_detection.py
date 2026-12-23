@@ -1,7 +1,9 @@
 import argparse
 import ctypes
+import json
+import time
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from scapy.all import IP, TCP, UDP, sniff
@@ -44,6 +46,12 @@ def main():
         "--stop-file",
         default=None,
         help="Optional file whose creation requests graceful shutdown."
+    )
+
+    parser.add_argument(
+        "--telemetry-file",
+        default=None,
+        help="Optional JSON file for live packet telemetry."
     )
 
     args = parser.parse_args()
@@ -89,13 +97,73 @@ def main():
     )
 
     packet_count = 0
+    last_packet_at = None
+    session_started = time.time()
+    telemetry_path = (
+        Path(args.telemetry_file).resolve()
+        if args.telemetry_file else None
+    )
+
+    def utc_now():
+        return datetime.now(timezone.utc).isoformat()
+
+    def write_telemetry(status):
+        if telemetry_path is None:
+            return
+
+        events = []
+
+        try:
+            events = engine.logger.load_events()
+        except (OSError, ValueError, TypeError):
+            pass
+
+        if not isinstance(events, list):
+            events = []
+
+        ml_events = [
+            event for event in events
+            if isinstance(event, dict)
+            and event.get("event_type", "ML") == "ML"
+        ]
+
+        payload = {
+            "status": status,
+            "interface": args.interface,
+            "prevention_mode": args.prevention_mode,
+            "packets_captured": packet_count,
+            "flows_analyzed": len(ml_events),
+            "total_events": len(events),
+            "last_packet_at": last_packet_at,
+            "started_at": session_started,
+            "uptime_seconds": round(
+                time.time() - session_started, 1
+            ),
+            "updated_at": utc_now(),
+        }
+
+        try:
+            telemetry_path.parent.mkdir(
+                parents=True, exist_ok=True
+            )
+
+            temporary = telemetry_path.with_suffix(".tmp")
+            temporary.write_text(
+                json.dumps(payload, indent=2),
+                encoding="utf-8",
+            )
+            temporary.replace(telemetry_path)
+
+        except OSError as exc:
+            print("Telemetry write warning:", exc)
 
     def handle_packet(packet):
-        nonlocal packet_count
+        nonlocal packet_count, last_packet_at
 
         if IP in packet and (TCP in packet or UDP in packet):
             engine.process_packet(packet)
             packet_count += 1
+            last_packet_at = utc_now()
 
     print("=" * 60)
     print("AI NETWORK INTRUSION DETECTION SYSTEM")
@@ -108,6 +176,7 @@ def main():
     print("=" * 60)
 
     engine.start()
+    write_telemetry("RUNNING")
 
     try:
         stop_file = Path(args.stop_file) if args.stop_file else None
@@ -119,6 +188,7 @@ def main():
                 store=False,
                 timeout=1,
             )
+            write_telemetry("RUNNING")
 
         print("\nDashboard requested graceful shutdown.")
 
@@ -126,7 +196,10 @@ def main():
         print("\nStopping capture...")
 
     finally:
-        engine.stop()
+        try:
+            engine.stop()
+        finally:
+            write_telemetry("STOPPED")
 
         events = engine.logger.load_events()
 
