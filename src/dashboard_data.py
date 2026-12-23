@@ -1,77 +1,119 @@
-
-import json
+﻿import json
 from pathlib import Path
 
 import pandas as pd
 
 
 def get_dashboard_data(log_path):
-    """
-    Load AI detection events for the Streamlit dashboard.
-    """
+    """Load ML, behavioral, prevention, and firewall events."""
 
-    log_path = Path(log_path)
+    path = Path(log_path)
 
-    if log_path.exists():
-        with open(log_path, "r", encoding="utf-8") as file:
-            events = json.load(file)
+    if not path.exists():
+        raw_events = []
     else:
-        events = []
+        try:
+            raw_events = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            raw_events = []
 
-    columns = [
-        "timestamp",
-        "source_ip",
-        "source_port",
-        "destination_ip",
-        "destination_port",
-        "protocol",
-        "classification",
-        "prediction",
-        "attack_probability",
-        "packets_processed",
-        "model",
-        "expiration_reason"
-    ]
+    if not isinstance(raw_events, list):
+        raw_events = []
 
-    if not events:
-        return {
-            "events": pd.DataFrame(columns=columns),
-            "summary": {
-                "total_flows": 0,
-                "benign_flows": 0,
-                "attack_flows": 0,
-                "average_attack_probability": 0.0
-            },
-            "protocol_distribution": {}
-        }
+    raw_events = [e for e in raw_events if isinstance(e, dict)]
 
-    df = pd.DataFrame(events)
+    events = pd.DataFrame(raw_events)
 
-    df["timestamp"] = pd.to_datetime(
-        df["timestamp"],
-        utc=True
+    if events.empty:
+        events = pd.DataFrame(columns=[
+            "timestamp", "event_type", "classification",
+            "prediction", "source_ip", "destination_ip",
+            "attack_probability", "protocol"
+        ])
+
+    if "event_type" not in events.columns:
+        events["event_type"] = "ML"
+    else:
+        events["event_type"] = events["event_type"].fillna("ML")
+
+    if "timestamp" in events.columns:
+        events["timestamp"] = pd.to_datetime(
+            events["timestamp"], utc=True, errors="coerce"
+        )
+        events = events.sort_values(
+            "timestamp", ascending=False
+        ).reset_index(drop=True)
+
+    ml = events[events["event_type"] == "ML"].copy()
+    behavioral = events[events["event_type"] == "BEHAVIORAL"].copy()
+    prevention = events[events["event_type"] == "PREVENTION"].copy()
+    firewall = events[events["event_type"] == "FIREWALL"].copy()
+
+    if "classification" not in ml.columns:
+        ml["classification"] = None
+
+    if "prediction" not in ml.columns:
+        ml["prediction"] = None
+
+    classifications = ml["classification"].astype(str).str.upper()
+    predictions = ml["prediction"].astype(str).str.upper()
+
+    benign_mask = (
+        classifications.eq("BENIGN")
+        | predictions.isin(["0", "0.0", "BENIGN"])
+    )
+    attack_mask = (
+        classifications.eq("ATTACK")
+        | predictions.isin(["1", "1.0", "ATTACK"])
     )
 
-    df = df.sort_values(
-        "timestamp",
-        ascending=False
-    ).reset_index(drop=True)
+    if "attack_probability" in ml.columns:
+        probabilities = pd.to_numeric(
+            ml["attack_probability"], errors="coerce"
+        )
+        avg_probability = float(
+            probabilities.mean()
+        ) if probabilities.notna().any() else 0.0
+    else:
+        avg_probability = 0.0
+
+    actual_blocks = 0
+    if not firewall.empty and "enforced" in firewall.columns:
+        actual_blocks = int(
+            firewall["enforced"].fillna(False)
+            .astype(str).str.lower().eq("true").sum()
+        )
 
     summary = {
-        "total_flows": len(df),
-        "benign_flows": int((df["prediction"] == 0).sum()),
-        "attack_flows": int((df["prediction"] == 1).sum()),
-        "average_attack_probability": float(
-            df["attack_probability"].mean()
-        )
+        "total_events": len(events),
+        "total_flows": len(ml),
+        "benign_flows": int(benign_mask.sum()),
+        "attack_flows": int(attack_mask.sum()),
+        "behavioral_alerts": len(behavioral),
+        "prevention_events": len(prevention),
+        "firewall_events": len(firewall),
+        "actual_blocks": actual_blocks,
+        "average_attack_probability": avg_probability,
     }
 
-    protocol_distribution = (
-        df["protocol"].value_counts().to_dict()
+    if "protocol" in ml.columns:
+        protocol_distribution = (
+            ml["protocol"].dropna().value_counts().to_dict()
+        )
+    else:
+        protocol_distribution = {}
+
+    event_distribution = (
+        events["event_type"].value_counts().to_dict()
     )
 
     return {
-        "events": df,
+        "events": events,
+        "ml_events": ml,
+        "behavioral_events": behavioral,
+        "prevention_events": prevention,
+        "firewall_events": firewall,
         "summary": summary,
-        "protocol_distribution": protocol_distribution
+        "protocol_distribution": protocol_distribution,
+        "event_distribution": event_distribution,
     }
