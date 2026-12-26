@@ -1,0 +1,171 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "candidate_sha256": "e257a064608b7205da32c746e42bf08a983ab23333208baddbbd3aace814daf9",
+  "parent_sha256": "f1a3c2fc4de0eac19364b323135077e97263302ffd4c7a281b5030b57cb6f84a",
+  "threshold": 0.4549960792064667,
+  "test_count": 286921,
+  "total_test_count": 296699,
+  "models": {
+    "Original": {
+      "accuracy": 0.9537085120991492,
+      "precision": 0.9861933263176357,
+      "recall": 0.9435581985610304,
+      "f1": 0.9644047810473281,
+      "tp": 179929,
+      "tn": 93710,
+      "fp": 2519,
+      "fn": 10763,
+      "classes": {
+        "Benign": {
+          "n": 96229,
+          "flagged": 2519,
+          "rate": 0.026177139947417098
+        },
+        "DDoS-SYN": {
+          "n": 77426,
+          "flagged": 77426,
+          "rate": 1.0
+        },
+        "DoS-SYN": {
+          "n": 76223,
+          "flagged": 76223,
+          "rate": 1.0
+        },
+        "Recon-PortScan": {
+          "n": 11153,
+          "flagged": 5400,
+          "rate": 0.4841746615260468
+        },
+        "DNS-Spoofing": {
+          "n": 25890,
+          "flagged": 20880,
+          "rate": 0.8064889918887601
+        }
+      }
+    },
+    "Stage2": {
+      "accuracy": 0.9488012379714277,
+      "precision": 0.9954397540845166,
+      "recall": 0.9272124682734462,
+      "f1": 0.9601155535765679,
+      "tp": 176812,
+      "tn": 95419,
+      "fp": 810,
+      "fn": 13880,
+      "classes": {
+        "Benign": {
+          "n": 96229,
+          "flagged": 810,
+          "rate": 0.008417420943790334
+        },
+        "DDoS-SYN": {
+          "n": 77426,
+          "flagged": 77423,
+          "rate": 0.9999612533257562
+        },
+        "DoS-SYN": {
+          "n": 76223,
+          "flagged": 76222,
+          "rate": 0.9999868806003437
+        },
+        "Recon-PortScan": {
+          "n": 11153,
+          "flagged": 4261,
+          "rate": 0.3820496727337936
+        },
+        "DNS-Spoofing": {
+          "n": 25890,
+          "flagged": 18906,
+          "rate": 0.7302433371958285
+        }
+      }
+    },
+    "Step659": {
+      "accuracy": 0.9497631752294186,
+      "precision": 0.9952296938913112,
+      "recall": 0.9288643466951944,
+      "f1": 0.9609024922152182,
+      "tp": 177127,
+      "tn": 95380,
+      "fp": 849,
+      "fn": 13565,
+      "classes": {
+        "Benign": {
+          "n": 96229,
+          "flagged": 849,
+          "rate": 0.008822704174417275
+        },
+        "DDoS-SYN": {
+          "n": 77426,
+          "flagged": 77426,
+          "rate": 1.0
+        },
+        "DoS-SYN": {
+          "n": 76223,
+          "flagged": 76223,
+          "rate": 1.0
+        },
+        "Recon-PortScan": {
+          "n": 11153,
+          "flagged": 4819,
+          "rate": 0.4320810544248184
+        },
+        "DNS-Spoofing": {
+          "n": 25890,
+          "flagged": 18659,
+          "rate": 0.7207029741212824
+        }
+      }
+    },
+    "Step668": {
+      "accuracy": 0.9496307345924488,
+      "precision": 0.9956520760914808,
+      "recall": 0.9282665240282759,
+      "f1": 0.9607792052714138,
+      "tp": 177013,
+      "tn": 95456,
+      "fp": 773,
+      "fn": 13679,
+      "classes": {
+        "Benign": {
+          "n": 96229,
+          "flagged": 773,
+          "rate": 0.008032921468580157
+        },
+        "DDoS-SYN": {
+          "n": 77426,
+          "flagged": 77426,
+          "rate": 1.0
+        },
+        "DoS-SYN": {
+          "n": 76223,
+          "flagged": 76223,
+          "rate": 1.0
+        },
+        "Recon-PortScan": {
+          "n": 11153,
+          "flagged": 4782,
+          "rate": 0.4287635613736214
+        },
+        "DNS-Spoofing": {
+          "n": 25890,
+          "flagged": 18582,
+          "rate": 0.717728852838934
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Historical feature-hash grouped test partition, not an external network or independent capture test.",
+    "Known earlier contiguous ranges excluded; other historical evaluation overlap possible.",
+    "No epoch, threshold or architecture selection based on these results."
+  ],
+  "diagnostic_checks": {
+    "benign_fpr_le_1pct": true,
+    "recon_retention_within_0p5pp": true,
+    "dns_retention_within_0p5pp": true,
+    "syn_flood_recall_ge_99p5pct": true
+  },
+  "diagnostic_pass": true
+}

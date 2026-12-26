@@ -1,0 +1,92 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "training_manifest": "D:\\AI INTRUSION SYSTEM\\results\\local_generalization\\step746_local_protocol_context\\20261226T155047912505Z\\manifest.json",
+  "training_manifest_sha256": "d3a8e62a22e710cc5cc7433d9f1f5d0da2783b4ef8feab24031de9ba5f043fda",
+  "training_run_id": "2e12181f21b5",
+  "architecture": "current-window branch + causal GRU, three windows",
+  "models": {
+    "ICMP": {
+      "validation": {
+        "CIC_BenignTraffic2.pcap": {
+          "label": 0,
+          "n": 287,
+          "flags": 1,
+          "rate": 0.003484320593997836,
+          "pass": true
+        },
+        "Edge_flood_validation": {
+          "label": 1,
+          "n": 5000,
+          "flags": 5000,
+          "rate": 1.0,
+          "pass": true
+        },
+        "LAB_ICMP_normal_3": {
+          "label": 0,
+          "n": 3,
+          "flags": 0,
+          "rate": 0.0,
+          "pass": true
+        },
+        "LAB_ICMP_burst_3": {
+          "label": 1,
+          "n": 3,
+          "flags": 3,
+          "rate": 1.0,
+          "pass": true
+        }
+      },
+      "proxy_gate_pass": true,
+      "checkpoint": "icmp_continuous_gru_research_only.pt",
+      "sha256": "a653ac098ef43b340a9251f618f92dba53c7aef7e42e85c679e71390ea9401d1"
+    },
+    "UDP": {
+      "validation": {
+        "CIC_BenignTraffic2.pcap": {
+          "label": 0,
+          "n": 5000,
+          "flags": 15,
+          "rate": 0.003000000026077032,
+          "pass": true
+        },
+        "Edge_phValue": {
+          "label": 0,
+          "n": 508,
+          "flags": 0,
+          "rate": 0.0,
+          "pass": true
+        },
+        "Edge_flood_validation": {
+          "label": 1,
+          "n": 5000,
+          "flags": 5000,
+          "rate": 1.0,
+          "pass": true
+        },
+        "LAB_UDP_normal_3": {
+          "label": 0,
+          "n": 3,
+          "flags": 0,
+          "rate": 0.0,
+          "pass": true
+        },
+        "LAB_UDP_burst_3": {
+          "label": 1,
+          "n": 4,
+          "flags": 4,
+          "rate": 1.0,
+          "pass": true
+        }
+      },
+      "proxy_gate_pass": true,
+      "checkpoint": "udp_continuous_gru_research_only.pt",
+      "sha256": "11b0d6f6569f169def9426cff5d6d48ecf4bbfe074c675c2fc80f192b64c562a"
+    }
+  },
+  "limitations": [
+    "Validation remains same-family controlled scenario proxy, not independent verified attack ground truth.",
+    "No context crosses train/validation boundary; unlabeled windows may be used only as historical context.",
+    "No deployment or existing model changes."
+  ]
+}

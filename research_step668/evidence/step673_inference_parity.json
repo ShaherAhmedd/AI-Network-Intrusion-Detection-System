@@ -1,0 +1,68 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "candidate_sha256": "e257a064608b7205da32c746e42bf08a983ab23333208baddbbd3aace814daf9",
+  "parent_sha256": "f1a3c2fc4de0eac19364b323135077e97263302ffd4c7a281b5030b57cb6f84a",
+  "scaler_sha256": "adfe3062efb336185d81a1fa5a0b750b05b3b9b1266fd25c2bf475487b5b0392",
+  "threshold": 0.4549960792064667,
+  "checks": [
+    {
+      "name": "ICMP_1P2S",
+      "windows": 3,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UDP_1P25PPS_40B",
+      "windows": 3,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UDP_3PPS_160B",
+      "windows": 3,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UDP_7PPS_512B",
+      "windows": 3,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "UDP_8PPS_MIXED",
+      "windows": 4,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "SPARSE_50",
+      "windows": 5,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "REVERSE_80",
+      "windows": 8,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    },
+    {
+      "name": "live_shadow",
+      "windows": 8,
+      "maximum_probability_difference": 0.0,
+      "pass": true
+    }
+  ],
+  "invalid_input_rejected": true,
+  "windows": 37,
+  "median_cpu_ms_per_window": 1.1968000035267323,
+  "p95_cpu_ms_per_window": 1.5220799890812484,
+  "pass": true,
+  "limitations": [
+    "Parity on existing recorded evidence only; not new network or external validation.",
+    "Latency measured for standalone CPU DataFrame inference, not full live pipeline.",
+    "Wrapper rejects malformed/nonfinite inputs; production engine integration not performed."
+  ]
+}

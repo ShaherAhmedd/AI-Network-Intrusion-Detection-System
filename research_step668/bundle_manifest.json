@@ -1,0 +1,103 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "created_utc": "2026-12-25T17:37:19.843956+00:00",
+  "parent_sha256": "f1a3c2fc4de0eac19364b323135077e97263302ffd4c7a281b5030b57cb6f84a",
+  "candidate_sha256": "e257a064608b7205da32c746e42bf08a983ab23333208baddbbd3aace814daf9",
+  "original_scaler_sha256": "adfe3062efb336185d81a1fa5a0b750b05b3b9b1266fd25c2bf475487b5b0392",
+  "original_engine_sha256_unchanged": "8cf5d7197b0c565e1a2e5823945828e6d067c1466dcdf4872691b83913662d51",
+  "packaged_mixed_replay_windows": 12,
+  "packaged_mixed_replay_max_probability_difference": 0.0,
+  "files": [
+    {
+      "file": "checkpoints/nidps_step659_manifest_fpr_candidate_research_only.pt",
+      "sha256": "f1a3c2fc4de0eac19364b323135077e97263302ffd4c7a281b5030b57cb6f84a"
+    },
+    {
+      "file": "checkpoints/mlp_log_timing_residual_candidate_research_only.pt",
+      "sha256": "e257a064608b7205da32c746e42bf08a983ab23333208baddbbd3aace814daf9"
+    },
+    {
+      "file": "nidps_step673_step668_inference.py",
+      "sha256": "fbc121bf55b8fab511d2bbb6785cea34338da1deb23ee4091e6013c679bf1346"
+    },
+    {
+      "file": "nidps_step675_protocol_window_adapter.py",
+      "sha256": "47c3deb089ddb4bb3c071e0492dfa813f08029a302cf3da637c827eb4bc78392"
+    },
+    {
+      "file": "nidps_step676_live_benign_sidecar_gate.py",
+      "sha256": "91be2cf3922f201157fdb4d25268c447a2bbb91e9cdf9f8bbbfb0c4553462ebd"
+    },
+    {
+      "file": "nidps_step677_live_mixed_sidecar_gate.py",
+      "sha256": "3b18232b6164c4c9209404d2d338e9bd807ec444234b6528c0ee0a56fbb7b45d"
+    },
+    {
+      "file": "nidps_step669_log_timing_fresh_benign_gate.py",
+      "sha256": "31ee960007d8a9618fc762f1bb02f695d411a52b54387ba270ad1f7b2a04668d"
+    },
+    {
+      "file": "nidps_step670_log_timing_fresh_portscan_gate.py",
+      "sha256": "6d857860355ce15e6520318e22312390121ff921069a57dc79616de01d1a05ff"
+    },
+    {
+      "file": "nidps_step671_manifest_test_audit.py",
+      "sha256": "703672eb59dc3591c7425c4d1c90bf9a47b3bff23119db421f667ccf07043eb3"
+    },
+    {
+      "file": "nidps_step672_log_timing_live_shadow.py",
+      "sha256": "e18693504c5cfda60af316d1b621c4d74ec0e50a75ba5b96afcfa5c2eabc386d"
+    },
+    {
+      "file": "nidps_step674_engine_contract_preflight.py",
+      "sha256": "dd9ab9c9712c616e4842efd7c63d054d48111174879f2630461349ec6a62d62d"
+    },
+    {
+      "file": "evidence/step668_training.json",
+      "sha256": "949f39110c05d2d8fd2dbf316f4e4480b46ffdf57064490c85937c25335e162a"
+    },
+    {
+      "file": "evidence/step669_fresh_benign.json",
+      "sha256": "c82780aa93cc5657dd6a7bcdb9258dbc6caa8a69b04a1e397709abdfa6dd2740"
+    },
+    {
+      "file": "evidence/step670_fresh_portscan.json",
+      "sha256": "636c43009a74f01e87415fe4feca65d623c4055a69662f0fe134c346104720c7"
+    },
+    {
+      "file": "evidence/step671_manifest_test.json",
+      "sha256": "2faea29c5b9b985a153a59a3529325b2bd7f025d2caedbd1709f07fab03ddedc"
+    },
+    {
+      "file": "evidence/step672_live_shadow.json",
+      "sha256": "0e327252930d26064439e0ddb647827d135a592a98d452af01b97bbfe6671d16"
+    },
+    {
+      "file": "evidence/step673_inference_parity.json",
+      "sha256": "9068b966fcdfd5e6c8d7a724dda19959c3a0cfd1a74d8e716e1a7f6b5b5beab1"
+    },
+    {
+      "file": "evidence/step674_engine_preflight.json",
+      "sha256": "c2cd473f682c5af1bf0ce8bc8ba5c4b3c92563b78c1b010756afde2d7d6b3d1b"
+    },
+    {
+      "file": "evidence/step675_offline_router.json",
+      "sha256": "9148b77bd25b499f89fafd56b5b8557a59d24dc769f66b4c195fa847244fcda4"
+    },
+    {
+      "file": "evidence/step676_live_benign.json",
+      "sha256": "9a7fef4f1a03cbcd3e6eefa6cb98c199ba08cbe5be7efbd59a8b56649f370dfa"
+    },
+    {
+      "file": "evidence/step677_live_mixed.json",
+      "sha256": "88077fe55be1c5238ddc80a6038409f9cc0be8d2368e56ca8e92e9e14bea16b6"
+    },
+    {
+      "file": "README.md",
+      "sha256": "fed5c6b79b245f8d4fbb328d767b72d0dc2811609e8d033f091dc7006bb7a303"
+    }
+  ],
+  "source_project_required": true,
+  "pass": true
+}

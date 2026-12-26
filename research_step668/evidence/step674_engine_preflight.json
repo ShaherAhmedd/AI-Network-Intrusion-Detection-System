@@ -1,0 +1,94 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "source_sha256": "8cf5d7197b0c565e1a2e5823945828e6d067c1466dcdf4872691b83913662d51",
+  "status": "CONTRACT PASS WITH INTEGRATION BLOCKERS",
+  "totals": {
+    "windows": 29,
+    "contract_pass": 26,
+    "expected_unsupported_icmp": 3,
+    "mismatches": 0,
+    "eligible_packets_under_existing_filter": 0
+  },
+  "profiles": [
+    {
+      "name": "ICMP_1P2S",
+      "windows": 3,
+      "contract_pass": 0,
+      "expected_unsupported_icmp": 3,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": null
+    },
+    {
+      "name": "UDP_1P25PPS_40B",
+      "windows": 3,
+      "contract_pass": 3,
+      "expected_unsupported_icmp": 0,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": 1.3969838619232178e-09
+    },
+    {
+      "name": "UDP_3PPS_160B",
+      "windows": 3,
+      "contract_pass": 3,
+      "expected_unsupported_icmp": 0,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": 1.6763806343078613e-08
+    },
+    {
+      "name": "UDP_7PPS_512B",
+      "windows": 3,
+      "contract_pass": 3,
+      "expected_unsupported_icmp": 0,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": 7.450580596923828e-09
+    },
+    {
+      "name": "UDP_8PPS_MIXED",
+      "windows": 4,
+      "contract_pass": 4,
+      "expected_unsupported_icmp": 0,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": 1.6391277313232422e-07
+    },
+    {
+      "name": "SPARSE_50",
+      "windows": 5,
+      "contract_pass": 5,
+      "expected_unsupported_icmp": 0,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": 0.0
+    },
+    {
+      "name": "REVERSE_80",
+      "windows": 8,
+      "contract_pass": 8,
+      "expected_unsupported_icmp": 0,
+      "mismatches": 0,
+      "eligible_packets_under_existing_filter": 0,
+      "max_probability_difference": 0.0
+    }
+  ],
+  "existing_model_labels": [
+    "CICIoT2023_MLP_EXPERIMENTAL"
+  ],
+  "existing_feature_status": [
+    "UNVALIDATED_LIVE_EQUIVALENCE"
+  ],
+  "blockers": [
+    "TCP 8765-only live filter",
+    "ICMP flow metadata not supported",
+    "Existing old-model event label",
+    "Window may span multiple flows; endpoint attribution not validated."
+  ],
+  "limitations": [
+    "Isolated function test only; no complete live engine, prevention or dashboard integration test.",
+    "Existing fresh lab PCAPs reused; not a new network test."
+  ]
+}

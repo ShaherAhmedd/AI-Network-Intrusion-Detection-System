@@ -1,0 +1,242 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "candidate_sha256": "e257a064608b7205da32c746e42bf08a983ab23333208baddbbd3aace814daf9",
+  "parent_sha256": "f1a3c2fc4de0eac19364b323135077e97263302ffd4c7a281b5030b57cb6f84a",
+  "stage2_sha256": "4135e2e1db857e6b6e23b99c97a542064b6fd7c4ba134fd9e0d5320af6a05677",
+  "scaler_sha256": "adfe3062efb336185d81a1fa5a0b750b05b3b9b1266fd25c2bf475487b5b0392",
+  "threshold": 0.4549960792064667,
+  "tests": [
+    {
+      "name": "ICMP_1P2S",
+      "windows": 3,
+      "pcap": "D:\\AI INTRUSION SYSTEM\\results\\local_generalization\\step668_fresh_benign_gate\\20261225T170344917167Z\\icmp_1p2s.pcap",
+      "pcap_sha256": "1b3d38e43bbdebfce7cbf5a0d45584b1ff215fb1cbe9bbfe7624359581dccd51",
+      "models": {
+        "Original": {
+          "flagged": 3,
+          "max_probability": 0.8277673125267029,
+          "probabilities": [
+            0.8277673125267029,
+            0.8269385099411011,
+            0.8269418478012085
+          ]
+        },
+        "Stage2": {
+          "flagged": 0,
+          "max_probability": 0.027816183865070343,
+          "probabilities": [
+            0.027816183865070343,
+            0.027803633362054825,
+            0.027803683653473854
+          ]
+        },
+        "Step659": {
+          "flagged": 0,
+          "max_probability": 0.0170254185795784,
+          "probabilities": [
+            0.0170254185795784,
+            0.017011865973472595,
+            0.017011914402246475
+          ]
+        },
+        "Step668": {
+          "flagged": 0,
+          "max_probability": 0.0018405504524707794,
+          "probabilities": [
+            0.0018405504524707794,
+            0.0017333314754068851,
+            0.001733724377118051
+          ]
+        }
+      }
+    },
+    {
+      "name": "UDP_1P25PPS_40B",
+      "windows": 3,
+      "pcap": "D:\\AI INTRUSION SYSTEM\\results\\local_generalization\\step668_fresh_benign_gate\\20261225T170344917167Z\\udp_1p25pps_40b.pcap",
+      "pcap_sha256": "c329a8a38c6b26863b4c85ac1a1c61db5a322dfc7cca5be2ffcd2c69b058056d",
+      "models": {
+        "Original": {
+          "flagged": 3,
+          "max_probability": 0.8538658022880554,
+          "probabilities": [
+            0.8522278070449829,
+            0.8538658022880554,
+            0.8538601994514465
+          ]
+        },
+        "Stage2": {
+          "flagged": 3,
+          "max_probability": 0.6332710981369019,
+          "probabilities": [
+            0.6301194429397583,
+            0.6332710981369019,
+            0.6332603693008423
+          ]
+        },
+        "Step659": {
+          "flagged": 3,
+          "max_probability": 0.7504865527153015,
+          "probabilities": [
+            0.7504865527153015,
+            0.7444382905960083,
+            0.744458794593811
+          ]
+        },
+        "Step668": {
+          "flagged": 0,
+          "max_probability": 0.002579419407993555,
+          "probabilities": [
+            0.002579419407993555,
+            0.0024183643981814384,
+            0.002418867312371731
+          ]
+        }
+      }
+    },
+    {
+      "name": "UDP_3PPS_160B",
+      "windows": 3,
+      "pcap": "D:\\AI INTRUSION SYSTEM\\results\\local_generalization\\step668_fresh_benign_gate\\20261225T170344917167Z\\udp_3pps_160b.pcap",
+      "pcap_sha256": "b6a5ad521f2ce366de1b38b389fc4452854e7ff155e7097d1e5d1c637fab3ea4",
+      "models": {
+        "Original": {
+          "flagged": 3,
+          "max_probability": 0.9785739779472351,
+          "probabilities": [
+            0.9785543084144592,
+            0.9785739779472351,
+            0.9785739779472351
+          ]
+        },
+        "Stage2": {
+          "flagged": 3,
+          "max_probability": 0.9454874992370605,
+          "probabilities": [
+            0.9454078078269958,
+            0.9454872608184814,
+            0.9454874992370605
+          ]
+        },
+        "Step659": {
+          "flagged": 3,
+          "max_probability": 0.9586759209632874,
+          "probabilities": [
+            0.9585996866226196,
+            0.9586756825447083,
+            0.9586759209632874
+          ]
+        },
+        "Step668": {
+          "flagged": 0,
+          "max_probability": 0.01647835038602352,
+          "probabilities": [
+            0.01647835038602352,
+            0.015988795086741447,
+            0.015987806022167206
+          ]
+        }
+      }
+    },
+    {
+      "name": "UDP_7PPS_512B",
+      "windows": 3,
+      "pcap": "D:\\AI INTRUSION SYSTEM\\results\\local_generalization\\step668_fresh_benign_gate\\20261225T170344917167Z\\udp_7pps_512b.pcap",
+      "pcap_sha256": "bbf5f46bc02bb87493ca2c24fc53306516103f9c0515ea1cce7768bdef86c921",
+      "models": {
+        "Original": {
+          "flagged": 3,
+          "max_probability": 0.984293520450592,
+          "probabilities": [
+            0.9842911958694458,
+            0.984293520450592,
+            0.984293520450592
+          ]
+        },
+        "Stage2": {
+          "flagged": 3,
+          "max_probability": 0.9611227512359619,
+          "probabilities": [
+            0.9611165523529053,
+            0.9611227512359619,
+            0.9611226320266724
+          ]
+        },
+        "Step659": {
+          "flagged": 3,
+          "max_probability": 0.9637766480445862,
+          "probabilities": [
+            0.9637688994407654,
+            0.9637766480445862,
+            0.9637765288352966
+          ]
+        },
+        "Step668": {
+          "flagged": 0,
+          "max_probability": 0.02509438991546631,
+          "probabilities": [
+            0.02509438991546631,
+            0.0241184551268816,
+            0.024150028824806213
+          ]
+        }
+      }
+    },
+    {
+      "name": "UDP_8PPS_MIXED",
+      "windows": 4,
+      "pcap": "D:\\AI INTRUSION SYSTEM\\results\\local_generalization\\step668_fresh_benign_gate\\20261225T170344917167Z\\udp_8pps_mixed.pcap",
+      "pcap_sha256": "56e49f0e4d657e8efe3f3767a6500b468aff3413adabfe71c9a4796f310255a0",
+      "models": {
+        "Original": {
+          "flagged": 4,
+          "max_probability": 0.9951605200767517,
+          "probabilities": [
+            0.9951575398445129,
+            0.9951605200767517,
+            0.9951605200767517,
+            0.9951605200767517
+          ]
+        },
+        "Stage2": {
+          "flagged": 4,
+          "max_probability": 0.9827154874801636,
+          "probabilities": [
+            0.9827054738998413,
+            0.982715368270874,
+            0.9827154874801636,
+            0.982715368270874
+          ]
+        },
+        "Step659": {
+          "flagged": 4,
+          "max_probability": 0.9784625768661499,
+          "probabilities": [
+            0.9784546494483948,
+            0.9784625768661499,
+            0.9784625768661499,
+            0.9784625768661499
+          ]
+        },
+        "Step668": {
+          "flagged": 0,
+          "max_probability": 0.14134734869003296,
+          "probabilities": [
+            0.14134734869003296,
+            0.13081195950508118,
+            0.1306881308555603,
+            0.1309821903705597
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Same host-only lab; no external generalization.",
+    "Only labeled normal ICMP echo requests and UDP datagrams; no flood coverage inferred.",
+    "Offline 10-packet windows rather than current restricted live inference stream."
+  ],
+  "pass": true,
+  "stage2_pass": false
+}

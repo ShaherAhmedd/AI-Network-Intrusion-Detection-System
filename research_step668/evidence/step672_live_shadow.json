@@ -1,0 +1,31 @@
+{
+  "mode": "SHADOW_ONLY_NOT_DEPLOYED",
+  "research_only": true,
+  "deployment_approved": false,
+  "candidate_sha256": "e257a064608b7205da32c746e42bf08a983ab23333208baddbbd3aace814daf9",
+  "threshold": 0.4549960792064667,
+  "started_at_utc": "2026-12-25T17:12:19.443158+00:00",
+  "updated_at_utc": "2026-12-25T17:15:19.738260+00:00",
+  "windows": 8,
+  "attack_counts": {
+    "Original": 8,
+    "Stage2": 0,
+    "Step659": 0,
+    "Step668": 0
+  },
+  "logged_attack": 8,
+  "logged_unknown": 0,
+  "recomputed_original_disagreements_with_logged": 0,
+  "step668_vs_step659_disagreements": 0,
+  "errors": 0,
+  "recent_errors": [],
+  "source_files": [
+    "D:\\AI INTRUSION SYSTEM\\outputs\\ciciot_live_diagnostics\\live_features_21296.jsonl"
+  ],
+  "mean_step668_inference_ms": 0.6140000004961621,
+  "coverage": "Existing live ML filter only includes host-only TCP port 8765. Diagnostic writer limits records per process. No fresh UDP/ICMP/PortScan live inference claims.",
+  "limitations": [
+    "Unlabeled shadow windows: no FPR or recall inferred.",
+    "No capture, model, threshold, live engine, dashboard or firewall modifications."
+  ]
+}

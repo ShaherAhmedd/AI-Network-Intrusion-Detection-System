@@ -1,0 +1,77 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "profiles": [
+    {
+      "profile": "ICMP_1P2S",
+      "protocol": "ICMP",
+      "windows": 3,
+      "expected_windows": 3,
+      "max_difference": 1.6298145055770874e-09,
+      "metadata_safe": true,
+      "pass": true
+    },
+    {
+      "profile": "UDP_1P25PPS_40B",
+      "protocol": "UDP",
+      "windows": 3,
+      "expected_windows": 3,
+      "max_difference": 1.3969838619232178e-09,
+      "metadata_safe": true,
+      "pass": true
+    },
+    {
+      "profile": "UDP_3PPS_160B",
+      "protocol": "UDP",
+      "windows": 3,
+      "expected_windows": 3,
+      "max_difference": 1.6763806343078613e-08,
+      "metadata_safe": true,
+      "pass": true
+    },
+    {
+      "profile": "UDP_7PPS_512B",
+      "protocol": "UDP",
+      "windows": 3,
+      "expected_windows": 3,
+      "max_difference": 7.450580596923828e-09,
+      "metadata_safe": true,
+      "pass": true
+    },
+    {
+      "profile": "UDP_8PPS_MIXED",
+      "protocol": "UDP",
+      "windows": 4,
+      "expected_windows": 4,
+      "max_difference": 1.6391277313232422e-07,
+      "metadata_safe": true,
+      "pass": true
+    },
+    {
+      "profile": "SPARSE_50",
+      "protocol": "TCP",
+      "windows": 5,
+      "expected_windows": 5,
+      "max_difference": 0.0,
+      "metadata_safe": true,
+      "pass": true
+    },
+    {
+      "profile": "REVERSE_80",
+      "protocol": "TCP",
+      "windows": 8,
+      "expected_windows": 8,
+      "max_difference": 0.0,
+      "metadata_safe": true,
+      "pass": true
+    }
+  ],
+  "mixed_protocol_isolation_pass": true,
+  "negative_scope_pass": true,
+  "pass": true,
+  "limitations": [
+    "Reuses existing PCAPs. Interleaving is a synthetic routing test only.",
+    "Protocol windows may span multiple flows and are not equivalent to a validated flow-based IDS.",
+    "This module is not connected to the original engine, dashboard or prevention."
+  ]
+}

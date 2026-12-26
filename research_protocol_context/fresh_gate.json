@@ -1,0 +1,99 @@
+{
+  "research_only": true,
+  "deployment_approved": false,
+  "complete": true,
+  "run_id": "851d57799d9d",
+  "model_report": "C:\\Users\\shahe\\Documents\\Codex\\2026-12-25\\new-chat-4\\outputs\\step747_20261226_175914\\report.json",
+  "model_report_sha256": "d8abcf87534d7a6f4f6ae2756fe5531eb428981ee8840daab4f9f89816d01b20",
+  "phases": [
+    {
+      "phase": "ICMP_before",
+      "protocol": "ICMP",
+      "scenario_proxy_label": 0,
+      "n": 3,
+      "parent_flags": 0,
+      "candidate_flags": 0,
+      "scores": [
+        5.426100324257277e-05,
+        2.5584733521100134e-05,
+        0.0007590196910314262
+      ],
+      "pass": true
+    },
+    {
+      "phase": "UDP_before",
+      "protocol": "UDP",
+      "scenario_proxy_label": 0,
+      "n": 3,
+      "parent_flags": 0,
+      "candidate_flags": 0,
+      "scores": [
+        9.574957715585697e-08,
+        2.0981452131252354e-09,
+        2.8889723946434742e-09
+      ],
+      "pass": true
+    },
+    {
+      "phase": "ICMP_burst",
+      "protocol": "ICMP",
+      "scenario_proxy_label": 1,
+      "n": 3,
+      "parent_flags": 0,
+      "candidate_flags": 3,
+      "scores": [
+        0.9998186230659485,
+        0.999930739402771,
+        0.9999620914459229
+      ],
+      "pass": true
+    },
+    {
+      "phase": "UDP_burst",
+      "protocol": "UDP",
+      "scenario_proxy_label": 1,
+      "n": 4,
+      "parent_flags": 0,
+      "candidate_flags": 4,
+      "scores": [
+        0.9987494945526123,
+        0.9998729228973389,
+        0.9995703101158142,
+        0.999570906162262
+      ],
+      "pass": true
+    },
+    {
+      "phase": "ICMP_after",
+      "protocol": "ICMP",
+      "scenario_proxy_label": 0,
+      "n": 3,
+      "parent_flags": 0,
+      "candidate_flags": 0,
+      "scores": [
+        3.523149700868089e-07,
+        1.2154406192621536e-07,
+        5.6588611130337085e-08
+      ],
+      "pass": true
+    },
+    {
+      "phase": "UDP_after",
+      "protocol": "UDP",
+      "scenario_proxy_label": 0,
+      "n": 2,
+      "parent_flags": 0,
+      "candidate_flags": 0,
+      "scores": [
+        8.102357326733589e-12,
+        2.6342121192679535e-11
+      ],
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Fresh session, same host-only topology and existing controlled generator family. Labels are scenario proxies, not confirmed attacks.",
+    "Frozen scores evaluated from actual live-captured event records with uninterrupted causal history; candidate not yet connected to capture backend. No training or threshold tuning."
+  ],
+  "pass": true
+}

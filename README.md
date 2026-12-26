@@ -1,3 +1,39 @@
+# NIDPS — Current lab release
+
+CSE-315 | Seminar and PBL. Educational IPv4 network intrusion detection and prevention prototype; **isolated lab only**. The integrated AI observer is research-only and no production deployment is approved.
+
+## Architecture
+One live capture feeds the existing behavioral engine and a read-only AI observer. The existing engine and its original model remain intact. The observer uses disjoint 10-eligible-packet protocol windows: TCP uses the frozen 39-feature PyTorch MLP research adapter; ICMP/UDP use separate frozen current-window + causal GRU networks with up to three past/current windows (five statistics and a mask). Thresholds: TCP 0.4549960792064667; GRU 0.5. Context is reset per capture. AI predictions are not attack-type confirmation or attacker attribution. Prevention stays DRY_RUN; no automatic firewall enforcement.
+
+## Start
+On the configured Windows lab machine, use the existing **NIDPS Security Dashboard** desktop shortcut or run:
+```powershell
+cd "D:\AI INTRUSION SYSTEM"
+.\.venv\Scripts\Activate.ps1
+python -m streamlit run dashboard/app.py --server.address 127.0.0.1 --server.port 8501
+```
+Use only the existing isolated host-only Ethernet 2 lab and DRY_RUN. Stop monitoring before closing the dashboard. The shortcut uses current project source and may reuse an existing Streamlit process; close obsolete instances before restarting.
+
+The repository alone is not a fully portable installer: the original trusted scaler at DATA/CICIoT2023/processed/standard_scaler_train_only.joblib, original MLP at results/CICIoT2023/MLP/best_mlp.pt and validation_threshold.json must be available locally with the original contracts. Dataset arrays and original training reference X_train.npy remain local (the latter is required for optional exact-match verification). Frozen research bundles are separate; preserve all manifest hashes. Do not commit raw PCAPs, full datasets, runtime logs, backups or private local paths.
+
+## Evidence
+- Frozen continuous gate: ICMP normal 0/6 flags and burst 3/3; UDP normal 0/5 and burst 4/4. Same lab family, scenario proxies. No production approval.
+- Integrated live session shown in exported evidence: 641 captured packets; 352 eligible; 34 scored windows (27 TCP, 4 UDP, 3 ICMP); 19 flags, 15 benign predictions, 34 unique model inputs, 0 queue drops, 0 actual blocks. TCP 12 flags, UDP 4, ICMP 3. These are unlabeled prediction counts; TCP window 27 label not independently established.
+- Exact input check: 0/27 MLP matches against 1,384,303 original training-reference rows. GRU tensors are not comparable; this is not a proof of no memorization or independent test data.
+- Historical broad comparison: original FP 2,519 / FN 10,763; older research MLP FP 773 / FN 13,679. No broad-test improvement in FN; not metrics for the integrated composite observer.
+- DNS spoofing, IPv6, unseen network generalization and production prevention remain unvalidated. A cause/sensitivity display is diagnostic, not causal proof.
+
+## Dashboard
+Overview, Monitoring, Threats, Prevention, Attack lab, Event logs, Model evaluation. Behavioral alerts, AI flags, and simulated responses are distinct evidence types. The model evaluation page separates the specialist gate from legacy model metrics.
+
+## Release checks
+Keep DRY_RUN. Check all seven pages, fresh monitoring start/stop, protocol totals, queue drops, actual blocks, model input evidence and original reference scope. No new fitting or changes to the existing detection engine, thresholds, or firewall.
+
+---
+
+<details>
+<summary>Historical project overview (earlier development stages; not current release)</summary>
+
 # 🛡️ AI Network Intrusion Detection and Prevention System
 
 ### CSE-315 | Seminar and Problem-Based Learning (PBL)
@@ -574,3 +610,5 @@ conceal weaknesses in specific attack categories.
 - [Operations Guide](docs/OPERATIONS_GUIDE.md)
 - [Final Demo Runbook](docs/DEMO_RUNBOOK.md)
 - [Validation Evidence](docs/TEST_EVIDENCE.md)
+
+</details>

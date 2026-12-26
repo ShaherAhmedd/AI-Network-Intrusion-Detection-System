@@ -180,7 +180,7 @@ def start_capture(interface, mode, model):
     command = [
         str(PYTHON),
         "-u",
-        str(ROOT / "src" / "run_detection.py"),
+        str(ROOT / "dashboard" / "nidps_unified_run_detection.py"),
         "--interface", interface,
         "--prevention-mode", mode,
         "--model", model,
@@ -516,11 +516,7 @@ print("LAB PORTSCAN COMPLETED")
             return result.stdout.strip()
 
 PAGES = ['Overview','Monitoring','Threats','Prevention','Attack lab','Event logs','Model evaluation']
-MODELS = {
- 'CICIoT2023 Deep Learning MLP (39) · Research': 'CICIOT2023_MLP',
- 'Legacy MLP (63)': 'MLP',
- 'HGB Baseline (63)': 'HGB',
-}
+MODELS = {'Protocol-aware AI (MLP + GRU)': 'CICIOT2023_MLP'}
 
 
 def safe_frame(frame, columns, limit=250):
@@ -590,8 +586,8 @@ stopping=bool(running and current.get('stop_file') and Path(current['stop_file']
 
 section_title(page,{
 'Overview':'System health, detected threats and response decisions in one place.',
-'Monitoring':'Start capture, inspect packets, and switch between recorded sessions.',
-'Threats':'Behavioral detection evidence and individual incident details.',
+'Monitoring':'Live packet capture, model decisions and input verification.',
+'Threats':'Behavioral alerts and separate AI warnings.',
 'Prevention':'Review recorded response decisions and firewall event history.',
 'Attack lab':'Run bounded tests against your isolated Ubuntu lab.',
 'Event logs':'Search, filter and export underlying detection events.',
@@ -720,8 +716,13 @@ def render_live_page():
         st.caption('Operational policy: behavioral detection events are actionable alerts; CICIoT2023 model flags are unverified research warnings. Neither is proof of an intrusion without investigation.')
 
     if page=='Overview':
+        from nidps_unified_monitoring import read_observer, metrics, protocol_summary
+        ai_stats, ai_rows = read_observer(ROOT,current)
+        metrics(ai_stats,load_live_telemetry(current),running)
+        protocol_summary(ai_rows)
+        st.subheader('Original engine and response activity')
         cols=st.columns(4)
-        for col,label,value in zip(cols,['Behavioral alerts','ML windows','Unverified ML flags','Actual firewall blocks'],[len(behavioral),len(ml),ml_attacks,real_blocks]):
+        for col,label,value in zip(cols,['Behavioral alerts','Original ML windows','Original ML flags','Actual firewall blocks'],[len(behavioral),len(ml),ml_attacks,real_blocks]):
             col.metric(label,value)
         # NIDPS_OPERATIONAL_ALERT_POLICY_V1: retain all model evidence without
         # converting unvalidated research predictions into incident assertions.
@@ -743,22 +744,10 @@ def render_live_page():
         st.info('Behavioral events, model predictions, and simulated prevention are separate types of evidence. DRY_RUN never installs a firewall rule.')
 
     elif page=='Monitoring':
-        telemetry=load_live_telemetry(current) if running else None
-        t1,t2,t3=st.columns(3)
-        t1.metric('Packets captured',int(telemetry.get('packets_captured',0)) if telemetry else '—')
-        t2.metric('Recorded ML windows',int(telemetry.get('flows_analyzed',0)) if telemetry else len(ml))
-        t3.metric('Session events',int(telemetry.get('total_events',0)) if telemetry else len(df))
-        if running:
-            st.caption('Capture activity: '+packet_capture_status(telemetry,True))
-            if telemetry: st.caption('Last packet UTC: '+str(telemetry.get('last_packet_at','—')))
-        else: st.info('Capture is stopped. Choose a recorded session above to inspect historic activity, or use Start monitoring.')
-        st.markdown('### Session activity')
-        if not df.empty:
-            counts=df['event_type'].value_counts().rename_axis('Event type').reset_index(name='Events')
-            st.bar_chart(counts.set_index('Event type'),height=240)
-        else: st.caption('No activity recorded for this session.')
-        st.markdown('### Experimental model predictions (not confirmed incidents)')
-        safe_frame(ml,['timestamp','source_ip','destination_ip','prediction','probability','confidence'],30)
+        from nidps_unified_monitoring import monitoring
+        monitoring(ROOT,current,running,load_live_telemetry(current))
+        with st.expander('Original engine prediction log (separate model)'):
+            safe_frame(ml,['timestamp','source_ip','destination_ip','prediction','probability','confidence'],30)
 
     elif page=='Threats':
         st.caption('Operational incident list: independent behavioral detections only. ML classifications are shown separately under Monitoring and Event logs.')
@@ -773,7 +762,9 @@ def render_live_page():
                 choice=st.selectbox('Inspect an incident',range(len(labels)),format_func=lambda n:labels[n])
                 incident=filtered.iloc[choice].dropna().to_dict()
                 with st.expander('Incident evidence',expanded=True): st.json(incident)
-        st.caption('Live-lab verified scenarios: PortScan, SYN burst, ICMP burst, UDP burst. This is not a population-level accuracy claim.')
+        st.caption('Behavioral lab evidence does not establish population-level accuracy.')
+        from nidps_unified_monitoring import threats
+        threats(ROOT,current)
 
     elif page=='Prevention':
         p1,p2,p3=st.columns(3)
@@ -815,6 +806,8 @@ def render_live_page():
                 st.success(res['test']+' traffic generator completed')
                 st.code(res['output'],language='text')
                 st.caption('Traffic generation alone does not prove detection. Match detection events to this test window.')
+                from nidps_unified_monitoring import lab_evidence
+                lab_evidence(ROOT,current,res)
                 if res.get('run_id')==current.get('run_id') and selected:
                     fresh=df.copy()
                     if 'timestamp' in fresh:
@@ -857,7 +850,10 @@ def render_live_page():
         st.download_button('Export CSV',filtered.to_csv(index=False).encode('utf-8'),file_name='nidps_events.csv',mime='text/csv')
 
     elif page=='Model evaluation':
-        st.warning('The original CICIoT2023 MLP produced 8/8 attack flags on a recorded normal HTTP lab session. Model-generalization repair has not been validated for deployment.')
+        from nidps_unified_monitoring import release_evaluation
+        release_evaluation(ROOT)
+        st.warning('The original MLP and the live packet-window AI observer are separate research models. The observer is not approved for production or automatic blocking.')
+        st.caption('Historical broad test: original FP 2,519 / FN 10,763; packet-window research checkpoint FP 773 / FN 13,679. Fewer false positives, more false negatives; broad generalization remains unresolved.')
         st.caption('The offline evaluation is separate from verified behavioral lab incidents.')
         try:
             from dl_evaluation_tab import render_evaluation
