@@ -20,6 +20,7 @@ from feature_extraction import (
 )
 from inference import IntrusionDetectionModel
 from behavioral_detection import PortScanDetector
+from behavioral_extensions import FloodDetector  # NIDPS_MULTITHREAT_SUBMISSION_V1
 from prevention import PreventionEngine
 from firewall_worker import FirewallWorker
 
@@ -49,11 +50,14 @@ def detect_network_flow(features):
     global _mlp_detection_model
 
     selected = os.environ.get(
-        "NIDS_MODEL", "HGB"
+        "NIDS_MODEL", "MLP"
     ).strip().upper()
 
     if selected == "HGB":
         return _detect_network_flow_hgb(features)
+
+    if selected == "CICIOT2023_MLP":
+        raise ValueError("CICIoT2023 MLP requires raw packets; use analyze_packet_flow")
 
     if selected != "MLP":
         raise ValueError(
@@ -65,7 +69,7 @@ def detect_network_flow(features):
             if _mlp_detection_model is None:
                 from mlp_inference import MLPInferenceAdapter
                 _mlp_detection_model = MLPInferenceAdapter(
-                    threshold=0.5
+                    threshold=0.3630615472793579
                 )
 
     result = _mlp_detection_model.predict_raw(features)[0]
@@ -81,6 +85,191 @@ def detect_network_flow(features):
     }
 
 
+
+
+# CICIOT_WINDOW_PACKET_TRACE_V1: bounded metadata-only research tracing.
+_ciciot_trace_count = 0
+
+def _record_ciciot_window_packet_trace(packets):
+    """Log only packet headers/lengths; never log contents or secrets."""
+    global _ciciot_trace_count
+    if _ciciot_trace_count >= 100:
+        return
+    try:
+        from scapy.layers.inet import IP, TCP, UDP
+        from scapy.packet import Raw
+        import os
+        import json
+
+        rows = []
+        for index, pkt in enumerate(packets, 1):
+            if IP not in pkt:
+                rows.append({"index": index, "ip": False})
+                continue
+            ip = pkt[IP]
+            tcp = pkt[TCP] if TCP in pkt else None
+            udp = pkt[UDP] if UDP in pkt else None
+            transport = tcp if tcp is not None else udp
+            payload_length = (
+                len(bytes(transport.payload))
+                if transport is not None else 0
+            )
+            src_port = int(transport.sport) if transport is not None else None
+            dst_port = int(transport.dport) if transport is not None else None
+            rows.append({
+                "index": index,
+                "timestamp": float(pkt.time),
+                "src_ip": str(ip.src),
+                "dst_ip": str(ip.dst),
+                "ip_protocol": int(ip.proto),
+                "src_port": src_port,
+                "dst_port": dst_port,
+                "tcp_flags": str(tcp.flags) if tcp is not None else None,
+                "ip_total_length": int(ip.len) if ip.len is not None else None,
+                "captured_frame_length": len(bytes(pkt)),
+                "transport_payload_bytes": payload_length,
+                "lab_http_port": (src_port == 8765 or dst_port == 8765),
+            })
+
+        path = (Path(__file__).resolve().parent.parent / 'outputs'
+                / 'ciciot_live_diagnostics'
+                / ('packet_windows_' + str(os.getpid()) + '.jsonl'))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        record = {
+            'timestamp': datetime.now(timezone.utc).isoformat(),
+            'window_number': _ciciot_trace_count + 1,
+            'packets': rows,
+            'lab_http_packet_count': sum(r.get('lab_http_port', False) for r in rows),
+            'application_payload_packet_count': sum(
+                r.get('transport_payload_bytes', 0) > 0 for r in rows
+            ),
+        }
+        with path.open('a', encoding='utf-8') as output:
+            output.write(json.dumps(record) + chr(10))
+        _ciciot_trace_count += 1
+    except Exception as exc:
+        print('CICIoT window trace warning:', exc)
+
+_ciciot_detection_model = None
+_ciciot_diagnostic_count = 0
+_ciciot_model_lock = threading.Lock()
+
+
+def _detect_ciciot2023_packets(packets, previous_packet_timestamp=None):
+    """Experimental real PyTorch inference from provisional packet features."""
+    global _ciciot_detection_model
+    from ciciot2023_live_features import extract_ciciot2023_live_features
+    import pandas as pd
+
+    _record_ciciot_window_packet_trace(packets)
+    features = extract_ciciot2023_live_features(
+        packets, previous_packet_timestamp=previous_packet_timestamp
+    )
+    if _ciciot_detection_model is None:
+        with _ciciot_model_lock:
+            if _ciciot_detection_model is None:
+                from ciciot2023_inference import CICIoT2023Inference
+                _ciciot_detection_model = CICIoT2023Inference()
+
+    expected = _ciciot_detection_model.feature_columns
+    if set(features) != set(expected):
+        raise ValueError("CICIoT2023 feature schema does not match checkpoint")
+    prediction = _ciciot_detection_model.predict(
+        pd.DataFrame([features], columns=expected)
+    ).iloc[0]
+
+    # CICIOT_LIVE_DIAGNOSTICS_V1
+    # Record bounded experimental features without affecting inference.
+    try:
+        import math
+        import os
+        import json
+
+        diagnostic_dir = (
+            Path(__file__).resolve().parent.parent
+            / "outputs"
+            / "ciciot_live_diagnostics"
+        )
+        diagnostic_dir.mkdir(parents=True, exist_ok=True)
+
+        diagnostic_file = diagnostic_dir / (
+            f"live_features_{os.getpid()}.jsonl"
+        )
+
+        global _ciciot_diagnostic_count
+
+        if _ciciot_diagnostic_count < 100:
+            scaler = _ciciot_detection_model.scaler
+
+            deviations = {}
+
+            for i, name in enumerate(expected):
+                mean = float(scaler.mean_[i])
+                scale = float(scaler.scale_[i])
+                value = float(features[name])
+
+                if math.isfinite(value) and scale > 0:
+                    deviations[name] = abs(
+                        (value - mean) / scale
+                    )
+
+            record = {
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "model": "CICIoT2023_MLP_EXPERIMENTAL",
+                "classification": (
+                    "ATTACK"
+                    if int(prediction["prediction"]) == 1
+                    else "BENIGN"
+                ),
+                "attack_probability": float(
+                    prediction["attack_probability"]
+                ),
+                "packet_count": len(packets),
+                "features": {
+                    name: float(features[name])
+                    for name in expected
+                },
+                "top_training_deviations": dict(
+                    sorted(
+                        deviations.items(),
+                        key=lambda item: item[1],
+                        reverse=True
+                    )[:10]
+                ),
+            }
+
+            with diagnostic_file.open(
+                "a", encoding="utf-8"
+            ) as file:
+                file.write(json.dumps(record) + chr(10))
+
+            _ciciot_diagnostic_count += 1
+
+    except Exception as diagnostic_error:
+        print(
+            "CICIoT diagnostic warning:",
+            diagnostic_error
+        )
+
+    from feature_extraction import packet_to_tracker_input_v2
+    data = next((packet_to_tracker_input_v2(p) for p in packets
+                 if packet_to_tracker_input_v2(p) is not None), None)
+    if data is None:
+        raise ValueError("CICIoT2023 flow requires an IP TCP/UDP packet")
+    flow_key = (data["src_ip"], data["src_port"], data["dst_ip"],
+                data["dst_port"], data["protocol"])
+    return {
+        "prediction": int(prediction["prediction"]),
+        "classification": "ATTACK" if prediction["prediction"] else "BENIGN",
+        "attack_probability": float(prediction["attack_probability"]),
+        "model": "CICIoT2023_MLP_EXPERIMENTAL",
+        "feature_status": "UNVALIDATED_LIVE_EQUIVALENCE",
+        "attribution_warning": "Window may contain multiple IP flows; first packet endpoint is NOT an identified attacker",
+        "flow_key": flow_key,
+        "packets_processed": len(packets),
+    }
+
+
 def analyze_packet_flow(packets):
     """
     Analyze a collection of packets belonging to one network flow.
@@ -88,6 +277,8 @@ def analyze_packet_flow(packets):
     """
     if not packets:
         raise ValueError("Cannot analyze an empty packet list.")
+    if os.environ.get("NIDS_MODEL", "CICIOT2023_MLP").strip().upper() == "CICIOT2023_MLP":
+        return _detect_ciciot2023_packets(packets)
     tracker = BinaryFlagCompatibilityTracker()
     flag_symbols = {
         "FIN": "F", "SYN": "S", "RST": "R",
@@ -201,8 +392,12 @@ def detection_to_event(result):
             "attack_type": result["attack_type"],
             "source_ip": result["source_ip"],
             "destination_ip": result["destination_ip"],
-            "unique_ports": result["unique_ports"],
+            "unique_ports": result.get("unique_ports"),
+            "packet_count": result.get("packet_count"),
+            "destination_port": result.get("destination_port"),
+            "unique_source_ports": result.get("unique_source_ports"),
             "time_window": result["time_window"],
+            "confidence_note": result.get("confidence_note"),
             "classification": "ATTACK",
             "detection_method": "BEHAVIORAL",
         }
@@ -225,6 +420,9 @@ def detection_to_event(result):
         ),
         "packets_processed": int(result["packets_processed"]),
         "model": result["model"],
+        "feature_status": result.get("feature_status", "LEGACY_63_FEATURES"),
+        "window_scope": result.get("window_scope"),
+        "attribution_warning": result.get("attribution_warning"),
         "expiration_reason": result["expiration_reason"]
     }
 
@@ -513,6 +711,7 @@ class LiveDetectionEngine:
             port_threshold=50,
             time_window=5.0
         )
+        self.flood_detector = FloodDetector(syn_threshold=35, icmp_threshold=20, udp_threshold=35, time_window=5.0)
         self.prevention_engine = PreventionEngine()
         self.check_interval = check_interval
         self.detection_results = deque()
@@ -522,6 +721,12 @@ class LiveDetectionEngine:
         self.worker = None
         self._expiration_analysis_lock = threading.Lock()
         self._pending_expired_flows = deque()
+        # CICIOT_PAIR_GROUPED_LAB_WINDOWS_V1
+        # Experimental windows grouped by undirected IP endpoint pair.
+        # This prevents unrelated connections from being mixed globally.
+        self._ciciot_packet_windows = defaultdict(list)
+        # CICIOT_GLOBAL_IAT_CONTEXT_V1: per-backend, ordered eligible packet windows.
+        self._ciciot_previous_packet_timestamp = None
     def process_packet(self, packet):
         """
         Process incoming packets using ML flow tracking
@@ -530,10 +735,43 @@ class LiveDetectionEngine:
 
         with self.lock:
             flow_key = self.flow_manager.add_packet(packet)
+            if (os.environ.get("NIDS_MODEL", "").upper() == "CICIOT2023_MLP"
+                    and flow_key is not None):
+                # Keep SSH management traffic from contaminating the NIDPS
+                # host-only lab's non-SSH test windows. Other IP pairs are
+                # left untouched. This is lab isolation, not IDS coverage.
+                _lab_pair = {"192.168.56.1", "192.168.56.101"}
+                # Read endpoints from the packet, not the grouped flow key.
+                _packet_data = packet_to_tracker_input_v2(packet)
+                _src_ip = str(_packet_data["src_ip"])
+                _dst_ip = str(_packet_data["dst_ip"])
+                _src_port = int(_packet_data["src_port"])
+                _dst_port = int(_packet_data["dst_port"])
+                _skip_lab_ssh = (
+                    {_src_ip, _dst_ip} == _lab_pair
+                    and (_src_port == 22 or _dst_port == 22)
+                )
+                # CICIOT_LAB_HTTP_8765_ONLY_V1
+                # Research-only: keep unrelated multicast/discovery packets out
+                # of the ML windows. Behavioral detector still sees all packets.
+                # Never interpret this as production intrusion coverage.
+                _is_lab_http = (
+                    {_src_ip, _dst_ip} == _lab_pair
+                    and (_src_port == 8765 or _dst_port == 8765)
+                    and int(_packet_data["protocol"]) == 6
+                )
+                if _is_lab_http and not _skip_lab_ssh:
+                    _pair_key = ("CONSECUTIVE_NON_MANAGEMENT",)
+                    self._ciciot_packet_windows[_pair_key].append(packet)
 
-            alert = self.behavioral_detector.process_packet(packet)
 
-            if alert:
+            scan_alert = self.behavioral_detector.process_packet(packet)
+            flood_alert = self.flood_detector.process_packet(packet)
+
+            # Independent behavioral detectors; original model is unchanged.
+            for alert in (scan_alert, flood_alert):
+                if alert is None:
+                    continue
                 behavioral_event = {
                     "event_type": "BEHAVIORAL",
                     **alert,
@@ -556,9 +794,37 @@ class LiveDetectionEngine:
                         self, "firewall_worker", None
                     )
 
-                    if firewall_worker is not None:
+                    if firewall_worker is not None and alert["attack_type"] == "PORT_SCAN":
                         firewall_worker.submit(prevention_event)
 
+            # CICIOT_PACKET_WINDOW_V1: complete 10-packet research windows.
+            # No ML-derived prevention action is generated from this window.
+            if os.environ.get("NIDS_MODEL", "").upper() == "CICIOT2023_MLP":
+                for _pair_key in list(self._ciciot_packet_windows):
+                    _queue = self._ciciot_packet_windows[_pair_key]
+                    while len(_queue) >= 10:
+                        window = _queue[:10]
+                        del _queue[:10]
+                        try:
+                            result = _detect_ciciot2023_packets(
+                                window, previous_packet_timestamp=self._ciciot_previous_packet_timestamp
+                            )
+                            self._ciciot_previous_packet_timestamp = float(window[-1].time)
+                            result["expiration_reason"] = "PACKET_WINDOW_10"
+                            result["feature_status"] = "UNVALIDATED_WINDOW_EQUIVALENCE"
+                            result["window_scope"] = "CONSECUTIVE_FILTERED_WINDOW_10"
+                            result["attribution_warning"] = (
+                                "Filtered research window may combine multiple hosts, ports and "
+                                "connections; first packet is not a proven attacker"
+                            )
+                            self.detection_results.append(result)
+                        except Exception:
+                            import logging
+                            logging.getLogger(__name__).exception(
+                                "Experimental CICIoT2023 grouped-window inference failed"
+                            )
+                    if not _queue:
+                        del self._ciciot_packet_windows[_pair_key]
             return flow_key
 
     def check_expired_flows(self):
@@ -579,6 +845,10 @@ class LiveDetectionEngine:
             results = []
 
             for index, (key, packets, reason) in enumerate(work):
+                # CICIOT_PACKET_WINDOW_V1: expire bookkeeping only.
+                # Don't infer from single-packet legacy flow fragments.
+                if os.environ.get("NIDS_MODEL", "").upper() == "CICIOT2023_MLP":
+                    continue
                 try:
                     detection = analyze_packet_flow(packets)
                 except Exception:

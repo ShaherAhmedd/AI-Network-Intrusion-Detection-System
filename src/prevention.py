@@ -27,7 +27,11 @@ class PreventionEngine:
         if event.get("event_type") != "BEHAVIORAL":
             return None
 
-        if event.get("attack_type") != "PORT_SCAN":
+        attack_type = event.get("attack_type")
+        if attack_type not in ("PORT_SCAN", "SYN_FLOOD", "ICMP_FLOOD", "UDP_FLOOD"):
+            return None
+        # Research flood rules can never authorize REAL enforcement.
+        if attack_type != "PORT_SCAN" and self.mode != "DRY_RUN":
             return None
 
         if event.get("classification") != "ATTACK":
@@ -53,7 +57,7 @@ class PreventionEngine:
             "event_type": "PREVENTION",
             "source_ip": source_ip,
             "destination_ip": destination_ip,
-            "attack_type": "PORT_SCAN",
+            "attack_type": attack_type,
             "action": "WOULD_BLOCK",
             "duration_seconds": self.block_duration,
             "mode": self.mode,

@@ -108,8 +108,10 @@ class CICIoT2023Inference:
             )
 
         # Preserve exact training feature order
-        X = dataframe[self.feature_columns].to_numpy(
-            dtype=np.float64
+        X = np.array(
+            dataframe[self.feature_columns].to_numpy(dtype=np.float64),
+            dtype=np.float64,
+            copy=True,
         )
 
         # Replace infinity with NaN

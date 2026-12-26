@@ -1,12 +1,11 @@
 import argparse
-import ctypes
 import json
 import time
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scapy.all import IP, TCP, UDP, sniff
+from scapy.all import IP, TCP, UDP, ICMP, AsyncSniffer
 
 from live_detection import LoggedDetectionEngine
 
@@ -54,28 +53,22 @@ def main():
         help="Optional JSON file for live packet telemetry."
     )
 
+    parser.add_argument(
+        "--model",
+        choices=["CICIOT2023_MLP", "MLP", "HGB"],
+        default="CICIOT2023_MLP",
+        help="Live inference model; CICIoT2023 is experimental, DRY_RUN only.",
+    )
+
     args = parser.parse_args()
+    # Explicit selection prevents stale user environment overrides.
+    import os
+    os.environ["NIDS_MODEL"] = args.model
+    if args.model == "CICIOT2023_MLP" and args.prevention_mode != "DRY_RUN":
+        parser.error("Experimental CICIoT2023 model requires DRY_RUN.")
 
     if args.prevention_mode == "REAL":
-        if not args.confirm_lab_block:
-            parser.error(
-                "REAL mode requires --confirm-lab-block"
-            )
-
-        if args.interface != "Ethernet 2":
-            parser.error(
-                "REAL mode is restricted to Ethernet 2."
-            )
-
-        try:
-            is_admin = bool(ctypes.windll.shell32.IsUserAnAdmin())
-        except (AttributeError, OSError):
-            is_admin = False
-
-        if not is_admin:
-            parser.error(
-                "REAL mode requires Administrator privileges."
-            )
+        parser.error("REAL mode is disabled in the submission build.")
 
     if args.timeout <= 0:
         parser.error("--timeout must be greater than zero")
@@ -97,6 +90,7 @@ def main():
     )
 
     packet_count = 0
+    lab_tcp_8765_packets = 0
     last_packet_at = None
     session_started = time.time()
     telemetry_path = (
@@ -131,7 +125,13 @@ def main():
             "status": status,
             "interface": args.interface,
             "prevention_mode": args.prevention_mode,
+            "model": args.model,
+            "feature_status": (
+                "UNVALIDATED_LIVE_EQUIVALENCE"
+                if args.model == "CICIOT2023_MLP" else "LEGACY_63_FEATURES"
+            ),
             "packets_captured": packet_count,
+            "lab_tcp_8765_packets": lab_tcp_8765_packets,
             "flows_analyzed": len(ml_events),
             "total_events": len(events),
             "last_packet_at": last_packet_at,
@@ -158,9 +158,17 @@ def main():
             print("Telemetry write warning:", exc)
 
     def handle_packet(packet):
-        nonlocal packet_count, last_packet_at
+        nonlocal packet_count, lab_tcp_8765_packets, last_packet_at
 
-        if IP in packet and (TCP in packet or UDP in packet):
+        if IP in packet and (TCP in packet or UDP in packet or ICMP in packet):
+            # Observation only: count packets that meet the lab ML port/IP gate.
+            # Actual eligibility and inference remain controlled by live_detection.py.
+            if TCP in packet and {
+                str(packet[IP].src), str(packet[IP].dst)
+            } == {"192.168.56.1", "192.168.56.101"} and (
+                int(packet[TCP].sport) == 8765 or int(packet[TCP].dport) == 8765
+            ):
+                lab_tcp_8765_packets += 1
             engine.process_packet(packet)
             packet_count += 1
             last_packet_at = utc_now()
@@ -170,46 +178,64 @@ def main():
     print("=" * 60)
     print("Interface:", args.interface)
     print("Prevention mode:", args.prevention_mode)
+    print("Live model:", args.model)
+    if args.model == "CICIOT2023_MLP":
+        print("WARNING: CICIoT2023 live feature equivalence is UNVALIDATED.")
     print("Flow timeout:", args.timeout, "seconds")
     print("Event log:", log_path)
     print("Press Ctrl+C to stop.")
     print("=" * 60)
 
     engine.start()
-    write_telemetry("RUNNING")
+    write_telemetry("STARTING")
+    capture_failed = False
 
     try:
         stop_file = Path(args.stop_file) if args.stop_file else None
 
-        while stop_file is None or not stop_file.exists():
-            sniff(
-                iface=args.interface,
-                prn=handle_packet,
-                store=False,
-                timeout=1,
-            )
+        # NIDPS_CONTINUOUS_CAPTURE_DIAG_V1
+        # Continuous Npcap capture: avoid closing/reopening the capture handle
+        # every second. The stop-file and dashboard telemetry still work.
+        sniffer = AsyncSniffer(
+            iface=args.interface,
+            prn=handle_packet,
+            store=False,
+        )
+        try:
+            sniffer.start()
             write_telemetry("RUNNING")
-
-        print("\nDashboard requested graceful shutdown.")
+            while stop_file is None or not stop_file.exists():
+                time.sleep(0.25)
+                if not sniffer.running:
+                    raise RuntimeError("Packet sniffer unexpectedly stopped")
+                write_telemetry("RUNNING")
+            print("\nDashboard requested graceful shutdown.")
+        finally:
+            if sniffer.running:
+                sniffer.stop(join=True)
 
     except KeyboardInterrupt:
         print("\nStopping capture...")
+    except Exception as exc:
+        capture_failed = True
+        print("Capture error:", exc)
+        raise
 
     finally:
         try:
             engine.stop()
         finally:
-            write_telemetry("STOPPED")
+            write_telemetry("ERROR" if capture_failed else "STOPPED")
 
         events = engine.logger.load_events()
 
         benign_count = sum(
-            event.get("prediction") == 0
+            str(event.get("prediction", "")).strip().upper() in {"0", "0.0", "BENIGN", "FALSE"}
             for event in events
         )
 
         attack_count = sum(
-            event.get("prediction") == 1
+            str(event.get("prediction", "")).strip().upper() in {"1", "1.0", "ATTACK", "MALICIOUS", "TRUE"}
             for event in events
         )
 
@@ -217,6 +243,7 @@ def main():
         print("DETECTION SUMMARY")
         print("=" * 60)
         print("Packets captured:", packet_count)
+        print("Lab TCP 8765 packets:", lab_tcp_8765_packets)
         print("Flows analyzed:", benign_count + attack_count)
         print("Predicted BENIGN:", benign_count)
         print("Predicted ATTACK:", attack_count)
